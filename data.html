@@ -55,7 +55,50 @@
       color: #cbd7e3;
     }
     #status.error { color: var(--red); }
-    #record { display: grid; gap: 9px; margin-top: 20px; }
+    #record { display: grid; gap: 14px; margin-top: 20px; }
+    .detail-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(5, 14, 25, .36);
+    }
+    .card-header {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(22, 43, 64, .62);
+    }
+    .card-header h2 { margin: 0; font-size: 15px; }
+    .card-body { padding: 4px 14px; }
+    .info-row {
+      display: grid;
+      grid-template-columns: minmax(145px, .75fr) minmax(0, 1.25fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 171, 197, .11);
+    }
+    .info-row:last-child { border-bottom: 0; }
+    .info-label { color: var(--muted); overflow-wrap: anywhere; }
+    .info-value { color: #f0f5fa; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .badge-plate {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid rgba(88, 224, 176, .35);
+      border-radius: 5px;
+      color: var(--mint);
+      font-weight: 700;
+    }
+    .highlight-row .info-value { color: var(--mint); font-weight: 700; }
+    .highlight-row.expiry .info-value { color: #ff9aa6; }
+    .route-map-card { padding: 14px; }
+    .route-map-card h2 { margin: 0 0 12px; font-size: 15px; }
+    .full-response > summary {
+      padding: 13px 15px;
+      color: #f0f5fa;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .full-response[open] > summary { border-bottom: 1px solid var(--line); }
+    .full-response-body { display: grid; gap: 8px; padding: 12px; }
     .field {
       display: grid;
       grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
@@ -83,7 +126,7 @@
     #expiry { margin: 17px 0 0; font-size: 12px; }
     [hidden] { display: none !important; }
     @media (max-width: 480px) {
-      .field { grid-template-columns: 1fr; gap: 4px; }
+      .info-row, .field { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 </head>
@@ -119,6 +162,79 @@
       const showError = message => {
         status.textContent = message;
         status.classList.add('error');
+      };
+      const firstPresent = (...values) =>
+        values.find(value => value !== undefined && value !== null && String(value).trim() !== '');
+      const formatDateTime = value => {
+        if (value == null || value === '') return value;
+        const text = String(value).trim();
+        const match = text.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+        const date = match
+          ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]),
+            Number(match[4]), Number(match[5]), Number(match[6] || 0))
+          : new Date(text);
+        if (!Number.isFinite(date.getTime())) return text;
+        const hour = date.getHours();
+        const hour12 = hour % 12 || 12;
+        const pad = number => String(number).padStart(2, '0');
+        return `${pad(date.getDate())}-${pad(date.getMonth() + 1)}-${date.getFullYear()} ` +
+          `${pad(hour12)}:${pad(date.getMinutes())} ${hour < 12 ? 'AM' : 'PM'}`;
+      };
+      const formatQuantity = (value, unit) => {
+        if (value == null || value === '') return value;
+        const text = String(value);
+        return unit && !text.toLowerCase().includes(String(unit).toLowerCase())
+          ? `${text} ${unit}`
+          : text;
+      };
+      const parseVariety = value => {
+        if (Array.isArray(value)) return value.join(', ');
+        if (typeof value !== 'string') return value;
+        try {
+          const parsed = JSON.parse(value);
+          return Array.isArray(parsed) ? parsed.join(', ') : value;
+        } catch {
+          return value;
+        }
+      };
+      const createInfoRow = (label, value, className) => {
+        if (value === undefined || value === null || String(value).trim() === '') return null;
+        const row = document.createElement('div');
+        row.className = `info-row${className ? ` ${className}` : ''}`;
+        const labelElement = document.createElement('span');
+        labelElement.className = 'info-label';
+        labelElement.textContent = label;
+        const valueElement = document.createElement('span');
+        valueElement.className = 'info-value';
+        valueElement.textContent = String(value);
+        row.append(labelElement, valueElement);
+        return row;
+      };
+      const createCard = (title, rows) => {
+        const card = document.createElement('section');
+        card.className = 'detail-card';
+        const header = document.createElement('header');
+        header.className = 'card-header';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        header.appendChild(heading);
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        rows.forEach(([label, value, className]) => {
+          const row = createInfoRow(label, value, className);
+          if (row) body.appendChild(row);
+        });
+        if (!body.childElementCount) return null;
+        card.append(header, body);
+        return card;
+      };
+      const firstRecord = value => {
+        if (Array.isArray(value)) return value[0] || null;
+        if (value && typeof value === 'object') {
+          const key = Object.keys(value)[0];
+          return key === undefined ? null : value[key];
+        }
+        return null;
       };
       const renderField = (key, value, depth) => {
         const row = document.createElement('div');
@@ -213,15 +329,118 @@
             return;
           }
 
-          const entries = Object.entries(data);
-          if (!entries.length) {
+          const pass = firstRecord(data.Data || data.data) || data;
+          const applicant = data.Applicant || data.applicant || {};
+          if (!Object.keys(data).length) {
             showError('This PDF record has no displayable data.');
             return;
           }
 
-          entries.forEach(([key, value]) => {
-            recordElement.appendChild(renderField(key, value, 0));
+          const unit = firstPresent(pass.mineral_unit, pass.quantity_unit, pass.unit);
+          const stockyardName = firstPresent(pass.yard_name, pass.stockyard_name);
+          const stockyardCode = firstPresent(pass.code, pass.stockyard_code);
+          const stockyardLabel = stockyardName && stockyardCode
+            ? `${stockyardName} (${stockyardCode})`
+            : stockyardName;
+          const viaRoute = firstPresent(
+            pass.travel_via,
+            pass.travel_via_route,
+            pass.travel_route,
+            'Direct Route'
+          );
+          const vehicleCard = createCard('Vehicle & Transit Details', [
+            ['Vehicle Registration', pass.vehicle_number, 'plate-row'],
+            ['Vehicle Type', pass.vehicle || pass.vehicle_type],
+            ['Driver Name', pass.driver_name],
+            ['Driver Phone', pass.driver_number || pass.driver_phone],
+            ['Driver License No', pass.driver_license || pass.license_number],
+            ['Travel Via Route', viaRoute],
+            ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row'],
+            ['Transit Expiry Time', formatDateTime(pass.end_datetime || pass.valid_to), 'highlight-row expiry']
+          ]);
+          if (vehicleCard) {
+            const plate = vehicleCard.querySelector('.plate-row .info-value');
+            if (plate) plate.classList.add('badge-plate');
+            recordElement.appendChild(vehicleCard);
+          }
+
+          const withinState = firstPresent(
+            pass.within_tamil_nadu,
+            pass.within_tamilnadu,
+            pass.is_within_tamil_nadu,
+            pass.is_within_tamilnadu,
+            pass.mineral_delivery_location
+          );
+          const mineralCard = createCard('Mineral & Consignee Details', [
+            ['Mineral Name', firstPresent(pass.mineral_name, pass.mineral_name2)],
+            ['Mineral Variety', parseVariety(pass.mineral_variety)],
+            ['Transit Quantity', formatQuantity(
+              firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip),
+              unit
+            )],
+            ['Consignee Name', pass.consignee_name],
+            ['Delivery Location', firstPresent(
+              pass.delivery_location,
+              pass.mineral_delivery_address,
+              pass.consignee_address
+            )],
+            ['Within Tamil Nadu', withinState]
+          ]);
+          if (mineralCard) recordElement.appendChild(mineralCard);
+
+          const stockyardCard = createCard('Pass & Stockyard Credentials', [
+            ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number)],
+            ['Stockyard Name', stockyardLabel],
+            ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address)],
+            ['Total Approved Qty', formatQuantity(
+              firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty),
+              unit
+            )],
+            ['Used Qty', formatQuantity(
+              firstPresent(pass.used_quantity, pass.used_qty),
+              unit
+            )],
+            ['Remaining Balance Qty', formatQuantity(
+              firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty),
+              unit
+            )]
+          ]);
+          if (stockyardCard) recordElement.appendChild(stockyardCard);
+
+          const applicantCard = createCard('Lessee & Applicant Details', [
+            ['Applicant Name', applicant.name || applicant.applicant_name],
+            ['Lessee Member ID', applicant.membercode || applicant.member_id],
+            ['District Name', firstPresent(
+              applicant.districtname,
+              applicant.comm_districtname,
+              pass.district_name,
+              pass.district
+            )],
+            ['Applicant Address', applicant.address || applicant.comm_address || pass.address],
+            ['PAN Number', applicant.pannumber || applicant.pan_number]
+          ]);
+          if (applicantCard) recordElement.appendChild(applicantCard);
+
+          if (typeof data.route_map === 'string') {
+            const mapCard = document.createElement('section');
+            mapCard.className = 'detail-card route-map-card';
+            const mapTitle = document.createElement('h2');
+            mapTitle.textContent = 'Route Map';
+            mapCard.append(mapTitle, renderField('route_map', data.route_map, 0));
+            recordElement.appendChild(mapCard);
+          }
+
+          const fullResponse = document.createElement('details');
+          fullResponse.className = 'detail-card full-response';
+          const fullResponseTitle = document.createElement('summary');
+          fullResponseTitle.textContent = 'Full API response — all fields';
+          const fullResponseBody = document.createElement('div');
+          fullResponseBody.className = 'full-response-body';
+          Object.entries(data).forEach(([key, value]) => {
+            if (key !== 'route_map') fullResponseBody.appendChild(renderField(key, value, 0));
           });
+          fullResponse.append(fullResponseTitle, fullResponseBody);
+          recordElement.appendChild(fullResponse);
 
           recordElement.hidden = false;
           status.textContent = 'Record loaded.';
