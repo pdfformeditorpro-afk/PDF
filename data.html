@@ -56,6 +56,46 @@
     }
     #status.error { color: var(--red); }
     #record { display: grid; gap: 14px; margin-top: 20px; }
+    .status-banner {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(120deg, rgba(20, 67, 63, .42), rgba(5, 14, 25, .48));
+    }
+    .status-banner.expired { border-color: rgba(255, 154, 166, .4); }
+    .status-header-row, .badge-status, .time-left-pill { display: flex; align-items: center; }
+    .status-header-row { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .badge-status { gap: 9px; flex-wrap: wrap; }
+    .status-pill, .verification-tag, .time-left-pill {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-pill { color: var(--mint); }
+    .status-banner.expired .status-pill { color: var(--red); }
+    .verification-tag { color: var(--muted); font-weight: 500; }
+    .time-left-pill { gap: 6px; color: var(--muted); }
+    .time-left-pill.expired { color: var(--red); }
+    .dispatch-no-block { margin-top: 14px; }
+    .dispatch-no-block .label { color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+    .dispatch-no { margin: 3px 0 0; font-size: clamp(18px, 4vw, 24px); overflow-wrap: anywhere; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .metric-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(5, 14, 25, .36);
+    }
+    .metric-icon { font-size: 21px; }
+    .metric-info { display: grid; min-width: 0; }
+    .metric-label { color: var(--muted); font-size: 11px; }
+    .metric-value { overflow-wrap: anywhere; font-weight: 700; }
     .detail-card {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -91,6 +131,18 @@
     .highlight-row.expiry .info-value { color: #ff9aa6; }
     .route-map-card { padding: 14px; }
     .route-map-card h2 { margin: 0 0 12px; font-size: 15px; }
+    .signature-card { padding: 14px; }
+    .signature-card h2 { margin: 0 0 12px; font-size: 15px; }
+    .signature-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
     .full-response > summary {
       padding: 13px 15px;
       color: #f0f5fa;
@@ -127,6 +179,7 @@
     [hidden] { display: none !important; }
     @media (max-width: 480px) {
       .info-row, .field { grid-template-columns: 1fr; gap: 4px; }
+      .metrics-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -165,15 +218,21 @@
       };
       const firstPresent = (...values) =>
         values.find(value => value !== undefined && value !== null && String(value).trim() !== '');
-      const formatDateTime = value => {
-        if (value == null || value === '') return value;
+      const parseDateTime = value => {
+        if (value == null || value === '') return null;
         const text = String(value).trim();
         const match = text.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
         const date = match
           ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]),
             Number(match[4]), Number(match[5]), Number(match[6] || 0))
           : new Date(text);
-        if (!Number.isFinite(date.getTime())) return text;
+        return Number.isFinite(date.getTime()) ? date : null;
+      };
+      const formatDateTime = value => {
+        if (value == null || value === '') return value;
+        const text = String(value).trim();
+        const date = parseDateTime(value);
+        if (!date) return text;
         const hour = date.getHours();
         const hour12 = hour % 12 || 12;
         const pad = number => String(number).padStart(2, '0');
@@ -236,6 +295,100 @@
         }
         return null;
       };
+      const createStatusBanner = (pass, expiryDate) => {
+        const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
+        const expired = /expired/i.test(apiStatus) ||
+          Boolean(expiryDate && expiryDate.getTime() <= Date.now());
+        const statusText = expired ? 'Expired Transit Pass' : 'Active Transit Pass';
+        const banner = document.createElement('section');
+        banner.className = `status-banner${expired ? ' expired' : ''}`;
+        const header = document.createElement('div');
+        header.className = 'status-header-row';
+        const badges = document.createElement('div');
+        badges.className = 'badge-status';
+        const statusPill = document.createElement('span');
+        statusPill.className = 'status-pill';
+        statusPill.textContent = statusText;
+        const source = document.createElement('span');
+        source.className = 'verification-tag';
+        source.textContent = 'Pass details from Mimas';
+        badges.append(statusPill, source);
+        header.appendChild(badges);
+        if (expiryDate) {
+          const seconds = Math.floor(Math.abs(expiryDate.getTime() - Date.now()) / 1000);
+          const hours = Math.floor(seconds / 3600);
+          const minutes = Math.floor((seconds % 3600) / 60);
+          const remainingSeconds = seconds % 60;
+          const timer = document.createElement('span');
+          timer.className = `time-left-pill${expired ? ' expired' : ''}`;
+          timer.textContent = expired
+            ? `Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
+            : `Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
+          header.appendChild(timer);
+        }
+        const dispatch = document.createElement('div');
+        dispatch.className = 'dispatch-no-block';
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = 'TRANSIT PASS NO:';
+        const number = document.createElement('h2');
+        number.className = 'dispatch-no';
+        number.textContent = String(firstPresent(
+          pass.transit_number,
+          pass.transit_no,
+          pass.pass_code,
+          pass.sp_no
+        ) || 'Not available');
+        dispatch.append(label, number);
+        banner.append(header, dispatch);
+        return banner;
+      };
+      const createMetricCard = (icon, label, value) => {
+        const card = document.createElement('div');
+        card.className = 'metric-card';
+        const iconElement = document.createElement('span');
+        iconElement.className = 'metric-icon';
+        iconElement.textContent = icon;
+        const info = document.createElement('div');
+        info.className = 'metric-info';
+        const labelElement = document.createElement('span');
+        labelElement.className = 'metric-label';
+        labelElement.textContent = label;
+        const valueElement = document.createElement('span');
+        valueElement.className = 'metric-value';
+        valueElement.textContent = value === undefined || value === null || value === ''
+          ? 'Not available'
+          : String(value);
+        info.append(labelElement, valueElement);
+        card.append(iconElement, info);
+        return card;
+      };
+      const getImageSource = (key, value) => {
+        if (typeof value !== 'string' || value.length > 8000000) return '';
+        if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)) {
+          return value;
+        }
+        if (
+          /^(?:adsign|signature|photo|image)$/i.test(key) &&
+          /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value)
+        ) {
+          return `data:image/jpeg;base64,${value}`;
+        }
+        return '';
+      };
+      const createSignatureCard = value => {
+        const imageSource = getImageSource('adsign', value);
+        if (!imageSource) return null;
+        const card = document.createElement('section');
+        card.className = 'detail-card signature-card';
+        const title = document.createElement('h2');
+        title.textContent = 'Digital Signature';
+        const image = document.createElement('img');
+        image.src = imageSource;
+        image.alt = 'Pass digital signature';
+        card.append(title, image);
+        return card;
+      };
       const renderField = (key, value, depth) => {
         const row = document.createElement('div');
         row.className = 'field';
@@ -259,14 +412,9 @@
           } else {
             content.textContent = 'Route map is unavailable or invalid.';
           }
-        } else if (
-          typeof value === 'string' &&
-          /^(?:adsign|signature|photo|image)$/i.test(key) &&
-          value.length <= 8000000 &&
-          /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value)
-        ) {
+        } else if (getImageSource(key, value)) {
           const image = document.createElement('img');
-          image.src = `data:image/jpeg;base64,${value}`;
+          image.src = getImageSource(key, value);
           image.alt = `${key} image`;
           image.style.cssText = 'display:block;max-width:100%;max-height:70vh;object-fit:contain';
           content.appendChild(image);
@@ -330,13 +478,44 @@
           }
 
           const pass = firstRecord(data.Data || data.data) || data;
-          const applicant = data.Applicant || data.applicant || {};
+          const applicantValue = data.Applicant || data.applicant ||
+            pass.Applicant || pass.applicant ||
+            data.ApplicantDetails || data.applicant_details;
+          const applicant = Array.isArray(applicantValue)
+            ? firstRecord(applicantValue) || {}
+            : (applicantValue || {});
           if (!Object.keys(data).length) {
             showError('This PDF record has no displayable data.');
             return;
           }
 
           const unit = firstPresent(pass.mineral_unit, pass.quantity_unit, pass.unit);
+          const expiryValue = pass.end_datetime || pass.valid_to;
+          const expiryDate = parseDateTime(expiryValue);
+          recordElement.appendChild(createStatusBanner(pass, expiryDate));
+          const mineralName = firstPresent(pass.mineral_name, pass.mineral_name2);
+          const variety = parseVariety(pass.mineral_variety);
+          const mineralDisplay = mineralName && variety
+            ? `${mineralName} / ${variety}`
+            : firstPresent(mineralName, variety);
+          const distanceDuration = pass.travel_distance && pass.travel_hours
+            ? `${pass.travel_distance} Kms (${pass.travel_hours})`
+            : firstPresent(
+              pass.travel_distance ? `${pass.travel_distance} Kms` : null,
+              pass.travel_hours
+            );
+          const metrics = document.createElement('section');
+          metrics.className = 'metrics-grid';
+          metrics.append(
+            createMetricCard('⛰️', 'Mineral Transported', mineralDisplay),
+            createMetricCard('⚖️', 'Transit Quantity', formatQuantity(
+              firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip),
+              unit
+            )),
+            createMetricCard('🚚', 'Vehicle Number', pass.vehicle_number),
+            createMetricCard('📍', 'Distance & Duration', distanceDuration)
+          );
+          recordElement.appendChild(metrics);
           const stockyardName = firstPresent(pass.yard_name, pass.stockyard_name);
           const stockyardCode = firstPresent(pass.code, pass.stockyard_code);
           const stockyardLabel = stockyardName && stockyardCode
@@ -356,7 +535,7 @@
             ['Driver License No', pass.driver_license || pass.license_number],
             ['Travel Via Route', viaRoute],
             ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row'],
-            ['Transit Expiry Time', formatDateTime(pass.end_datetime || pass.valid_to), 'highlight-row expiry']
+            ['Transit Expiry Time', formatDateTime(expiryValue), 'highlight-row expiry']
           ]);
           if (vehicleCard) {
             const plate = vehicleCard.querySelector('.plate-row .info-value');
@@ -408,16 +587,44 @@
           if (stockyardCard) recordElement.appendChild(stockyardCard);
 
           const applicantCard = createCard('Lessee & Applicant Details', [
-            ['Applicant Name', applicant.name || applicant.applicant_name],
-            ['Lessee Member ID', applicant.membercode || applicant.member_id],
+            ['Applicant Name', firstPresent(
+              applicant.name,
+              applicant.Name,
+              applicant.applicant_name,
+              pass.applicant_name,
+              data.applicant_name
+            ) || 'Not available in this shared record'],
+            ['Lessee Member ID', firstPresent(
+              applicant.membercode,
+              applicant.member_code,
+              applicant.memberCode,
+              applicant.member_id,
+              applicant.lessee_member_id,
+              pass.membercode,
+              pass.member_id
+            ) || 'Not available in this shared record'],
             ['District Name', firstPresent(
               applicant.districtname,
+              applicant.district_name,
               applicant.comm_districtname,
+              applicant.comm_district,
               pass.district_name,
               pass.district
-            )],
-            ['Applicant Address', applicant.address || applicant.comm_address || pass.address],
-            ['PAN Number', applicant.pannumber || applicant.pan_number]
+            ) || 'Not available in this shared record'],
+            ['Applicant Address', firstPresent(
+              applicant.address,
+              applicant.comm_address,
+              applicant.applicant_address,
+              pass.applicant_address,
+              pass.address
+            ) || 'Not available in this shared record'],
+            ['PAN Number', firstPresent(
+              applicant.pannumber,
+              applicant.pan_number,
+              applicant.PAN,
+              pass.pannumber,
+              pass.pan_number
+            ) || 'Not available in this shared record']
           ]);
           if (applicantCard) recordElement.appendChild(applicantCard);
 
@@ -429,6 +636,14 @@
             mapCard.append(mapTitle, renderField('route_map', data.route_map, 0));
             recordElement.appendChild(mapCard);
           }
+          const signatureCard = createSignatureCard(firstPresent(
+            pass.adsign,
+            pass.signature,
+            applicant.adsign,
+            applicant.signature,
+            data.adsign
+          ));
+          if (signatureCard) recordElement.appendChild(signatureCard);
 
           const fullResponse = document.createElement('details');
           fullResponse.className = 'detail-card full-response';
