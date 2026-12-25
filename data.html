@@ -85,7 +85,7 @@
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     (() => {
       'use strict';
@@ -130,12 +130,17 @@
         const app = firebase.apps.find(item =>
           item.options?.projectId === FIREBASE_CONFIG.projectId
         ) || firebase.initializeApp(FIREBASE_CONFIG);
-        const getPdfRecord = app.functions('us-central1').httpsCallable('getPdfRecord');
+        const pdfRecordRef = app.database().ref(`pdfRecords/${token}`);
 
-        getPdfRecord({ id: token }).then(result => {
-          const response = result?.data || {};
+        pdfRecordRef.once('value').then(snapshot => {
+          const response = snapshot.val() || {};
           const data = response.data;
           if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            showError('This PDF record was not found or has expired.');
+            return;
+          }
+          if (!Number.isFinite(Number(response.expiresAt)) ||
+              Number(response.expiresAt) <= Date.now()) {
             showError('This PDF record was not found or has expired.');
             return;
           }
@@ -161,20 +166,14 @@
 
           recordElement.hidden = false;
           status.textContent = 'Record loaded.';
-          const expiry = response.expiresAt ? new Date(response.expiresAt) : null;
+          const expiry = new Date(Number(response.expiresAt));
           if (expiry && Number.isFinite(expiry.getTime())) {
             expiryElement.textContent = `Available until ${expiry.toLocaleString()}.`;
             expiryElement.hidden = false;
           }
         }).catch(error => {
-          console.error('[data page] Could not load PDF record:', error);
-          if (error?.code === 'functions/not-found' ||
-              error?.code === 'functions/permission-denied' ||
-              error?.code === 'functions/failed-precondition') {
-            showError('This PDF record was not found or has expired.');
-            return;
-          }
-          showError(error?.message || 'Could not load this PDF record. Please try again later.');
+          console.error('[data page] Could not load PDF record:', error?.code || error);
+          showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
         });
       } catch (error) {
         console.error('[data page] Firebase initialization failed:', error);
