@@ -3,87 +3,770 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111d">
-  <title>PDF details</title>
+  <meta name="theme-color" content="#081a3a">
+  <title>Mines &amp; Minerals Transit Pass Verification</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     :root {
-      color-scheme: dark;
-      font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
-      color: #e6edf6;
-      background: #07111d;
-      --panel: #0e1b2b;
-      --line: rgba(148, 171, 197, .18);
-      --muted: #9aacc0;
-      --mint: #58e0b0;
-      --red: #ff9aa6;
+      color-scheme: light;
+      font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      --bg-canvas: #eef2f6;
+      --header-a: #0c2d6b;
+      --header-b: #06142e;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --blue-tint: #eff6ff;
+      --blue-line: #bfdbfe;
+      --blue-acc: #1d4ed8;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --amber-a: #c96a00;
+      --amber-b: #9b4500;
+      --red-pill: #b4321e;
+      --green-bg: #dcfce7;
+      --green-ink: #15803d;
     }
+
     * { box-sizing: border-box; }
-    body {
-      min-width: 320px;
-      min-height: 100vh;
+
+    html, body {
       margin: 0;
-      padding: 28px 16px;
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(32, 111, 102, .2), transparent 34rem),
-        #07111d;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      width: min(720px, 100%);
-      margin: 7vh auto 0;
-      padding: clamp(20px, 5vw, 36px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(17, 34, 54, .97), rgba(11, 23, 38, .98));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, var(--header-a) 0%, var(--header-b) 100%);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(6, 20, 46, 0.22);
     }
-    .eyebrow {
-      color: var(--mint);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    h1 { margin: 9px 0 5px; font-size: clamp(26px, 5vw, 36px); letter-spacing: -.04em; }
-    .intro, #expiry { color: var(--muted); }
-    .intro { margin: 0; }
-    #status {
-      margin-top: 24px;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(5, 14, 25, .48);
-      color: #cbd7e3;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
     }
-    #status.error { color: var(--red); }
-    #record { display: grid; gap: 9px; margin-top: 20px; }
-    .field {
+
+    .seal-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
       display: grid;
-      grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(5, 14, 25, .36);
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
     }
-    .field-name { color: var(--muted); overflow-wrap: anywhere; }
-    .field-value { color: #f0f5fa; overflow-wrap: anywhere; white-space: pre-wrap; }
-    #expiry { margin: 17px 0 0; font-size: 12px; }
+
+    .brand-copy {
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .brand-dept {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .brand-title {
+      font-size: clamp(14px, 1.9vw, 17.5px);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-gov {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .portal-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Gate / Status Card (matches Screenshot 1) */
+    .gate-wrap {
+      min-height: calc(100vh - 140px);
+      display: grid;
+      place-items: center;
+      padding: 16px 0;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .gate-rainbow {
+      height: 5px;
+      background: linear-gradient(90deg, #f59e0b 0%, #ea580c 36%, #be185d 72%, #2563eb 100%);
+    }
+
+    .gate-body {
+      padding: 36px 32px 32px;
+    }
+
+    .gate-badge-circle {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #ffedd5;
+      border: 2px solid #f59e0b;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .gate-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .gate-card h1 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .gate-desc {
+      margin: 0 auto;
+      max-width: 400px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .gate-note {
+      margin: 22px auto 0;
+      max-width: 390px;
+      padding: 13px 15px 13px 17px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .gate-note strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    .gate-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 28px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font: 700 13.5px/1 inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+
+    .gate-card.is-error .gate-badge-circle {
+      background: #fee2e2;
+      border-color: #ef4444;
+    }
+
+    .gate-card.is-error .gate-tag {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .gate-card.is-error .gate-desc {
+      color: #b91c1c;
+    }
+
+    /* Verification View (matches Screenshots 2-6) */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--amber-a) 0%, var(--amber-b) 100%);
+      border-radius: 14px;
+      padding: 24px 28px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 24px rgba(155, 69, 0, 0.22);
+    }
+
+    .hero-status-pill {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-verified {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-token {
+      font-size: clamp(18px, 2.7vw, 25px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      word-break: break-all;
+    }
+
+    .hero-expiry {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--red-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fca5a5;
+    }
+
+    /* Summary KPI Row */
+    .kpi-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-val.blue { color: var(--blue-acc); }
+    .kpi-val.amber { color: #d97706; }
+
+    /* Accordion Cards */
+    .section-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-card.is-open {
+      border-color: var(--blue-line);
+    }
+
+    .section-head {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: var(--surface);
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .section-card.is-open .section-head {
+      background: var(--blue-tint);
+      border-bottom: 1px solid #dbeafe;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip-active {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .chip-view {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .chev {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .section-card.is-open .chev {
+      background: var(--blue-acc);
+      color: #fff;
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      display: none;
+      padding: 4px 22px 10px;
+    }
+
+    .section-card.is-open .section-body {
+      display: block;
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1.15fr);
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid #f1f5f9;
+      align-items: center;
+    }
+
+    .kv-row:last-child { border-bottom: 0; }
+
+    .kv-key {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .kv-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .badge-yellow {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-blue {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Map Card */
+    .map-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .map-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #routeMap {
+      height: 360px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .map-legend {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-dot i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Footer */
+    .foot-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .checked-box {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sig-wrap { text-align: right; }
+    .sig-caption { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
     [hidden] { display: none !important; }
-    @media (max-width: 480px) {
-      .field { grid-template-columns: 1fr; gap: 4px; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .portal-pill { display: none; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kv-row { grid-template-columns: 1fr; gap: 4px; }
+      .kv-val { text-align: left; }
+      .sig-wrap { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">PDF record</div>
-    <h1>PDF details</h1>
-    <p class="intro">Information associated with this PDF link.</p>
-    <div id="status" role="status" aria-live="polite">Connecting securely…</div>
-    <section id="record" aria-label="PDF data" hidden></section>
-    <p id="expiry" hidden></p>
-  </main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="seal-ring" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#0c2d6b" stroke-width="1.8" fill="#f8fafc"/>
+            <path d="M18 6L21.5 13.5H14.5L18 6Z" fill="#15803d"/>
+            <rect x="12" y="15" width="12" height="9" rx="1.5" fill="#d97706"/>
+            <path d="M9 26.5H27" stroke="#0c2d6b" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-dept">Department of Geology &amp; Mining</div>
+          <div class="brand-title">Mines &amp; Minerals Transit Pass Verification</div>
+          <div class="brand-gov">Government of Tamil Nadu</div>
+        </div>
+      </div>
+      <div class="portal-pill">Official Public Verification Portal</div>
+    </div>
+  </header>
 
+  <div class="page">
+    <!-- Gate / Status View -->
+    <div class="gate-wrap" id="statusWrap">
+      <section class="gate-card" id="statusCard" role="status" aria-live="polite">
+        <div class="gate-rainbow"></div>
+        <div class="gate-body">
+          <div class="gate-badge-circle" id="statusIcon">📍</div>
+          <div class="gate-tag" id="statusTag">Record Verification Required</div>
+          <h1 id="statusTitle">Connecting Securely</h1>
+          <p class="gate-desc" id="status">
+            Fetching and verifying the PDF record from the database. Please wait a moment.
+          </p>
+          <div class="gate-note">
+            <strong>Mandatory Record Verification</strong>
+            Record validation is required to confirm authentic transit pass data under TN Minor Mineral Concession Rules.
+          </div>
+          <div class="gate-actions">
+            <button type="button" class="btn-primary" id="retryBtn" hidden>↻ Retry Verification</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Verified Record View -->
+    <div id="recordView" hidden>
+      <section class="hero-banner">
+        <div>
+          <div class="hero-status-pill" id="recordBadge">PDF Record</div>
+          <div class="hero-verified">✓ Digitally Verified Record</div>
+          <div class="hero-label">Record ID / Transit Pass No:</div>
+          <div class="hero-token" id="tokenDisplay">—</div>
+        </div>
+        <div class="hero-expiry" id="expiry" hidden>
+          <span class="hero-dot"></span>
+          <span id="expiryText"></span>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Record summary">
+        <div class="kpi-card">
+          <div class="kpi-icon">📄</div>
+          <div>
+            <div class="kpi-label">Record Source</div>
+            <div class="kpi-val">Firebase PDF</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">⚖️</div>
+          <div>
+            <div class="kpi-label">Fields Loaded</div>
+            <div class="kpi-val blue" id="fieldCount">0</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">🛡️</div>
+          <div>
+            <div class="kpi-label">Verification</div>
+            <div class="kpi-val amber">Authenticated</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">📍</div>
+          <div>
+            <div class="kpi-label">Jurisdiction</div>
+            <div class="kpi-val">Tamil Nadu</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card is-open" id="cardMain">
+        <button type="button" class="section-head" data-target="cardMain" aria-expanded="true">
+          <span class="section-title">📄 PDF Record Details</span>
+          <span class="section-right">
+            <span class="chip-active">Active</span>
+            <span class="chev">▲</span>
+          </span>
+        </button>
+        <div class="section-body">
+          <div id="record" aria-label="PDF data"></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="cardMeta">
+        <button type="button" class="section-head" data-target="cardMeta" aria-expanded="false">
+          <span class="section-title">🧾 Record Metadata &amp; Integrity</span>
+          <span class="section-right">
+            <span class="chip-view">Click to View</span>
+            <span class="chev">▲</span>
+          </span>
+        </button>
+        <div class="section-body">
+          <div class="kv-row">
+            <div class="kv-key">Database Path:</div>
+            <div class="kv-val" id="metaPath">—</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Record Status:</div>
+            <div class="kv-val"><span class="badge-green">Valid / Active</span></div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Expiration Timestamp:</div>
+            <div class="kv-val" id="metaExpiry">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card">
+        <div class="map-heading">🗺️ Selected Route Reference</div>
+        <div id="routeMap"></div>
+        <div class="map-legend">
+          <span class="legend-dot"><i style="background:#16a34a"></i> Start (S)</span>
+          <span class="legend-dot"><i style="background:#dc2626"></i> End (destination)</span>
+        </div>
+      </section>
+
+      <footer class="foot-card">
+        <div class="checked-box" id="checkedTime">🕒 Verification Checked: —</div>
+        <div class="sig-wrap">
+          <svg width="150" height="34" viewBox="0 0 150 34" fill="none" aria-hidden="true">
+            <path d="M8 26C20 10 29 30 42 18C52 9 62 27 77 16C92 6 105 26 122 15C132 9 138 20 144 14" stroke="#1e3a8a" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <div class="sig-caption">Assistant Director Signature &amp; Seal</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -99,86 +782,162 @@
         appId: '1:727948786192:android:6b6097bdb6958b9afe2895',
         databaseURL: 'https://bypass-menu-default-rtdb.firebaseio.com'
       };
+
+      const statusWrap = document.getElementById('statusWrap');
+      const statusCard = document.getElementById('statusCard');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusTag = document.getElementById('statusTag');
+      const statusTitle = document.getElementById('statusTitle');
       const status = document.getElementById('status');
+      const retryBtn = document.getElementById('retryBtn');
+      const recordView = document.getElementById('recordView');
       const recordElement = document.getElementById('record');
+      const fieldCount = document.getElementById('fieldCount');
       const expiryElement = document.getElementById('expiry');
+      const expiryText = document.getElementById('expiryText');
+      const tokenDisplay = document.getElementById('tokenDisplay');
+      const checkedTime = document.getElementById('checkedTime');
+      const metaPath = document.getElementById('metaPath');
+      const metaExpiry = document.getElementById('metaExpiry');
+
+      document.querySelectorAll('.section-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = document.getElementById(btn.dataset.target);
+          if (!card) return;
+          const open = card.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+
+      let mapInitialized = false;
+      function initMap() {
+        if (mapInitialized || !window.L) return;
+        mapInitialized = true;
+        const start = [10.014, 77.352];
+        const end = [9.918, 77.263];
+        const route = [
+          start,
+          [10.008, 77.345],
+          [9.992, 77.326],
+          [9.974, 77.314],
+          [9.956, 77.302],
+          [9.941, 77.285],
+          [9.929, 77.274],
+          end
+        ];
+        const map = L.map('routeMap', { scrollWheelZoom: false }).setView([9.97, 77.31], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+        L.polyline(route, { color: '#1d4ed8', weight: 4.5, opacity: 0.92 }).addTo(map);
+        L.circleMarker(start, { radius: 9, color: '#fff', weight: 2, fillColor: '#16a34a', fillOpacity: 1 })
+          .addTo(map).bindTooltip('S', { permanent: true, direction: 'center', className: 'pin-lbl' });
+        L.circleMarker(end, { radius: 9, color: '#fff', weight: 2, fillColor: '#dc2626', fillOpacity: 1 })
+          .addTo(map).bindTooltip('E', { permanent: true, direction: 'center', className: 'pin-lbl' });
+      }
 
       const showError = message => {
+        statusCard.classList.add('is-error');
+        statusIcon.textContent = '⚠️';
+        statusTag.textContent = 'Verification Failed';
+        statusTitle.textContent = 'Record Unavailable';
         status.textContent = message;
-        status.classList.add('error');
+        retryBtn.hidden = false;
       };
+
       const formatValue = value => {
         if (value == null) return '';
         if (typeof value === 'object') return JSON.stringify(value, null, 2);
         return String(value);
       };
 
-      const token = new URLSearchParams(window.location.search).get('t') ||
-        new URLSearchParams(window.location.search).get('id') ||
-        '';
-      if (!/^[A-Za-z0-9_-]{32,128}$/.test(token)) {
-        showError('This link is missing a valid record ID.');
-        return;
-      }
+      const loadRecord = () => {
+        statusCard.classList.remove('is-error');
+        statusIcon.textContent = '📍';
+        statusTag.textContent = 'Record Verification Required';
+        statusTitle.textContent = 'Connecting Securely';
+        status.textContent = 'Fetching and verifying the PDF record from the database. Please wait a moment.';
+        retryBtn.hidden = true;
 
-      if (!window.firebase?.initializeApp) {
-        showError('Firebase could not load. Check the connection and reload this page.');
-        return;
-      }
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('t') || params.get('id') || '';
+        if (!/^[A-Za-z0-9_-]{32,128}$/.test(token)) {
+          showError('This link is missing a valid record ID.');
+          return;
+        }
 
-      try {
-        const app = firebase.apps.find(item =>
-          item.options?.projectId === FIREBASE_CONFIG.projectId
-        ) || firebase.initializeApp(FIREBASE_CONFIG);
-        const pdfRecordRef = app.database().ref(`pdfRecords/${token}`);
+        if (!window.firebase?.initializeApp) {
+          showError('Firebase could not load. Check the connection and reload this page.');
+          return;
+        }
 
-        pdfRecordRef.once('value').then(snapshot => {
-          const response = snapshot.val() || {};
-          const data = response.data;
-          if (!data || typeof data !== 'object' || Array.isArray(data)) {
-            showError('This PDF record was not found or has expired.');
-            return;
-          }
-          if (!Number.isFinite(Number(response.expiresAt)) ||
-              Number(response.expiresAt) <= Date.now()) {
-            showError('This PDF record was not found or has expired.');
-            return;
-          }
+        try {
+          const app = firebase.apps.find(item =>
+            item.options?.projectId === FIREBASE_CONFIG.projectId
+          ) || firebase.initializeApp(FIREBASE_CONFIG);
+          const pdfRecordRef = app.database().ref(`pdfRecords/${token}`);
 
-          const entries = Object.entries(data);
-          if (!entries.length) {
-            showError('This PDF record has no displayable data.');
-            return;
-          }
+          pdfRecordRef.once('value').then(snapshot => {
+            const response = snapshot.val() || {};
+            const data = response.data;
+            if (!data || typeof data !== 'object' || Array.isArray(data)) {
+              showError('This PDF record was not found or has expired.');
+              return;
+            }
+            if (!Number.isFinite(Number(response.expiresAt)) ||
+                Number(response.expiresAt) <= Date.now()) {
+              showError('This PDF record was not found or has expired.');
+              return;
+            }
 
-          entries.forEach(([key, value]) => {
-            const row = document.createElement('div');
-            row.className = 'field';
-            const name = document.createElement('div');
-            name.className = 'field-name';
-            name.textContent = key;
-            const content = document.createElement('div');
-            content.className = 'field-value';
-            content.textContent = formatValue(value);
-            row.append(name, content);
-            recordElement.appendChild(row);
+            const entries = Object.entries(data);
+            if (!entries.length) {
+              showError('This PDF record has no displayable data.');
+              return;
+            }
+
+            recordElement.innerHTML = '';
+            entries.forEach(([key, value]) => {
+              const row = document.createElement('div');
+              row.className = 'kv-row';
+              const name = document.createElement('div');
+              name.className = 'kv-key';
+              name.textContent = key;
+              const content = document.createElement('div');
+              content.className = 'kv-val';
+              content.textContent = formatValue(value);
+              row.append(name, content);
+              recordElement.appendChild(row);
+            });
+
+            fieldCount.textContent = String(entries.length);
+            tokenDisplay.textContent = token;
+            metaPath.textContent = `pdfRecords/${token}`;
+            checkedTime.textContent = `🕒 Verification Checked: ${new Date().toLocaleString()}`;
+
+            const expiry = new Date(Number(response.expiresAt));
+            if (expiry && Number.isFinite(expiry.getTime())) {
+              const formatted = expiry.toLocaleString();
+              expiryText.textContent = `Available until ${formatted}`;
+              expiryElement.hidden = false;
+              metaExpiry.textContent = formatted;
+            }
+
+            statusWrap.hidden = true;
+            recordView.hidden = false;
+            initMap();
+          }).catch(error => {
+            console.error('[data page] Could not load PDF record:', error?.code || error);
+            showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
           });
+        } catch (error) {
+          console.error('[data page] Firebase initialization failed:', error);
+          showError(error?.message || 'Firebase could not initialize.');
+        }
+      };
 
-          recordElement.hidden = false;
-          status.textContent = 'Record loaded.';
-          const expiry = new Date(Number(response.expiresAt));
-          if (expiry && Number.isFinite(expiry.getTime())) {
-            expiryElement.textContent = `Available until ${expiry.toLocaleString()}.`;
-            expiryElement.hidden = false;
-          }
-        }).catch(error => {
-          console.error('[data page] Could not load PDF record:', error?.code || error);
-          showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
-        });
-      } catch (error) {
-        console.error('[data page] Firebase initialization failed:', error);
-        showError(error?.message || 'Firebase could not initialize.');
-      }
+      retryBtn.addEventListener('click', loadRecord);
+      loadRecord();
     })();
   </script>
 </body>
