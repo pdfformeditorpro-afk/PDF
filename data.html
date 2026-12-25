@@ -43,14 +43,8 @@
     }
 
     @keyframes fadeIn {
-      0% {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .public-container {
@@ -81,12 +75,7 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .emblem {
       width: 44px;
@@ -100,32 +89,9 @@
     }
 
     .brand-lines { line-height: 1.2; min-width: 0; }
-
-    .brand-dept {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-    }
-
-    .brand-title {
-      font-size: clamp(13.5px, 1.8vw, 17px);
-      font-weight: 800;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-gov {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #94a3b8;
-    }
+    .brand-dept { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #cbd5e1; }
+    .brand-title { font-size: clamp(13.5px, 1.8vw, 17px); font-weight: 800; letter-spacing: 0.015em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-gov { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
 
     .portal-badge {
       padding: 7px 16px;
@@ -147,449 +113,113 @@
     }
 
     /* Location Gate */
-    .gate-wrap {
-      min-height: calc(100vh - 135px);
-      display: grid;
-      place-items: center;
-      padding: 16px 0;
-    }
-
-    .gate-card {
-      width: 100%;
-      max-width: 500px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .gate-rainbow {
-      height: 5px;
-      background: linear-gradient(90deg, #f59e0b 0%, #ea580c 36%, #be185d 70%, #2563eb 100%);
-    }
-
+    .gate-wrap { min-height: calc(100vh - 135px); display: grid; place-items: center; padding: 16px 0; }
+    .gate-card { width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); overflow: hidden; text-align: center; }
+    .gate-rainbow { height: 5px; background: linear-gradient(90deg, #f59e0b 0%, #ea580c 36%, #be185d 70%, #2563eb 100%); }
     .gate-body { padding: 34px 30px 30px; }
-
-    .gate-pin {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #ffedd5;
-      border: 2px solid #f59e0b;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-    }
-
-    .gate-tag {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .gate-card h1 {
-      margin: 0 0 10px;
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--heading);
-    }
-
-    .gate-desc {
-      margin: 0 auto;
-      max-width: 390px;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .gate-note {
-      margin: 22px auto 0;
-      max-width: 400px;
-      padding: 13px 15px;
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #2563eb;
-      border-radius: 8px;
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.45;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .gate-note-i {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .gate-note strong {
-      display: block;
-      color: var(--heading);
-      font-size: 12.5px;
-      margin-bottom: 2px;
-    }
-
-    .btn-allow {
-      margin-top: 22px;
-      appearance: none;
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 32px;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #fff;
-      font: 700 13.5px/1 inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .gate-pin { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #ffedd5; border: 2px solid #f59e0b; display: grid; place-items: center; font-size: 28px; }
+    .gate-tag { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #fef3c7; color: #b45309; font-size: 10.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
+    .gate-card h1 { margin: 0 0 10px; font-size: 21px; font-weight: 800; color: var(--heading); }
+    .gate-desc { margin: 0 auto; max-width: 390px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .gate-note { margin: 22px auto 0; max-width: 400px; padding: 13px 15px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 8px; font-size: 12px; color: #475569; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; }
+    .gate-note-i { width: 18px; height: 18px; border-radius: 4px; background: #0284c7; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .gate-note strong { display: block; color: var(--heading); font-size: 12.5px; margin-bottom: 2px; }
+    .btn-allow { margin-top: 22px; appearance: none; border: 0; border-radius: 999px; padding: 12px 32px; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font: 700 13.5px/1 inherit; cursor: pointer; box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28); display: inline-flex; align-items: center; gap: 8px; }
     .btn-allow:hover { filter: brightness(1.06); }
 
-    #status {
-      margin-top: 16px;
-      padding: 11px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      color: #334155;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    #status.error {
-      border-color: #fecaca;
-      background: var(--red-bg);
-      color: var(--red-ink);
-    }
+    #status { margin-top: 16px; padding: 11px 14px; border-radius: 9px; border: 1px solid var(--line); background: #f8fafc; color: #334155; font-size: 12.5px; font-weight: 600; }
+    #status.error { border-color: #fecaca; background: var(--red-bg); color: var(--red-ink); }
 
     /* Record Layout */
     #record { display: grid; gap: 16px; }
 
     /* Hero Banner */
-    .status-banner {
-      background: linear-gradient(135deg, var(--amber-a) 0%, var(--amber-b) 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 24px 28px;
-      box-shadow: 0 8px 20px rgba(158, 67, 0, 0.22);
-    }
-
-    .status-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .badge-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      padding: 5px 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .verification-tag {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.94);
-      font-weight: 500;
-    }
-
-    .time-left-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--expired-pill);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #fff;
-    }
-
+    .status-banner { background: linear-gradient(135deg, var(--amber-a) 0%, var(--amber-b) 100%); color: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 8px 20px rgba(158, 67, 0, 0.22); }
+    .status-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .badge-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill { padding: 5px 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); font-size: 13px; font-weight: 700; }
+    .verification-tag { font-size: 12.5px; color: rgba(255, 255, 255, 0.94); font-weight: 500; }
+    .time-left-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--expired-pill); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12.5px; font-weight: 600; color: #fff; }
     .dispatch-no-block { margin-top: 14px; }
-    .dispatch-no-block .label {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.8);
-    }
-    .dispatch-no {
-      margin: 2px 0 0;
-      font-size: clamp(20px, 2.8vw, 26px);
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      word-break: break-all;
-    }
+    .dispatch-no-block .label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.8); }
+    .dispatch-no { margin: 2px 0 0; font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; letter-spacing: 0.03em; word-break: break-all; }
 
     /* 4-Column Metric Row */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .metric-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: #f8fafc;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .metric-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+    .metric-icon { width: 36px; height: 36px; border-radius: 8px; background: #f8fafc; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
     .metric-info { display: grid; min-width: 0; }
-    .metric-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .metric-value {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--heading);
-      margin-top: 2px;
-      overflow-wrap: anywhere;
-    }
+    .metric-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .metric-value { font-size: 13.5px; font-weight: 800; color: var(--heading); margin-top: 2px; overflow-wrap: anywhere; }
 
     /* Accordion Detail Cards */
-    .detail-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
+    .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
     .detail-card.is-open { border-color: var(--blue-border); }
 
-    .card-header {
-      width: 100%;
-      appearance: none;
-      border: 0;
-      background: var(--surface);
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-    }
+    .card-header { width: 100%; appearance: none; border: 0; background: var(--surface); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font: inherit; text-align: left; }
+    .detail-card.is-open .card-header { background: var(--blue-tint); border-bottom: 1px solid #dbeafe; }
+    .card-header h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--heading); }
+    .card-header-right { display: flex; align-items: center; gap: 10px; }
 
-    .detail-card.is-open .card-header {
-      background: var(--blue-tint);
-      border-bottom: 1px solid #dbeafe;
-    }
+    .card-pill { padding: 4px 11px; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; }
+    .detail-card.is-open .card-pill { background: #dbeafe; color: #1e40af; font-weight: 700; }
 
-    .card-header h2 {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--heading);
-    }
-
-    .card-header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .card-pill {
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .detail-card.is-open .card-pill {
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 700;
-    }
-
-    .card-chev {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #334155;
-      display: grid;
-      place-items: center;
-      font-size: 10px;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .detail-card.is-open .card-chev {
-      background: var(--blue-btn);
-      color: #fff;
-      transform: rotate(180deg);
-    }
+    .card-chev { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; color: #334155; display: grid; place-items: center; font-size: 10px; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
+    .detail-card.is-open .card-chev { background: var(--blue-btn); color: #fff; transform: rotate(180deg); }
 
     .card-body { display: none; padding: 1.2rem; }
-    .detail-card.is-open .card-body {
-      display: block;
-      -webkit-animation: fadeIn 0.25s ease-in-out;
-      animation: fadeIn 0.25s ease-in-out;
-    }
+    .detail-card.is-open .card-body { display: block; -webkit-animation: fadeIn 0.25s ease-in-out; animation: fadeIn 0.25s ease-in-out; }
 
-    .info-row {
-      display: grid;
-      grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
-      gap: 16px;
-      padding: 13px 0;
-      border-bottom: 1px solid #f1f5f9;
-      align-items: center;
-    }
+    .info-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
     .info-row:last-child { border-bottom: 0; }
     .info-label { color: var(--muted); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
     .info-value { color: var(--heading); font-size: 13.5px; font-weight: 700; text-align: right; overflow-wrap: anywhere; white-space: pre-wrap; }
 
-    .badge-plate {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--yellow-bg);
-      color: var(--yellow-ink);
-      font-weight: 700;
-    }
-    .highlight-row .info-value { color: #16a34a; }
-    .highlight-row.expiry .info-value { color: var(--red-ink); }
+    /* Requested field styling */
+    .info-value.plain-value { font-weight: 400; color: var(--ink); }
+    .info-value.bold-value { font-weight: 700; color: var(--heading); }
+    .badge-plate { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--yellow-bg); color: var(--yellow-ink); font-weight: 700; }
+    .badge-qty { display: inline-block; padding: 3px 10px; border-radius: 6px; background: #DBEAFE; color: #1E40AF; font-weight: 700; }
+    .val-pass-code { color: #3F67A7; font-weight: 700; }
+    .val-used-qty { color: #FBBC06; font-weight: 700; }
+    .val-balance-qty { color: #10B759; font-weight: 700; }
+    .highlight-row .info-value { color: #16a34a; font-weight: 700; }
+    .highlight-row.expiry .info-value { color: var(--red-ink); font-weight: 700; }
 
-    /* Route Map Card */
+    /* Route Map Card: 5x width of original 688.63px (~3443px) with horizontal scroll on desktop */
     .route-map-card { padding: 1.2rem; }
     .route-map-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--heading); }
+    .route-map-scroll { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #e3e7ee; background: #fff; }
     .route-map-image,
     .route-map-img {
       display: block;
-      width: 688.63px;
-      height: 482.63px;
-      max-width: 100%;
+      width: 3443.15px;
+      height: auto;
+      max-width: none;
       margin: 0 auto;
-      border-radius: 8px;
-      border: 1px solid #e3e7ee;
       object-fit: contain;
       background: #fff;
     }
-    .route-map-legend {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 11px;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .route-map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 11px; color: #475569; font-size: 12px; font-weight: 600; }
     .route-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .route-map-legend b {
-      display: inline-grid;
-      width: 20px;
-      height: 20px;
-      place-items: center;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 11px;
-    }
+    .route-map-legend b { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: #fff; font-size: 11px; }
     .lg-s { background: #16a34a; }
     .lg-e { background: #dc2626; }
 
     /* Footer & Signature */
-    .verification-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 16px 22px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .checked-badge {
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
+    .verification-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+    .checked-badge { padding: 8px 14px; border-radius: 8px; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 500; }
     .signature-box { text-align: right; }
     .signature-box h2 { margin: 4px 0 0; font-size: 11.5px; font-weight: 500; color: var(--muted); }
-    .signature-box img {
-      display: block;
-      margin-left: auto;
-      max-width: 220px;
-      max-height: 76px;
-      object-fit: contain;
-    }
+    .signature-box img { display: block; margin-left: auto; max-width: 220px; max-height: 76px; object-fit: contain; }
 
-    #expiry { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+    #expiry { display: none !important; }
     [hidden] { display: none !important; }
 
-    @media (max-width: 900px) {
-      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 740px) {
       .route-map-image,
-      .route-map-img {
-        width: 100%;
-        height: auto;
-      }
+      .route-map-img { width: 500%; max-width: none; height: auto; }
     }
     @media (max-width: 600px) {
       .portal-badge { display: none; }
@@ -723,7 +353,7 @@
           return value;
         }
       };
-      const createInfoRow = (label, value, className) => {
+      const createInfoRow = (label, value, className, valueClassName) => {
         if (value === undefined || value === null || String(value).trim() === '') return null;
         const row = document.createElement('div');
         row.className = `info-row${className ? ` ${className}` : ''}`;
@@ -731,7 +361,7 @@
         labelElement.className = 'info-label';
         labelElement.textContent = label;
         const valueElement = document.createElement('span');
-        valueElement.className = 'info-value';
+        valueElement.className = `info-value${valueClassName ? ` ${valueClassName}` : ''}`;
         valueElement.textContent = String(value);
         row.append(labelElement, valueElement);
         return row;
@@ -749,7 +379,7 @@
         right.className = 'card-header-right';
         const pill = document.createElement('span');
         pill.className = 'card-pill';
-        pill.textContent = openByDefault ? 'Active' : 'Click to View';
+        pill.textContent = 'Active';
         const chev = document.createElement('span');
         chev.className = 'card-chev';
         chev.textContent = '▲';
@@ -758,8 +388,8 @@
 
         const body = document.createElement('div');
         body.className = 'card-body';
-        rows.forEach(([label, value, className]) => {
-          const row = createInfoRow(label, value, className);
+        rows.forEach(([label, value, className, valueClassName]) => {
+          const row = createInfoRow(label, value, className, valueClassName);
           if (row) body.appendChild(row);
         });
         if (!body.childElementCount) return null;
@@ -767,7 +397,6 @@
         header.addEventListener('click', () => {
           const isOpen = card.classList.toggle('is-open');
           header.setAttribute('aria-expanded', String(isOpen));
-          pill.textContent = isOpen ? 'Active' : 'Click to View';
         });
 
         card.append(header, body);
@@ -891,11 +520,14 @@
         card.appendChild(title);
         const src = normalizeBase64Map(value);
         if (src) {
+          const scrollWrap = document.createElement('div');
+          scrollWrap.className = 'route-map-scroll';
           const image = document.createElement('img');
           image.className = 'route-map-image route-map-img';
           image.src = src;
           image.alt = 'Selected route map';
-          card.appendChild(image);
+          scrollWrap.appendChild(image);
+          card.appendChild(scrollWrap);
           const legend = document.createElement('div');
           legend.className = 'route-map-legend';
           const start = document.createElement('span');
@@ -1059,20 +691,20 @@
               ['Transit Quantity', formatQuantity(
                 firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip),
                 unit
-              )],
-              ['Consignee Name', pass.consignee_name],
+              ), 'qty-row', 'badge-qty'],
+              ['Consignee Name', pass.consignee_name, null, 'plain-value'],
               ['Delivery Location', firstPresent(
                 pass.delivery_location,
                 pass.mineral_delivery_address,
                 pass.consignee_address
-              )],
+              ), null, 'plain-value'],
               ['Within Tamil Nadu', withinState]
-            ], false);
+            ], true);
             if (mineralCard) recordElement.appendChild(mineralCard);
 
             const stockyardCard = createCard('📜 Pass & Stockyard Credentials', [
-              ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number)],
-              ['Stockyard Name', stockyardLabel],
+              ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number), null, 'val-pass-code'],
+              ['Stockyard Name', stockyardLabel, null, 'bold-value'],
               ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address)],
               ['Total Approved Qty', formatQuantity(
                 firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty),
@@ -1081,12 +713,12 @@
               ['Used Qty', formatQuantity(
                 firstPresent(pass.used_quantity, pass.used_qty),
                 unit
-              )],
+              ), null, 'val-used-qty'],
               ['Remaining Balance Qty', formatQuantity(
                 firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty),
                 unit
-              )]
-            ], false);
+              ), null, 'val-balance-qty']
+            ], true);
             if (stockyardCard) recordElement.appendChild(stockyardCard);
 
             const applicantCard = createCard('🏢 Lessee & Applicant Details', [
@@ -1096,7 +728,7 @@
                 applicant.applicant_name,
                 pass.applicant_name,
                 data.applicant_name
-              ) || 'Not available in this shared record'],
+              ) || 'Not available in this shared record', null, 'bold-value'],
               ['Lessee Member ID', firstPresent(
                 applicant.membercode,
                 applicant.member_code,
@@ -1105,7 +737,7 @@
                 applicant.lessee_member_id,
                 pass.membercode,
                 pass.member_id
-              ) || 'Not available in this shared record'],
+              ) || 'Not available in this shared record', null, 'plain-value'],
               ['District Name', firstPresent(
                 applicant.districtname,
                 applicant.district_name,
@@ -1113,22 +745,22 @@
                 applicant.comm_district,
                 pass.district_name,
                 pass.district
-              ) || 'Not available in this shared record'],
+              ) || 'Not available in this shared record', null, 'plain-value'],
               ['Applicant Address', firstPresent(
                 applicant.address,
                 applicant.comm_address,
                 applicant.applicant_address,
                 pass.applicant_address,
                 pass.address
-              ) || 'Not available in this shared record'],
+              ) || 'Not available in this shared record', null, 'plain-value'],
               ['PAN Number', firstPresent(
                 applicant.pannumber,
                 applicant.pan_number,
                 applicant.PAN,
                 pass.pannumber,
                 pass.pan_number
-              ) || 'Not available in this shared record']
-            ], false);
+              ) || 'Not available in this shared record', null, 'plain-value']
+            ], true);
             if (applicantCard) recordElement.appendChild(applicantCard);
 
             const routeMapValue = firstPresent(
@@ -1152,11 +784,8 @@
 
             gateWrap.hidden = true;
             recordElement.hidden = false;
-            const expiry = new Date(Number(response.expiresAt));
-            if (expiry && Number.isFinite(expiry.getTime())) {
-              expiryElement.textContent = `Available until ${expiry.toLocaleString()}.`;
-              expiryElement.hidden = false;
-            }
+            expiryElement.hidden = true;
+            expiryElement.textContent = '';
           }).catch(error => {
             console.error('[data page] Could not load PDF record:', error?.code || error);
             showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
