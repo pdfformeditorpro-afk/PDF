@@ -178,13 +178,47 @@
     /* Requested field styling */
     .info-value.plain-value { font-weight: 400; color: var(--ink); }
     .info-value.bold-value { font-weight: 700; color: var(--heading); }
-    .badge-plate { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--yellow-bg); color: var(--yellow-ink); font-weight: 700; }
-    .badge-qty { display: inline-block; padding: 3px 10px; border-radius: 6px; background: #DBEAFE; color: #1E40AF; font-weight: 700; }
+    .badge-plate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 4px 14px;
+      border-radius: 6px;
+      background: var(--yellow-bg);
+      color: var(--yellow-ink);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .badge-qty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 4px 14px;
+      border-radius: 6px;
+      background: #DBEAFE;
+      color: #1E40AF;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-state {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 4px 14px;
+      border-radius: 6px;
+      background: #DCFCE7;
+      color: #166534;
+      font-weight: 700;
+      white-space: nowrap;
+    }
     .val-pass-code { color: #3F67A7; font-weight: 700; }
     .val-used-qty { color: #FBBC06; font-weight: 700; }
     .val-balance-qty { color: #10B759; font-weight: 700; }
-    .highlight-row .info-value { color: #16a34a; font-weight: 700; }
-    .highlight-row.expiry .info-value { color: var(--red-ink); font-weight: 700; }
+    .highlight-row.start-time .info-value { color: #10B759; font-weight: 700; }
+    .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
 
     /* Route Map Card: 5x width of original 688.63px (~3443px) with horizontal scroll on desktop */
     .route-map-card { padding: 1.2rem; }
@@ -663,26 +697,22 @@
               'Direct Route'
             );
             const vehicleCard = createCard('🚚 Vehicle & Transport Details', [
-              ['Vehicle Registration', pass.vehicle_number, 'plate-row'],
-              ['Vehicle Type', pass.vehicle || pass.vehicle_type],
-              ['Driver Name', pass.driver_name],
-              ['Driver Phone', pass.driver_number || pass.driver_phone],
-              ['Driver License No', pass.driver_license || pass.license_number],
-              ['Travel Via Route', viaRoute],
-              ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row'],
+              ['Vehicle Registration', pass.vehicle_number, 'plate-row', 'badge-plate'],
+              ['Vehicle Type', pass.vehicle || pass.vehicle_type, null, 'plain-value'],
+              ['Driver Name', pass.driver_name, null, 'plain-value'],
+              ['Driver Phone', pass.driver_number || pass.driver_phone, null, 'plain-value'],
+              ['Driver License No', pass.driver_license || pass.license_number, null, 'plain-value'],
+              ['Travel Via Route', viaRoute, null, 'plain-value'],
+              ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row start-time'],
               ['Transit Expiry Time', formatDateTime(expiryValue), 'highlight-row expiry']
             ], true);
-            if (vehicleCard) {
-              const plate = vehicleCard.querySelector('.plate-row .info-value');
-              if (plate) plate.classList.add('badge-plate');
-              recordElement.appendChild(vehicleCard);
-            }
+            if (vehicleCard) recordElement.appendChild(vehicleCard);
 
             const withinState = firstPresent(
               pass.within_tamil_nadu,
               pass.within_tamilnadu,
               pass.is_within_tamil_nadu,
-              pass.is_within_tamilnadu,
+              pass.is_within_tamil_nadu,
               pass.mineral_delivery_location
             );
             const mineralCard = createCard('⛰️ Mineral & Consignee Details', [
@@ -698,18 +728,18 @@
                 pass.mineral_delivery_address,
                 pass.consignee_address
               ), null, 'plain-value'],
-              ['Within Tamil Nadu', withinState]
+              ['Within Tamil Nadu', withinState, 'state-row', 'badge-state']
             ], true);
             if (mineralCard) recordElement.appendChild(mineralCard);
 
             const stockyardCard = createCard('📜 Pass & Stockyard Credentials', [
               ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number), null, 'val-pass-code'],
               ['Stockyard Name', stockyardLabel, null, 'bold-value'],
-              ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address)],
+              ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address), null, 'plain-value'],
               ['Total Approved Qty', formatQuantity(
                 firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty),
                 unit
-              )],
+              ), null, 'plain-value'],
               ['Used Qty', formatQuantity(
                 firstPresent(pass.used_quantity, pass.used_qty),
                 unit
