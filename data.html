@@ -8,16 +8,17 @@
   <style>
     :root {
       color-scheme: light;
-      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --navy-top: #0b234d;
       --navy-dark: #07142b;
-      --bg: #eef2f6;
+      --bg: #f4f7f6;
       --surface: #ffffff;
       --line: #dbe3ec;
       --blue-tint: #eff6ff;
       --blue-border: #bfdbfe;
       --blue-btn: #1d4ed8;
-      --ink: #0f172a;
+      --ink: #2d3748;
+      --heading: #0f172a;
       --muted: #64748b;
       --amber-a: #c55d00;
       --amber-b: #9e4300;
@@ -30,7 +31,7 @@
       --red-ink: #b91c1c;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -39,6 +40,24 @@
       background: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .public-container {
+      min-height: 100vh;
+      background-color: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
     }
 
     /* Top Official Header */
@@ -127,7 +146,7 @@
       padding: 24px 18px 56px;
     }
 
-    /* Location Gate (Screenshot 1 & 7) */
+    /* Location Gate */
     .gate-wrap {
       min-height: calc(100vh - 135px);
       display: grid;
@@ -182,7 +201,7 @@
       margin: 0 0 10px;
       font-size: 21px;
       font-weight: 800;
-      color: var(--ink);
+      color: var(--heading);
     }
 
     .gate-desc {
@@ -226,7 +245,7 @@
 
     .gate-note strong {
       display: block;
-      color: var(--ink);
+      color: var(--heading);
       font-size: 12.5px;
       margin-bottom: 2px;
     }
@@ -376,7 +395,7 @@
     .metric-value {
       font-size: 13.5px;
       font-weight: 800;
-      color: var(--ink);
+      color: var(--heading);
       margin-top: 2px;
       overflow-wrap: anywhere;
     }
@@ -416,7 +435,7 @@
       margin: 0;
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--heading);
     }
 
     .card-header-right {
@@ -458,8 +477,12 @@
       transform: rotate(180deg);
     }
 
-    .card-body { display: none; padding: 4px 20px 10px; }
-    .detail-card.is-open .card-body { display: block; }
+    .card-body { display: none; padding: 1.2rem; }
+    .detail-card.is-open .card-body {
+      display: block;
+      -webkit-animation: fadeIn 0.25s ease-in-out;
+      animation: fadeIn 0.25s ease-in-out;
+    }
 
     .info-row {
       display: grid;
@@ -471,7 +494,7 @@
     }
     .info-row:last-child { border-bottom: 0; }
     .info-label { color: var(--muted); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
-    .info-value { color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: right; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .info-value { color: var(--heading); font-size: 13.5px; font-weight: 700; text-align: right; overflow-wrap: anywhere; white-space: pre-wrap; }
 
     .badge-plate {
       display: inline-block;
@@ -485,20 +508,20 @@
     .highlight-row.expiry .info-value { color: var(--red-ink); }
 
     /* Route Map Card */
-    .route-map-card { padding: 18px 20px 20px; }
-    .route-map-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
-   .route-map-image,
-.route-map-img {
-  display: block;
-  width: 688.63px;
-  height: 482.63px;
-  max-width: 100%;
-  margin: 0 auto;
-  border-radius: 8px;
-  border: 1px solid #e3e7ee;
-  object-fit: contain;
-  background: #fff;
-}
+    .route-map-card { padding: 1.2rem; }
+    .route-map-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--heading); }
+    .route-map-image,
+    .route-map-img {
+      display: block;
+      width: 688.63px;
+      height: 482.63px;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid #e3e7ee;
+      object-fit: contain;
+      background: #fff;
+    }
     .route-map-legend {
       display: flex;
       align-items: center;
@@ -561,6 +584,13 @@
     @media (max-width: 900px) {
       .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 740px) {
+      .route-map-image,
+      .route-map-img {
+        width: 100%;
+        height: auto;
+      }
+    }
     @media (max-width: 600px) {
       .portal-badge { display: none; }
       .metrics-grid { grid-template-columns: 1fr; }
@@ -571,7 +601,7 @@
     }
   </style>
 </head>
-<body>
+<body class="public-container">
   <header class="portal-header">
     <div class="portal-header-inner">
       <div class="brand">
@@ -862,7 +892,7 @@
         const src = normalizeBase64Map(value);
         if (src) {
           const image = document.createElement('img');
-          image.className = 'route-map-image';
+          image.className = 'route-map-image route-map-img';
           image.src = src;
           image.alt = 'Selected route map';
           card.appendChild(image);
