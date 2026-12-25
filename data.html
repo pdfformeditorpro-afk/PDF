@@ -131,6 +131,38 @@
     .highlight-row.expiry .info-value { color: #ff9aa6; }
     .route-map-card { padding: 14px; }
     .route-map-card h2 { margin: 0 0 12px; font-size: 15px; }
+    .route-map-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .route-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .route-map-legend b {
+      display: inline-grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11px;
+    }
+    .route-map-legend .lg-s { background: #16a34a; }
+    .route-map-legend .lg-e { background: #dc2626; }
+    .verification-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(5, 14, 25, .36);
+      font-size: 12px;
+    }
     .signature-card { padding: 14px; }
     .signature-card h2 { margin: 0 0 12px; font-size: 15px; }
     .signature-card img {
@@ -286,7 +318,7 @@
         statusPill.className = 'status-pill';
         const source = document.createElement('span');
         source.className = 'verification-tag';
-        source.textContent = 'Pass details from Mimas';
+        source.textContent = '✓ Mimas record captured';
         badges.append(statusPill, source);
         header.appendChild(badges);
         let timer = null;
@@ -322,8 +354,8 @@
           const remainingSeconds = seconds % 60;
           timer.classList.toggle('expired', !!expired);
           timer.textContent = expired
-            ? `Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
-            : `Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
+            ? `⏱️ Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
+            : `⏱️ Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
         };
         updateCountdown();
         if (expiryDate) window.setInterval(updateCountdown, 1000);
@@ -368,12 +400,18 @@
         const card = document.createElement('section');
         card.className = 'detail-card signature-card';
         const title = document.createElement('h2');
-        title.textContent = 'Digital Signature';
+        title.textContent = 'Assistant Director Signature & Seal';
         const image = document.createElement('img');
         image.src = imageSource;
-        image.alt = 'Pass digital signature';
+        image.alt = 'Assistant Director signature and seal';
         card.append(title, image);
         return card;
+      };
+      const createVerificationFooter = () => {
+        const footer = document.createElement('footer');
+        footer.className = 'verification-footer';
+        footer.textContent = `🕒 Verification Checked: ${formatDateTime(new Date())}`;
+        return footer;
       };
       const createRouteMapCard = value => {
         const card = document.createElement('section');
@@ -391,6 +429,20 @@
           image.src = value;
           image.alt = 'Shared route map';
           card.appendChild(image);
+          const legend = document.createElement('div');
+          legend.className = 'route-map-legend';
+          const start = document.createElement('span');
+          const startMarker = document.createElement('b');
+          startMarker.className = 'lg-s';
+          startMarker.textContent = 'S';
+          start.append(startMarker, document.createTextNode('Start'));
+          const end = document.createElement('span');
+          const endMarker = document.createElement('b');
+          endMarker.className = 'lg-e';
+          endMarker.textContent = 'E';
+          end.append(endMarker, document.createTextNode('End (destination)'));
+          legend.append(start, end);
+          card.appendChild(legend);
         } else {
           const message = document.createElement('p');
           message.textContent = 'Route map is unavailable or invalid.';
@@ -585,6 +637,7 @@
           if (data.route_map !== undefined) {
             recordElement.appendChild(createRouteMapCard(data.route_map));
           }
+          recordElement.appendChild(createVerificationFooter());
           const signatureCard = createSignatureCard(firstPresent(
             pass.adsign,
             pass.signature,
