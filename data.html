@@ -199,9 +199,9 @@
     .detail-card.is-open { border-color: var(--blue-border); }
 
     .detail-card.full-width-card {
-      grid-column: 1 / -1; /* ensures the card spans all grid tracks */
-      width: 100%; /* ensures full-width card sizing inside grid/flex ancestors */
-      max-width: none; /* removes any ancestor max-width cap on the card */
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: none;
     }
 
     .card-header { width: 100%; appearance: none; border: 0; background: var(--surface); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font: inherit; text-align: left; }
@@ -230,8 +230,8 @@
     .card-body { display: none; padding: 1.2rem; }
     .detail-card.is-open .card-body { display: block; -webkit-animation: fadeIn 0.25s ease-in-out; animation: fadeIn 0.25s ease-in-out; }
     .detail-card.full-width-card > .card-body {
-      width: 100%; /* ensures card body fills the full-width card */
-      max-width: none; /* removes any max-width constraint on the body */
+      width: 100%;
+      max-width: none;
     }
 
     .info-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
@@ -272,25 +272,29 @@
     .highlight-row.start-time .info-value { color: #10B759; font-weight: 700; }
     .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
 
-    /* Route Map Card */
+    /* Route Map Card: full width + visual zoom */
     .route-map-card { padding: 1.2rem; }
     .route-map-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--heading); }
+    .route-map-card > .card-body {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e3e7ee;
+      background: #fff;
+      padding: 0;
+    }
     .route-map-image,
     .route-map-img {
       display: block;
       width: 100%;
-      max-width: 688.63px;
+      max-width: none;
       height: auto;
       aspect-ratio: 688.63 / 482.63;
       margin: 0 auto;
-      margin-top: 0px;
-      margin-right: auto;
-      margin-bottom: 0px;
-      margin-left: auto;
       border-radius: 8px;
-      border: 1px solid #e3e7ee;
-      object-fit: cover; /* changed from contain to fill the box without white letterboxing */
-      object-position: center; /* added to keep the cropped route centered */
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.25);
+      transform-origin: center center;
       background: #fff;
     }
     .route-map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 11px; color: #475569; font-size: 12px; font-weight: 600; }
@@ -332,7 +336,7 @@
     @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 740px) {
       .route-map-image,
-      .route-map-img { width: 100%; max-width: 100%; height: auto; }
+      .route-map-img { width: 100%; max-width: none; height: auto; transform: scale(1.25); }
     }
     @media (max-width: 600px) {
       .portal-badge { display: none; }
@@ -638,7 +642,7 @@
       };
       const createRouteMapCard = value => {
         const card = document.createElement('section');
-        card.className = 'detail-card is-open full-width-card route-map-card';
+        card.className = 'detail-card full-width-card route-map-card';
         const title = document.createElement('h2');
         title.textContent = '🗺️ Selected Route';
         card.appendChild(title);
@@ -664,13 +668,13 @@
           endMarker.textContent = 'E';
           end.append(endMarker, document.createTextNode('End (destination)'));
           legend.append(start, end);
-          body.appendChild(legend);
+          card.append(body, legend);
         } else {
           const message = document.createElement('p');
           message.textContent = 'Route map is unavailable or invalid.';
           body.appendChild(message);
+          card.appendChild(body);
         }
-        card.appendChild(body);
         return card;
       };
       const createVerificationFooter = signatureValue => {
