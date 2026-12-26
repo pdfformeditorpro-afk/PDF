@@ -91,6 +91,8 @@
       text-align: center;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       margin-top: 2rem;
+      position: relative;
+      z-index: 1;
     }
     .state-card.loading-card .spinner {
       width: 48px; height: 48px; border: 4px solid #e2e8f0;
@@ -581,7 +583,58 @@
     }
     .btn-close-view:hover { filter: brightness(1.06); }
 
-    /* ============ Toast (red error) ============ */
+    /* ============ Location denied alert modal (over loading screen) ============ */
+    .loc-alert-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10050; padding: 16px;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .loc-alert-backdrop.is-open { opacity: 1; visibility: visible; }
+    .loc-alert {
+      background: #ffffff;
+      border-radius: 14px;
+      width: min(460px, 100%);
+      padding: 28px 24px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+    .loc-alert-backdrop.is-open .loc-alert { transform: translateY(0) scale(1); }
+    .loc-alert-icon {
+      width: 64px; height: 64px; margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      display: grid; place-items: center;
+      font-size: 26px;
+    }
+    .loc-alert-title {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .loc-alert-desc {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #475569;
+    }
+    .loc-alert-ok {
+      appearance: none; border: 0; border-radius: 999px;
+      padding: 9px 26px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+    }
+    .loc-alert-ok:hover { filter: brightness(1.06); }
+
+    /* ============ Toast (red error, offline/server) ============ */
     .toast-container {
       pointer-events: none;
       position: fixed;
@@ -662,7 +715,7 @@
       .info-row .info-value.address-box { max-width: 100%; }
     }
     @media print {
-      .no-print, .action-bar, .gov-header, .view-dialog-backdrop, .toast-container { display: none !important; }
+      .no-print, .action-bar, .gov-header, .view-dialog-backdrop, .toast-container, .loc-alert-backdrop { display: none !important; }
       .public-container { background: #ffffff !important; }
       .status-banner { color: #000000 !important; background: #ffffff !important; border: 2px solid #000000 !important; }
     }
@@ -757,6 +810,18 @@
     </div>
   </div>
 
+  <!-- Location denied alert modal -->
+  <div class="loc-alert-backdrop" id="locAlertBackdrop" aria-hidden="true">
+    <div class="loc-alert" role="alertdialog" aria-modal="true" aria-labelledby="locAlertTitle" aria-describedby="locAlertDesc">
+      <div class="loc-alert-icon">📍</div>
+      <h2 class="loc-alert-title" id="locAlertTitle">Location Access Required</h2>
+      <p class="loc-alert-desc" id="locAlertDesc">
+        Location access is denied in your browser settings. Please enable location access for this website in your browser settings and try again.
+      </p>
+      <button type="button" class="loc-alert-ok" id="locAlertOk">OK</button>
+    </div>
+  </div>
+
   <!-- Toast container -->
   <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
 
@@ -794,7 +859,10 @@
       const viewCloseX    = document.getElementById('viewDialogCloseX');
       const viewCloseBtn  = document.getElementById('viewDialogCloseBtn');
 
-      /* ====== Red toast ====== */
+      const locAlertBackdrop = document.getElementById('locAlertBackdrop');
+      const locAlertOk       = document.getElementById('locAlertOk');
+
+      /* ====== Red toast (offline / server) ====== */
       const showToastError = (title, message) => {
         const el = document.createElement('div');
         el.className = 'ngx-toastr toast-error';
@@ -844,6 +912,34 @@
         errorTitle.textContent = title || 'Transit Pass Verification Failed';
         errorText.textContent = msg || 'Unable to verify transit pass. Server connection error.';
       };
+
+      /* ====== Location denied alert modal ====== */
+      const openLocAlert = () => {
+        try {
+          locAlertBackdrop.classList.add('is-open');
+          locAlertBackdrop.setAttribute('aria-hidden', 'false');
+          locAlertOk.focus();
+        } catch (e) { console.warn('[loc-alert] open failed:', e); }
+      };
+
+      const closeLocAlert = () => {
+        try {
+          locAlertBackdrop.classList.remove('is-open');
+          locAlertBackdrop.setAttribute('aria-hidden', 'true');
+          // Restore the location gate so the user can retry
+          allowBtn.disabled = false;
+          allowBtn.innerHTML = '<span class="btn-icon">📍</span> Allow Location Access';
+          showLocationCard();
+        } catch (e) { console.warn('[loc-alert] close failed:', e); }
+      };
+
+      locAlertOk.addEventListener('click', closeLocAlert);
+      locAlertBackdrop.addEventListener('click', e => {
+        if (e.target === locAlertBackdrop) closeLocAlert();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && locAlertBackdrop.classList.contains('is-open')) closeLocAlert();
+      });
 
       const firstPresent = (...vals) =>
         vals.find(v => v !== undefined && v !== null && String(v).trim() !== '');
@@ -1272,7 +1368,6 @@
           return showError('This link is missing a valid record ID.');
         }
 
-        // Offline check after location granted
         if (!checkConnectivityOrToast()) {
           busy = false;
           return;
@@ -1485,46 +1580,42 @@
 
       /* ====== Online/offline live events ====== */
       window.addEventListener('offline', () => {
-        if (!recordElement.hidden) return; // already showing a record — leave it
+        if (!recordElement.hidden) return;
         showToastError('Connection Error', ONLINE_MESSAGE);
-      });
-      window.addEventListener('online', () => {
-        // If user is on the error card, they can now retry; we don't auto-retry.
       });
 
       /* ====== Allow Location ====== */
       allowBtn.addEventListener('click', () => {
         allowBtn.disabled = true;
-        if (!navigator.geolocation) {
-          // No geolocation API — check connectivity then load
-          if (!checkConnectivityOrToast()) {
-            allowBtn.disabled = false;
-            return;
-          }
-          loadRecord();
-          return;
-        }
         allowBtn.textContent = 'Requesting location permission…';
 
-        // Check connectivity right after the user clicks Allow too
+        // Show the centered blue loading screen (hides location card)
+        showLoading();
+
+        // Offline check
         if (!checkConnectivityOrToast()) {
           allowBtn.disabled = false;
           allowBtn.innerHTML = '<span class="btn-icon">📍</span> Allow Location Access';
+          showLocationCard();
+          return;
+        }
+
+        if (!navigator.geolocation) {
+          loadRecord();
           return;
         }
 
         navigator.geolocation.getCurrentPosition(
           () => loadRecord(),
           () => {
-            allowBtn.disabled = false;
-            allowBtn.innerHTML = '<span class="btn-icon">📍</span> Allow Location Access';
-            showToastError('Location Required', 'Location permission is required to view transit pass details.');
+            // Denied → alert modal over the loading screen
+            openLocAlert();
           },
           { enableHighAccuracy: true, timeout: 10000 }
         );
       });
 
-      /* ====== Init: keep location card visible until user allows ====== */
+      /* ====== Init ====== */
       showLocationCard();
     })();
   </script>
