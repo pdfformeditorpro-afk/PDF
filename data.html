@@ -6,527 +6,530 @@
   <meta name="theme-color" content="#0b234d">
   <title>Mines &amp; Minerals Transit Pass Verification</title>
   <style>
-    :root {
-      color-scheme: light;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --navy-top: #0b234d;
-      --navy-dark: #07142b;
-      --bg: #f4f7f6;
-      --surface: #ffffff;
-      --line: #dbe3ec;
-      --blue-tint: #eff6ff;
-      --blue-border: #bfdbfe;
-      --blue-btn: #1d4ed8;
-      --ink: #2d3748;
-      --heading: #0f172a;
-      --muted: #64748b;
-      --amber-a: #c55d00;
-      --amber-b: #9e4300;
-      --expired-pill: #b93822;
-      --yellow-bg: #fef3c7;
-      --yellow-ink: #92400e;
-      --green-bg: #dcfce7;
-      --green-ink: #15803d;
-      --red-bg: #fee2e2;
-      --red-ink: #b91c1c;
-      --dot-color: #f87171;
-    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(-4px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Pulse animation — active green/neutral */
-    @keyframes pulseDot {
-      0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
-      70%  { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-    }
-
-    /* Pulse animation — expired red (#f87171) */
-    @keyframes pulse-red {
-      0%   { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7); }
-      70%  { box-shadow: 0 0 0 7px rgba(248, 113, 113, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
-    }
-
+    /* ============ Your SCSS flattened ============ */
     .public-container {
       min-height: 100vh;
-      background-color: var(--bg);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
+      background-color: #f4f7f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2d3748;
     }
 
-    /* Top Official Header */
-    .portal-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-dark) 100%);
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 2px 10px rgba(7, 20, 43, 0.22);
+    /* Header Branding */
+    .gov-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .gov-header .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .gov-header .logo-box { display: flex; align-items: center; gap: 1rem; }
+    .gov-header .tn-logo { height: 52px; width: auto; }
+    .gov-header .header-text { display: flex; flex-direction: column; }
+    .gov-header .header-text .sub-title {
+      font-size: 0.72rem; letter-spacing: 1.5px; color: #93c5fd;
+      font-weight: 600; text-transform: uppercase;
+    }
+    .gov-header .header-text .main-title {
+      font-size: 1.15rem; font-weight: 700; margin: 2px 0;
+      color: #ffffff; line-height: 1.2;
+    }
+    .gov-header .header-text .gov-tag {
+      font-size: 0.7rem; color: #cbd5e1; font-weight: 500;
+    }
+    .gov-header .header-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 0.9rem; border-radius: 30px;
+      font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
     }
 
-    .portal-header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    /* Main Container */
+    .main-content { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+    /* State Cards */
+    .state-card {
+      background: #ffffff; padding: 3rem 1.5rem; border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      margin-top: 2rem;
     }
-
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-
-    .emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #fff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    .state-card.loading-card .spinner {
+      width: 48px; height: 48px; border: 4px solid #e2e8f0;
+      border-top-color: #2563eb; border-radius: 50%;
+      animation: spin 1s linear infinite; margin: 0 auto 1.5rem;
     }
-
-    .brand-lines { line-height: 1.2; min-width: 0; }
-    .brand-dept { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #cbd5e1; }
-    .brand-title { font-size: clamp(13.5px, 1.8vw, 17px); font-weight: 800; letter-spacing: 0.015em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-gov { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
-
-    .portal-badge {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 6px 14px;
-      line-height: 1.2;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f1f5f9;
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .state-card.error-card .error-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .state-card.error-card h3 { color: #dc2626; font-weight: 700; }
+    .state-card.error-card .error-text { color: #64748b; margin-bottom: 1.5rem; }
+    .state-card.location-card {
+      background: #ffffff; border-radius: 16px; padding: 3rem 2rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2e8f0; max-width: 580px; margin: 2rem auto 0;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; overflow: hidden;
     }
-
-    /* Main Wrap */
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
+    .state-card.location-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #2563eb);
     }
-
-    /* Location Gate */
-    .gate-wrap { min-height: calc(100vh - 135px); display: grid; place-items: center; padding: 16px 0; }
-    .gate-card { width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); overflow: hidden; text-align: center; }
-    .gate-rainbow { height: 5px; background: linear-gradient(90deg, #f59e0b 0%, #ea580c 36%, #be185d 70%, #2563eb 100%); }
-    .gate-body { padding: 34px 30px 30px; }
-    .gate-pin { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #ffedd5; border: 2px solid #f59e0b; display: grid; place-items: center; font-size: 28px; }
-    .gate-tag {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 4px 12px;
-      line-height: 1.2;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    .state-card.location-card .location-hero-icon {
+      position: relative; width: 84px; height: 84px; border-radius: 50%;
+      background: linear-gradient(135deg, #fef3c7 0%, #fee2e2 100%);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
     }
-    .gate-card h1 { margin: 0 0 10px; font-size: 21px; font-weight: 800; color: var(--heading); }
-    .gate-desc { margin: 0 auto; max-width: 390px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .gate-note { margin: 22px auto 0; max-width: 400px; padding: 13px 15px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 8px; font-size: 12px; color: #475569; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; }
-    .gate-note-i { width: 18px; height: 18px; border-radius: 4px; background: #0284c7; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
-    .gate-note strong { display: block; color: var(--heading); font-size: 12.5px; margin-bottom: 2px; }
-    .btn-allow { margin-top: 22px; appearance: none; border: 0; border-radius: 999px; padding: 12px 32px; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font: 700 13.5px/1 inherit; cursor: pointer; box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28); display: inline-flex; align-items: center; gap: 8px; }
-    .btn-allow:hover { filter: brightness(1.06); }
-
-    #status { margin-top: 16px; padding: 11px 14px; border-radius: 9px; border: 1px solid var(--line); background: #f8fafc; color: #334155; font-size: 12.5px; font-weight: 600; }
-    #status.error { border-color: #fecaca; background: var(--red-bg); color: var(--red-ink); }
-
-    /* Record Layout */
-    #record { display: grid; gap: 16px; }
-
-    /* Hero Banner */
-    .status-banner { background: linear-gradient(135deg, var(--amber-a) 0%, var(--amber-b) 100%); color: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 8px 20px rgba(158, 67, 0, 0.22); }
-    .status-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .badge-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .status-pill {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 4px 12px;
-      line-height: 1.2;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
+    .state-card.location-card .location-hero-icon .icon-symbol { font-size: 2.5rem; z-index: 2; }
+    .state-card.location-card .location-hero-icon .icon-pulse-ring {
+      position: absolute; width: 100%; height: 100%; border-radius: 50%;
+      border: 2px solid #f59e0b;
+      animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
     }
-    .verification-tag { font-size: 12.5px; color: rgba(255, 255, 255, 0.94); font-weight: 500; }
+    .state-card.location-card .location-badge {
+      background: #fef3c7; color: #b45309; font-size: 0.78rem;
+      font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 20px;
+      letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem;
+      border: 1px solid #fde68a;
+    }
+    .state-card.location-card .location-title {
+      font-size: 1.45rem; font-weight: 800; color: #0f172a;
+      margin: 0 0 0.75rem 0; letter-spacing: -0.3px;
+    }
+    .state-card.location-card .location-desc {
+      color: #475569; font-size: 0.96rem; line-height: 1.6;
+      margin: 0 0 1.5rem 0; max-width: 460px;
+    }
+    .state-card.location-card .info-alert-box {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb; border-radius: 10px;
+      padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.75rem;
+      width: 100%; box-sizing: border-box; display: flex;
+      gap: 0.85rem; align-items: flex-start;
+    }
+    .state-card.location-card .info-alert-box .alert-icon {
+      font-size: 1.3rem; line-height: 1; flex-shrink: 0;
+    }
+    .state-card.location-card .info-alert-box .alert-text {
+      font-size: 0.86rem; color: #334155; line-height: 1.5;
+    }
+    .state-card.location-card .info-alert-box .alert-text strong {
+      color: #0f172a; display: block; margin-bottom: 0.2rem;
+    }
+    .state-card.location-card .info-alert-box .alert-text p {
+      margin: 0; color: #64748b;
+    }
+    .state-card.location-card .btn-grant-location {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff; font-size: 1.02rem; font-weight: 700;
+      padding: 0.85rem 2rem; border-radius: 30px; border: none;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: all 0.25s ease; display: inline-flex;
+      align-items: center; gap: 0.6rem; width: 100%; max-width: 320px;
+      justify-content: center;
+    }
+    .state-card.location-card .btn-grant-location:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+    .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
+    .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* ============================================================
-       TIMER PILL — dot + clock icon + text
-       ============================================================ */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Status Banner */
+    .status-banner {
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      color: #ffffff; margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .status-banner.status-valid { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+    .status-banner.status-expired { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+    .status-banner.status-cancelled { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+
+    .status-banner .banner-content {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 1rem; width: 100%;
+    }
+    .status-banner .status-header-row {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; flex-wrap: wrap; gap: 0.75rem;
+    }
     .status-banner .time-left-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
+      display: inline-flex; align-items: center; gap: 0.45rem;
       background: rgba(255, 255, 255, 0.22);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 0.4rem 0.9rem;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 0.4rem 0.9rem; border-radius: 30px;
+      font-size: 0.85rem; font-weight: 700;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
       transition: all 0.3s ease;
-      color: #fff;
-      white-space: nowrap;
     }
-
+    .status-banner .time-left-pill .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background-color: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse-green 1.8s infinite;
+    }
+    .status-banner .time-left-pill .clock-icon { font-size: 0.95rem; }
+    .status-banner .time-left-pill .time-text { letter-spacing: 0.3px; color: #ffffff; }
     .status-banner .time-left-pill.time-expired {
       background: rgba(239, 68, 68, 0.3);
       border-color: rgba(239, 68, 68, 0.5);
     }
-
-    /* Pulse dot — active (white, pulsing) */
-    .time-left-pill .pulse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-      animation: pulseDot 1.6s ease-out infinite;
-      flex-shrink: 0;
-    }
-
-    /* Pulse dot — expired (#f87171, pulse-red) */
-    .time-left-pill.time-expired .pulse-dot {
+    .status-banner .time-left-pill.time-expired .pulse-dot {
       background-color: #f87171;
       box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
       animation: pulse-red 1.8s infinite;
     }
 
-    /* Clock icon */
-    .time-left-pill .clock-icon {
-      display: inline-block;
-      font-size: 13px;
-      line-height: 1;
-      flex-shrink: 0;
+    .status-banner .badge-status { display: flex; flex-direction: column; gap: 0.4rem; }
+    .status-banner .badge-status .status-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.85rem; border-radius: 20px;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.3px;
+    }
+    .status-banner .badge-status .verification-tag {
+      font-size: 0.78rem; color: rgba(255, 255, 255, 0.9); font-weight: 500;
+    }
+    .status-banner .banner-details { text-align: right; }
+    .status-banner .banner-details .label {
+      font-size: 0.7rem; letter-spacing: 1px; color: rgba(255, 255, 255, 0.8); font-weight: 600;
+    }
+    .status-banner .banner-details .dispatch-no {
+      font-size: 1.35rem; font-weight: 800; margin: 2px 0; letter-spacing: 0.5px;
+    }
+    .status-banner .banner-details .sp-no { font-weight: 600; font-size: 0.9rem; }
+    .status-banner .action-bar {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 0.9rem;
+    }
+    .status-banner .action-bar .btn-action {
+      background: #ffffff; color: #1e293b; font-weight: 600;
+      font-size: 0.82rem; padding: 0.45rem 1rem; border-radius: 6px;
+      border: none; cursor: pointer; transition: all 0.2s ease;
+    }
+    .status-banner .action-bar .btn-action:hover {
+      background: #f8fafc; transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     }
 
-    /* Timer text */
-    .time-left-pill .time-text {
-      display: inline-block;
-      white-space: nowrap;
+    @keyframes pulse-green {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    @keyframes pulse-red {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(248, 113, 113, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
     }
 
-    .dispatch-no-block { margin-top: 14px; }
-    .dispatch-no-block .label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.8); }
-    .dispatch-no { margin: 2px 0 0; font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; letter-spacing: 0.03em; word-break: break-all; }
-
-    /* 4-Column Metric Row */
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .metric-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .metric-icon { width: 36px; height: 36px; border-radius: 8px; background: #f8fafc; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
-    .metric-info { display: grid; min-width: 0; }
-    .metric-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-    .metric-value { font-size: 13.5px; font-weight: 800; color: var(--heading); margin-top: 2px; overflow-wrap: anywhere; }
-
-    /* Accordion Detail Cards */
-    .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .detail-card.is-open { border-color: var(--blue-border); }
-
-    .detail-card.full-width-card {
-      grid-column: 1 / -1;
-      width: 100%;
-      max-width: none;
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .metrics-grid .metric-card {
+      background: #ffffff; padding: 1rem 1.2rem; border-radius: 10px;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04); border: 1px solid #e2e8f0;
+    }
+    .metrics-grid .metric-card .metric-icon { font-size: 1.8rem; }
+    .metrics-grid .metric-card .metric-info { display: flex; flex-direction: column; }
+    .metrics-grid .metric-card .metric-info .metric-label {
+      font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;
+    }
+    .metrics-grid .metric-card .metric-info .metric-value {
+      font-size: 1.05rem; font-weight: 700; color: #0f172a;
+    }
+    .metrics-grid .metric-card .metric-info .metric-value.highlight-qty { color: #2563eb; }
+    .metrics-grid .metric-card .metric-info .metric-value.vehicle-plate {
+      color: #d97706; font-family: monospace; letter-spacing: 0.5px;
     }
 
-    .card-header {
-      width: 100%;
-      appearance: none;
-      background: var(--surface);
-      padding: 0.9rem 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-      transition: all 0.2s ease;
-      user-select: none;
-      border-bottom: 1px solid transparent;
-      border: 0;
+    /* Accordion Details Layout */
+    .cards-accordion { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
+    .detail-card {
+      background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03); overflow: hidden;
     }
-    .detail-card.is-open .card-header {
+    .detail-card.full-width-card { grid-column: 1 / -1; }
+    .detail-card.accordion-card { transition: all 0.25s ease-in-out; }
+    .detail-card.accordion-card .card-header {
+      background: #ffffff; padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid transparent; cursor: pointer; user-select: none;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.2s ease; gap: 0.5rem;
+    }
+    .detail-card.accordion-card .card-header:hover { background: #f8fafc; }
+    .detail-card.accordion-card .card-header .header-left { flex: 1 1 auto; min-width: 0; }
+    .detail-card.accordion-card .card-header .header-left h3 {
+      font-size: 0.95rem; font-weight: 700; color: #1e293b; margin: 0;
+      display: flex; align-items: center; gap: 0.45rem;
+      line-height: 1.35; word-break: break-word;
+    }
+    .detail-card.accordion-card .card-header .toggle-badge {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+    .detail-card.accordion-card .card-header .toggle-badge .status-text {
+      font-size: 0.72rem; font-weight: 600; color: #64748b;
+      background: #f1f5f9; padding: 0.2rem 0.55rem; border-radius: 12px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .detail-card.accordion-card .card-header .toggle-badge .chevron-box {
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #f1f5f9; color: #475569;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); flex-shrink: 0;
+    }
+    .detail-card.accordion-card .card-header .toggle-badge .chevron-box .chevron-icon {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .detail-card.accordion-card.is-open {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+    .detail-card.accordion-card.is-open .card-header {
       background: linear-gradient(90deg, #eff6ff 0%, #ffffff 100%);
       border-bottom: 1px solid #dbeafe;
     }
-
-    .card-header h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--heading); }
-    .card-header-right { display: flex; align-items: center; gap: 10px; }
-
-    .card-pill {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 0.2rem 0.55rem;
-      line-height: 1.2;
-      border-radius: 12px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.72rem;
-      font-weight: 600;
-      white-space: nowrap;
+    .detail-card.accordion-card.is-open .card-header h3 { color: #1d4ed8; }
+    .detail-card.accordion-card.is-open .card-header .toggle-badge .status-text {
+      background: #dbeafe; color: #1e40af;
     }
-    .detail-card.is-open .card-pill { background: #dbeafe; color: #1e40af; font-weight: 700; }
-
-    .card-chev {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #334155;
-      display: grid;
-      place-items: center;
-      font-size: 10px;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    .detail-card.accordion-card.is-open .card-header .toggle-badge .chevron-box {
+      background: #2563eb; color: #ffffff;
     }
-    .card-chev svg {
-      display: block;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      pointer-events: none;
-      transition: transform 0.2s ease;
+    .detail-card.accordion-card.is-open .card-header .toggle-badge .chevron-box .chevron-icon {
+      transform: rotate(180deg);
     }
-    .detail-card.is-open .card-chev { background: var(--blue-btn); color: #fff; transform: rotate(180deg); }
-    .detail-card.is-open .card-chev svg { transform: rotate(180deg); }
+    .detail-card .card-body { padding: 1.2rem; animation: fadeIn 0.25s ease-in-out; }
+    .detail-card .info-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 0.55rem 0; border-bottom: 1px dashed #f1f5f9; font-size: 0.86rem;
+    }
+    .detail-card .info-row:last-child { border-bottom: none; }
+    .detail-card .info-row.highlight-row {
+      background: #f8fafc; padding: 0.6rem 0.5rem; border-radius: 6px; margin: 0.2rem 0;
+    }
+    .detail-card .info-row .info-label {
+      color: #64748b; font-weight: 500; flex-shrink: 0; margin-right: 0.75rem;
+    }
+    .detail-card .info-row .info-value {
+      color: #0f172a; text-align: right; word-break: break-word;
+    }
+    .detail-card .info-row .info-value.badge-plate {
+      background: #fef3c7; color: #92400e; padding: 0.15rem 0.5rem;
+      border-radius: 4px; font-family: monospace; font-weight: 700;
+      border: 1px solid #fde68a;
+    }
+    .detail-card .info-row .info-value.badge-qty {
+      background: #dbeafe; color: #1e40af; padding: 0.15rem 0.5rem;
+      border-radius: 4px; font-weight: 700;
+    }
+    .detail-card .info-row .info-value.address-box { max-width: 200px; line-height: 1.3; }
 
-    .card-body { display: none; padding: 1.2rem; }
-    .detail-card.is-open .card-body { display: block; -webkit-animation: fadeIn 0.25s ease-in-out; animation: fadeIn 0.25s ease-in-out; }
-    .detail-card.full-width-card > .card-body {
-      width: 100%;
-      max-width: none;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .info-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
-    .info-row:last-child { border-bottom: 0; }
-    .info-label { color: var(--muted); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
-    .info-value {
-      color: var(--heading);
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: right;
-      justify-self: end;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
+    .badge-tag { padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+    .badge-tag.tag-yes { background: #dcfce7; color: #166534; }
+    .badge-tag.tag-no { background: #fee2e2; color: #991b1b; }
+
+    /* Verification Footer */
+    .verification-footer {
+      background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0;
+      padding: 1.25rem 1.5rem; margin-top: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+    .verification-footer .footer-inner {
+      display: flex; flex-direction: column; gap: 1.25rem; width: 100%;
+    }
+    .verification-footer .disclaimer-card {
+      background: #f8fafc; border-left: 4px solid #2563eb;
+      border-radius: 8px; padding: 0.9rem 1.15rem;
+      width: 100%; box-sizing: border-box;
+    }
+    .verification-footer .disclaimer-card .disclaimer-title {
+      font-weight: 700; color: #1e293b; font-size: 0.88rem;
+      margin-bottom: 0.35rem; display: block;
+    }
+    .verification-footer .disclaimer-card .disclaimer-text {
+      font-size: 0.82rem; color: #475569; line-height: 1.55;
+      margin: 0; width: 100%;
+    }
+    .verification-footer .footer-bottom-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; width: 100%;
+      padding-top: 0.75rem; border-top: 1px dashed #e2e8f0;
+    }
+    .verification-footer .footer-bottom-row .timestamp-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.78rem; color: #475569; font-weight: 600;
+      background: #f1f5f9; padding: 0.35rem 0.85rem;
+      border-radius: 20px; border: 1px solid #e2e8f0;
+    }
+    .verification-footer .footer-bottom-row .timestamp-badge .clock-icon { font-size: 0.85rem; }
+    .verification-footer .footer-bottom-row .stamp-box {
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
+    .verification-footer .footer-bottom-row .stamp-box .ad-signature {
+      height: 50px; width: auto; object-fit: contain;
+    }
+    .verification-footer .footer-bottom-row .stamp-box .stamp-label {
+      font-size: 0.72rem; color: #64748b; font-weight: 600; margin-top: 2px;
     }
 
-    /* Requested field styling */
-    .info-value.plain-value { font-weight: 400; color: var(--ink); }
-    .info-value.bold-value { font-weight: 700; color: var(--heading); }
-    .badge-plate,
-    .badge-qty,
-    .badge-state {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      max-width: 100%;
-      padding: 3px 10px;
-      line-height: 1.2;
-      border-radius: 6px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .badge-plate { background: var(--yellow-bg); color: var(--yellow-ink); font-weight: 400; }
-    .badge-qty { background: #DBEAFE; color: #1E40AF; font-weight: 700; }
-    .badge-state { background: #DCFCE7; color: #166534; font-weight: 700; }
-    .val-pass-code { color: #3F67A7; font-weight: 700; }
-    .val-used-qty { color: #FBBC06; font-weight: 700; }
-    .val-balance-qty { color: #10B759; font-weight: 700; }
-    .highlight-row.start-time .info-value { color: #10B759; font-weight: 700; }
-    .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
-
-    /* ============================================================
-       ROUTE MAP CARD — visible, full width, no zoom
-       ============================================================ */
-    .route-map-card { padding: 1.2rem; }
-    .route-map-card h2 { margin: 0 0 12px; font-size: 1.50rem; font-weight: 640; color: var(--heading); }
-    .route-map-card > .card-body {
-      display: block !important;
-      padding: 0;
-      width: 100%;
-      max-width: none;
-    }
-    .route-map-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 688.63 / 482.63;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid #e3e7ee;
-      background: #fff;
-      min-height: 180px;
-    }
-    .route-map-image,
-    .route-map-img {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      margin: 0;
-      border-radius: 0;
-      border: 0;
-      object-fit: cover;
-      object-position: center;
-      background: #fff;
-    }
-    .route-map-legend {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 11px;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .route-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .route-map-legend b {
-      display: inline-grid;
-      width: 20px;
-      height: 20px;
-      place-items: center;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 11px;
-    }
-    .lg-s { background: #16a34a; }
-    .lg-e { background: #dc2626; }
-
-    /* Footer & Signature */
-    .verification-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .checked-badge {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 10px 12px;
-      line-height: 1.2;
-      border-radius: 80px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-      gap: 0.45rem;
-    }
-    .signature-box { text-align: right; }
-    .signature-box h2 { margin: 4px 0 0; font-size: 11.5px; font-weight: 500; color: var(--muted); }
-    .signature-box img {
-      display: block;
-      margin-left: auto;
-      width: auto;
-      height: 50px;
-      object-fit: contain;
+    /* Tablet */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-content { padding: 1.25rem 1rem; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     }
 
-    #expiry { display: none !important; }
-    [hidden] { display: none !important; }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .gov-header { padding: 0.75rem 1rem; }
+      .gov-header .tn-logo { height: 42px; }
+      .gov-header .header-text .sub-title { font-size: 0.65rem; }
+      .gov-header .header-text .main-title { font-size: 0.95rem; }
+      .gov-header .header-text .gov-tag { font-size: 0.65rem; }
+      .main-content { padding: 1rem 0.75rem; }
+      .status-banner { padding: 1rem; }
+      .status-banner .banner-content {
+        flex-direction: column; align-items: flex-start; gap: 0.75rem;
+      }
+      .status-banner .banner-details { text-align: left; }
+      .metrics-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .action-bar { width: 100%; display: flex; gap: 0.5rem; }
+      .action-bar .btn-action {
+        flex: 1; text-align: center; padding: 0.5rem 0.6rem; font-size: 0.78rem;
+      }
+      .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    @media (max-width: 576px) {
+      .detail-card.accordion-card .card-header .toggle-badge .status-text { display: none; }
+    }
 
-    @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 740px) {
-      .route-map-frame { min-height: 160px; }
+    /* Small Mobile */
+    @media (max-width: 480px) {
+      .gov-header .logo-box { gap: 0.6rem; }
+      .status-banner .banner-details .dispatch-no { font-size: 1.1rem; }
+      .info-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .info-row .info-label { margin-right: 0; }
+      .info-row .info-value { text-align: left; width: 100%; }
+      .info-row .info-value.address-box { max-width: 100%; }
     }
-    @media (max-width: 600px) {
-      .portal-badge { display: none; }
-      .metrics-grid { grid-template-columns: 1fr; }
-      .info-row { grid-template-columns: 1fr; gap: 4px; }
-      .info-value { text-align: left; justify-self: start; }
-      .signature-box { text-align: left; }
-      .signature-box img { margin-left: 0; }
+
+    /* Print */
+    @media print {
+      .no-print, .action-bar, .gov-header { display: none !important; }
+      .public-container { background: #ffffff !important; }
+      .status-banner {
+        color: #000000 !important; background: #ffffff !important;
+        border: 2px solid #000000 !important;
+      }
     }
+
+    /* Route map card (from your SCSS) */
+    .route-map-card .route-map-img {
+      display: block; width: 100%; height: auto;
+      border-radius: 8px; border: 1px solid #e3e7ee;
+    }
+    .route-map-card .route-map-msg {
+      padding: 28px 8px; text-align: center; color: #6c757d;
+      font-size: 16px; font-weight: 600;
+    }
+    .route-map-card .route-map-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;
+      font-size: 13px; color: #444;
+    }
+    .route-map-card .route-map-legend b {
+      display: inline-block; width: 20px; height: 20px; line-height: 20px;
+      text-align: center; border-radius: 50%; color: #fff;
+      margin-right: 4px; font-size: 11px;
+    }
+    .route-map-card .route-map-legend .lg-s { background: #28a745; }
+    .route-map-card .route-map-legend .lg-e { background: #dc3545; }
   </style>
 </head>
 <body class="public-container">
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <div class="brand">
-        <div class="emblem" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="gov-header">
+    <div class="header-inner">
+      <div class="logo-box">
+        <div class="tn-logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="16" stroke="#0b234d" stroke-width="1.8" fill="#f8fafc"/>
             <path d="M18 6L21.5 13.5H14.5L18 6Z" fill="#15803d"/>
             <rect x="12" y="15" width="12" height="9" rx="1.5" fill="#d97706"/>
             <path d="M9 26.5H27" stroke="#0b234d" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="brand-lines">
-          <div class="brand-dept">Department of Geology &amp; Mining</div>
-          <div class="brand-title">Mines &amp; Minerals Transit Pass Verification</div>
-          <div class="brand-gov">Government of Tamil Nadu</div>
+        <div class="header-text">
+          <span class="sub-title">Department of Geology &amp; Mining</span>
+          <span class="main-title">Mines &amp; Minerals Transit Pass Verification</span>
+          <span class="gov-tag">Government of Tamil Nadu</span>
         </div>
       </div>
-      <div class="portal-badge">Official Public Verification Portal</div>
+      <div class="header-badge">Official Public Verification Portal</div>
     </div>
   </header>
 
-  <main>
-    <!-- Step 1: Location Access Gate -->
-    <div class="gate-wrap" id="gateWrap">
-      <section class="gate-card">
-        <div class="gate-rainbow"></div>
-        <div class="gate-body">
-          <div class="gate-pin">📍</div>
-          <div class="gate-tag">Location Access Required</div>
-          <h1>Allow Location Access to View Details</h1>
-          <p class="gate-desc">
-            To view and verify the transit pass details, location permission is required.
-            Please click the button below and allow location access on your browser.
-          </p>
-          <div class="gate-note">
-            <div class="gate-note-i">i</div>
-            <div>
-              <strong>Mandatory Location Verification</strong>
-              Location tracking is required to ensure authentic transport verification and prevent illegal mineral movement under TN Minor Mineral Concession Rules.
-            </div>
-          </div>
-          <button type="button" class="btn-allow" id="allowLocationBtn">📍 Allow Location Access</button>
-          <div id="status" role="status" aria-live="polite" hidden>Connecting securely…</div>
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-content">
+    <div id="gateWrap">
+      <div class="state-card location-card">
+        <div class="location-hero-icon">
+          <span class="icon-symbol">📍</span>
+          <span class="icon-pulse-ring"></span>
         </div>
-      </section>
+        <span class="location-badge">Location Access Required</span>
+        <h2 class="location-title">Allow Location Access to View Details</h2>
+        <p class="location-desc">
+          To view and verify the transit pass details, location permission is required.
+          Please click the button below and allow location access on your browser.
+        </p>
+        <div class="info-alert-box">
+          <span class="alert-icon">ℹ️</span>
+          <div class="alert-text">
+            <strong>Mandatory Location Verification</strong>
+            <p>Location tracking is required to ensure authentic transport verification and prevent illegal mineral movement under TN Minor Mineral Concession Rules.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-grant-location" id="allowLocationBtn">
+          <span class="btn-icon">📍</span> Allow Location Access
+        </button>
+      </div>
+
+      <div class="state-card loading-card" id="loadingCard" hidden>
+        <div class="spinner"></div>
+        <p style="color:#475569;font-weight:600;">Connecting securely…</p>
+      </div>
+
+      <div class="state-card error-card" id="errorCard" hidden>
+        <div class="error-icon">⚠️</div>
+        <h3>Unable to Load Record</h3>
+        <p class="error-text" id="errorText"></p>
+      </div>
     </div>
 
-    <!-- Step 2: Verification Details -->
-    <section id="record" aria-label="PDF data" hidden></section>
-    <p id="expiry" hidden></p>
+    <div id="record" hidden></div>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -544,258 +547,79 @@
         appId: '1:727948786192:android:6b6097bdb6958b9afe2895',
         databaseURL: 'https://bypass-menu-default-rtdb.firebaseio.com'
       };
-      const gateWrap = document.getElementById('gateWrap');
-      const allowLocationBtn = document.getElementById('allowLocationBtn');
-      const status = document.getElementById('status');
+
+      const gateWrap      = document.getElementById('gateWrap');
+      const allowBtn      = document.getElementById('allowLocationBtn');
+      const loadingCard   = document.getElementById('loadingCard');
+      const errorCard     = document.getElementById('errorCard');
+      const errorText     = document.getElementById('errorText');
       const recordElement = document.getElementById('record');
-      const expiryElement = document.getElementById('expiry');
 
-      const showError = message => {
-        status.hidden = false;
-        status.textContent = message;
-        status.classList.add('error');
-        allowLocationBtn.disabled = false;
+      const showError = msg => {
+        loadingCard.hidden = true;
+        errorCard.hidden = false;
+        errorText.textContent = msg;
+        allowBtn.disabled = false;
       };
-      const firstPresent = (...values) =>
-        values.find(value => value !== undefined && value !== null && String(value).trim() !== '');
-      const parseDateTime = value => {
-        if (value == null || value === '') return null;
-        const text = String(value).trim();
-        const match = text.match(
-          /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/
-        );
-        const date = match
-          ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]),
-            Number(match[4]), Number(match[5]), Number(match[6] || 0))
+
+      const firstPresent = (...vals) =>
+        vals.find(v => v !== undefined && v !== null && String(v).trim() !== '');
+
+      const parseDateTime = v => {
+        if (v == null || v === '') return null;
+        const text = String(v).trim();
+        const m = text.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+        const d = m
+          ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))
           : new Date(text);
-        return Number.isFinite(date.getTime()) ? date : null;
+        return Number.isFinite(d.getTime()) ? d : null;
       };
-      const formatDateTime = value => {
-        if (value == null || value === '') return value;
-        const text = String(value).trim();
-        const date = parseDateTime(value);
-        if (!date) return text;
-        const hour = date.getHours();
-        const hour12 = hour % 12 || 12;
-        const pad = number => String(number).padStart(2, '0');
-        return `${pad(date.getDate())}-${pad(date.getMonth() + 1)}-${date.getFullYear()} ` +
-          `${pad(hour12)}:${pad(date.getMinutes())} ${hour < 12 ? 'AM' : 'PM'}`;
-      };
-      const formatQuantity = (value, unit) => {
-        if (value == null || value === '') return value;
-        const text = String(value);
-        return unit && !text.toLowerCase().includes(String(unit).toLowerCase())
-          ? `${text} ${unit}`
-          : text;
-      };
-      const parseVariety = value => {
-        if (Array.isArray(value)) return value.join(', ');
-        if (typeof value !== 'string') return value;
-        try {
-          const parsed = JSON.parse(value);
-          return Array.isArray(parsed) ? parsed.join(', ') : value;
-        } catch {
-          return value;
-        }
-      };
-      const createInfoRow = (label, value, className, valueClassName) => {
-        if (value === undefined || value === null || String(value).trim() === '') return null;
-        const row = document.createElement('div');
-        row.className = `info-row${className ? ` ${className}` : ''}`;
-        const labelElement = document.createElement('span');
-        labelElement.className = 'info-label';
-        labelElement.textContent = label;
-        const valueElement = document.createElement('span');
-        valueElement.className = `info-value${valueClassName ? ` ${valueClassName}` : ''}`;
-        valueElement.textContent = String(value);
-        row.append(labelElement, valueElement);
-        return row;
-      };
-      const setCardOpenState = (card, isOpen) => {
-        card.classList.toggle('is-open', isOpen);
-        const header = card.querySelector('.card-header');
-        const pill = card.querySelector('.card-pill');
-        if (header) header.setAttribute('aria-expanded', String(isOpen));
-        if (pill) pill.textContent = isOpen ? 'Active' : 'Click to View';
-      };
-      const createCard = (title, rows, openByDefault = false) => {
-        const card = document.createElement('section');
-        card.className = `detail-card${openByDefault ? ' is-open' : ''}`;
-        const header = document.createElement('button');
-        header.type = 'button';
-        header.className = 'card-header';
-        header.setAttribute('aria-expanded', String(openByDefault));
-        const heading = document.createElement('h2');
-        heading.textContent = title;
-        const right = document.createElement('span');
-        right.className = 'card-header-right';
-        const pill = document.createElement('span');
-        pill.className = 'card-pill';
-        pill.textContent = openByDefault ? 'Active' : 'Click to View';
 
-        /* Chevron: SVG icon */
-        const chev = document.createElement('span');
-        chev.className = 'card-chev';
-        chev.setAttribute('aria-hidden', 'true');
-        chev.innerHTML = `
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="18" height="18" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor"
-               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-               focusable="false">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>`;
-
-        right.append(pill, chev);
-        header.append(heading, right);
-
-        const body = document.createElement('div');
-        body.className = 'card-body';
-        rows.forEach(([label, value, className, valueClassName]) => {
-          const row = createInfoRow(label, value, className, valueClassName);
-          if (row) body.appendChild(row);
-        });
-        if (!body.childElementCount) return null;
-
-        header.addEventListener('click', () => {
-          const nextOpen = !card.classList.contains('is-open');
-          recordElement.querySelectorAll('.detail-card').forEach(other => {
-            if (!other.classList.contains('route-map-card')) {
-              setCardOpenState(other, other === card && nextOpen);
-            }
-          });
-        });
-
-        card.append(header, body);
-        return card;
+      const formatDateTime = v => {
+        if (v == null || v === '') return v;
+        const d = parseDateTime(v);
+        if (!d) return String(v);
+        const h = d.getHours(), h12 = h % 12 || 12, p = n => String(n).padStart(2, '0');
+        return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()} ${p(h12)}:${p(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
       };
-      const firstRecord = value => {
-        if (Array.isArray(value)) return value[0] || null;
-        if (value && typeof value === 'object') {
-          const key = Object.keys(value)[0];
-          return key === undefined ? null : value[key];
+
+      const formatQuantity = (v, unit) => {
+        if (v == null || v === '') return v;
+        const s = String(v);
+        return unit && !s.toLowerCase().includes(String(unit).toLowerCase()) ? `${s} ${unit}` : s;
+      };
+
+      const parseVariety = v => {
+        if (Array.isArray(v)) return v.join(', ');
+        if (typeof v !== 'string') return v;
+        try { const p = JSON.parse(v); return Array.isArray(p) ? p.join(', ') : v; }
+        catch { return v; }
+      };
+
+      const firstRecord = v => {
+        if (Array.isArray(v)) return v[0] || null;
+        if (v && typeof v === 'object') {
+          const k = Object.keys(v)[0];
+          return k === undefined ? null : v[k];
         }
         return null;
       };
-      const createStatusBanner = (pass, expiryDate) => {
-        const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
-        const banner = document.createElement('section');
-        banner.className = 'status-banner';
-        const header = document.createElement('div');
-        header.className = 'status-header-row';
-        const badges = document.createElement('div');
-        badges.className = 'badge-status';
-        const statusPill = document.createElement('span');
-        statusPill.className = 'status-pill';
-        const source = document.createElement('span');
-        source.className = 'verification-tag';
-        source.textContent = '✓ Digitally Verified Record';
-        badges.append(statusPill, source);
-        header.appendChild(badges);
 
-        /* Timer pill: dot + clock icon + text */
-        let timer = null;
-        let timerText = null;
-        if (expiryDate) {
-          timer = document.createElement('span');
-          timer.className = 'time-left-pill';
-
-          const dot = document.createElement('span');
-          dot.className = 'pulse-dot';
-
-          const clock = document.createElement('span');
-          clock.className = 'clock-icon';
-          clock.textContent = '⏱️';
-
-          timerText = document.createElement('span');
-          timerText.className = 'time-text';
-
-          timer.append(dot, clock, timerText);
-          header.appendChild(timer);
-        }
-
-        const dispatch = document.createElement('div');
-        dispatch.className = 'dispatch-no-block';
-        const label = document.createElement('span');
-        label.className = 'label';
-        label.textContent = 'TRANSIT PASS NO:';
-        const number = document.createElement('h2');
-        number.className = 'dispatch-no';
-        number.textContent = String(firstPresent(
-          pass.transit_number,
-          pass.transit_no,
-          pass.pass_code,
-          pass.sp_no
-        ) || 'Not available');
-        dispatch.append(label, number);
-        banner.append(header, dispatch);
-
-        const updateCountdown = () => {
-          const expired = (expiryDate && expiryDate.getTime() <= Date.now()) ||
-            (!expiryDate && /expired/i.test(apiStatus));
-          banner.classList.toggle('expired', !!expired);
-          statusPill.textContent = expired ? 'Expired Transit Pass' : 'Active Transit Pass';
-
-          if (!timer || !expiryDate) return;
-
-          const seconds = Math.floor(Math.abs(expiryDate.getTime() - Date.now()) / 1000);
-          const hours = Math.floor(seconds / 3600);
-          const minutes = Math.floor((seconds % 3600) / 60);
-          const remainingSeconds = seconds % 60;
-
-          timer.classList.toggle('time-expired', !!expired);
-          timerText.textContent = expired
-            ? `Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
-            : `Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
-        };
-
-        updateCountdown();
-        if (expiryDate) window.setInterval(updateCountdown, 1000);
-        return banner;
-      };
-      const createMetricCard = (icon, label, value) => {
-        const card = document.createElement('div');
-        card.className = 'metric-card';
-        const iconElement = document.createElement('span');
-        iconElement.className = 'metric-icon';
-        iconElement.textContent = icon;
-        const info = document.createElement('div');
-        info.className = 'metric-info';
-        const labelElement = document.createElement('span');
-        labelElement.className = 'metric-label';
-        labelElement.textContent = label;
-        const valueElement = document.createElement('span');
-        valueElement.className = 'metric-value';
-        valueElement.textContent = value === undefined || value === null || value === ''
-          ? 'Not available'
-          : String(value);
-        info.append(labelElement, valueElement);
-        card.append(iconElement, info);
-        return card;
-      };
       const getImageSource = (key, value) => {
         if (typeof value !== 'string' || value.length > 8000000) return '';
-        if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)) {
-          return value;
-        }
-        if (
-          /^(?:adsign|signature|photo|image)$/i.test(key) &&
-          /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value)
-        ) {
+        if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)) return value;
+        if (/^(?:adsign|signature|photo|image)$/i.test(key) && /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value))
           return `data:image/jpeg;base64,${value}`;
-        }
         return '';
       };
+
       const normalizeBase64Map = value => {
         if (value == null) return '';
-        if (typeof value === 'object') {
+        if (typeof value === 'object')
           value = value.base64 || value.data || value.value || value.src || value.url || '';
-        }
         let s = String(value).trim();
         if (!s || s.length > 8000000) return '';
-        if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(s)) {
-          return s.replace(/\s+/g, '');
-        }
+        if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(s)) return s.replace(/\s+/g, '');
         if (/^https?:\/\//i.test(s)) return s;
         s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
         while (s.length % 4) s += '=';
@@ -808,110 +632,292 @@
         return `data:${mime};base64,${s}`;
       };
 
+      /* ---------- Info row builder ---------- */
+      const createInfoRow = (label, value, className, valueClassName) => {
+        if (value === undefined || value === null || String(value).trim() === '') return null;
+        const row = document.createElement('div');
+        row.className = `info-row${className ? ' ' + className : ''}`;
+        const l = document.createElement('span');
+        l.className = 'info-label';
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = `info-value${valueClassName ? ' ' + valueClassName : ''}`;
+        v.textContent = String(value);
+        row.append(l, v);
+        return row;
+      };
+
+      /* ---------- Accordion card ---------- */
+      const setCardOpenState = (card, isOpen) => {
+        card.classList.toggle('is-open', isOpen);
+        const header = card.querySelector('.card-header');
+        const statusText = card.querySelector('.status-text');
+        if (header) header.setAttribute('aria-expanded', String(isOpen));
+        if (statusText) statusText.textContent = isOpen ? 'Active' : 'Click to View';
+      };
+
+      const createCard = (title, rows, openByDefault = false) => {
+        const card = document.createElement('section');
+        card.className = `detail-card accordion-card${openByDefault ? ' is-open' : ''}`;
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'card-header';
+        header.setAttribute('aria-expanded', String(openByDefault));
+
+        const left = document.createElement('div');
+        left.className = 'header-left';
+        const h3 = document.createElement('h3');
+        h3.textContent = title;
+        left.appendChild(h3);
+
+        const toggle = document.createElement('div');
+        toggle.className = 'toggle-badge';
+        const statusText = document.createElement('span');
+        statusText.className = 'status-text';
+        statusText.textContent = openByDefault ? 'Active' : 'Click to View';
+
+        const chevBox = document.createElement('span');
+        chevBox.className = 'chevron-box';
+        chevBox.innerHTML = `
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg"
+               width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               focusable="false" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>`;
+
+        toggle.append(statusText, chevBox);
+        header.append(left, toggle);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        rows.forEach(([l, v, c, vc]) => {
+          const row = createInfoRow(l, v, c, vc);
+          if (row) body.appendChild(row);
+        });
+        if (!body.childElementCount) return null;
+
+        header.addEventListener('click', () => {
+          const nextOpen = !card.classList.contains('is-open');
+          recordElement.querySelectorAll('.detail-card.accordion-card').forEach(other => {
+            setCardOpenState(other, other === card && nextOpen);
+          });
+        });
+
+        card.append(header, body);
+        return card;
+      };
+
+      /* ---------- Status banner ---------- */
+      const createStatusBanner = (pass, expiryDate) => {
+        const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
+        const banner = document.createElement('section');
+        banner.className = 'status-banner status-valid';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'status-header-row';
+
+        const badges = document.createElement('div');
+        badges.className = 'badge-status';
+        const statusPill = document.createElement('span');
+        statusPill.className = 'status-pill';
+        const source = document.createElement('span');
+        source.className = 'verification-tag';
+        source.textContent = '✓ Digitally Verified Record';
+        badges.append(statusPill, source);
+        headerRow.appendChild(badges);
+
+        /* Timer pill */
+        let timer = null, timerText = null;
+        if (expiryDate) {
+          timer = document.createElement('span');
+          timer.className = 'time-left-pill';
+          const dot = document.createElement('span');
+          dot.className = 'pulse-dot';
+          const clock = document.createElement('span');
+          clock.className = 'clock-icon';
+          clock.textContent = '⏱️';
+          timerText = document.createElement('span');
+          timerText.className = 'time-text';
+          timer.append(dot, clock, timerText);
+          headerRow.appendChild(timer);
+        }
+
+        const details = document.createElement('div');
+        details.className = 'banner-details';
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = 'TRANSIT PASS NO:';
+        const num = document.createElement('div');
+        num.className = 'dispatch-no';
+        num.textContent = String(firstPresent(
+          pass.transit_number, pass.transit_no, pass.pass_code, pass.sp_no
+        ) || 'Not available');
+        details.append(label, num);
+
+        const bannerContent = document.createElement('div');
+        bannerContent.className = 'banner-content';
+        bannerContent.append(headerRow, details);
+
+        banner.appendChild(bannerContent);
+
+        const updateCountdown = () => {
+          const expired = (expiryDate && expiryDate.getTime() <= Date.now()) ||
+            (!expiryDate && /expired/i.test(apiStatus));
+          banner.classList.toggle('status-expired', !!expired);
+          banner.classList.toggle('status-valid', !expired);
+          statusPill.textContent = expired ? 'Expired Transit Pass' : 'Active Transit Pass';
+          if (!timer || !expiryDate) return;
+          const sec = Math.floor(Math.abs(expiryDate.getTime() - Date.now()) / 1000);
+          const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+          timer.classList.toggle('time-expired', !!expired);
+          timerText.textContent = expired
+            ? `Expired ${h}h ${m}m ${s}s ago`
+            : `Expires in ${h}h ${m}m ${s}s`;
+        };
+        updateCountdown();
+        if (expiryDate) window.setInterval(updateCountdown, 1000);
+        return banner;
+      };
+
+      /* ---------- Metric card ---------- */
+      const createMetricCard = (icon, label, value, valueClass) => {
+        const card = document.createElement('div');
+        card.className = 'metric-card';
+        const i = document.createElement('span');
+        i.className = 'metric-icon';
+        i.textContent = icon;
+        const info = document.createElement('div');
+        info.className = 'metric-info';
+        const l = document.createElement('span');
+        l.className = 'metric-label';
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = `metric-value${valueClass ? ' ' + valueClass : ''}`;
+        v.textContent = value === undefined || value === null || value === '' ? 'Not available' : String(value);
+        info.append(l, v);
+        card.append(i, info);
+        return card;
+      };
+
+      /* ---------- Route map card ---------- */
       const createRouteMapCard = value => {
         const card = document.createElement('section');
         card.className = 'detail-card full-width-card route-map-card is-open';
-        const title = document.createElement('h2');
-        title.textContent = '🗺️ Selected Route';
-        card.appendChild(title);
         const body = document.createElement('div');
         body.className = 'card-body';
-        body.style.display = 'block';
+
         const src = normalizeBase64Map(value);
         if (src) {
-          const frame = document.createElement('div');
-          frame.className = 'route-map-frame';
-          const image = document.createElement('img');
-          image.className = 'route-map-image route-map-img';
-          image.src = src;
-          image.alt = 'Selected route map';
-          image.onerror = () => {
-            console.error('[route-map] image failed to decode. src head:', image.src.slice(0, 100));
-            frame.innerHTML = '<p style="padding:16px;color:#b91c1c;font-size:13px;">Route map image could not be decoded.</p>';
+          const img = document.createElement('img');
+          img.className = 'route-map-img';
+          img.src = src;
+          img.alt = 'Selected route map';
+          img.onerror = () => {
+            body.innerHTML = '';
+            const msg = document.createElement('div');
+            msg.className = 'route-map-msg';
+            msg.textContent = 'Route map image could not be decoded.';
+            body.appendChild(msg);
           };
-          frame.appendChild(image);
-          body.appendChild(frame);
+          body.appendChild(img);
+
           const legend = document.createElement('div');
           legend.className = 'route-map-legend';
-          const start = document.createElement('span');
-          const startMarker = document.createElement('b');
-          startMarker.className = 'lg-s';
-          startMarker.textContent = 'S';
-          start.append(startMarker, document.createTextNode('Start'));
-          const end = document.createElement('span');
-          const endMarker = document.createElement('b');
-          endMarker.className = 'lg-e';
-          endMarker.textContent = 'E';
-          end.append(endMarker, document.createTextNode('End (destination)'));
-          legend.append(start, end);
+          const s = document.createElement('span');
+          s.innerHTML = '<b class="lg-s">S</b> Start';
+          const e = document.createElement('span');
+          e.innerHTML = '<b class="lg-e">E</b> End (destination)';
+          legend.append(s, e);
           card.append(body, legend);
         } else {
-          const message = document.createElement('p');
-          message.textContent = 'Route map is unavailable or invalid.';
-          body.appendChild(message);
+          const msg = document.createElement('div');
+          msg.className = 'route-map-msg';
+          msg.textContent = 'Route map is unavailable or invalid.';
+          body.appendChild(msg);
           card.appendChild(body);
         }
         return card;
       };
+
+      /* ---------- Verification footer ---------- */
       const createVerificationFooter = signatureValue => {
         const footer = document.createElement('footer');
         footer.className = 'verification-footer';
-        const checked = document.createElement('div');
-        checked.className = 'checked-badge';
-        checked.textContent = `🕒 Verification Checked: ${formatDateTime(new Date())}`;
-        footer.appendChild(checked);
+        const inner = document.createElement('div');
+        inner.className = 'footer-inner';
+
+        const disclaimer = document.createElement('div');
+        disclaimer.className = 'disclaimer-card';
+        const dt = document.createElement('span');
+        dt.className = 'disclaimer-title';
+        dt.textContent = '⚠️ Disclaimer';
+        const dtext = document.createElement('p');
+        dtext.className = 'disclaimer-text';
+        dtext.textContent = 'This is a digitally verified transit pass record issued by the Department of Geology & Mining, Government of Tamil Nadu. Please verify the authenticity through official channels before relying on this information.';
+        disclaimer.append(dt, dtext);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'footer-bottom-row';
+
+        const ts = document.createElement('span');
+        ts.className = 'timestamp-badge';
+        const tsClock = document.createElement('span');
+        tsClock.className = 'clock-icon';
+        tsClock.textContent = '🕒';
+        ts.append(tsClock, document.createTextNode(` Verification Checked: ${formatDateTime(new Date())}`));
+
+        bottom.appendChild(ts);
 
         const sigSrc = getImageSource('adsign', signatureValue);
         if (sigSrc) {
           const box = document.createElement('div');
-          box.className = 'signature-box';
+          box.className = 'stamp-box';
           const img = document.createElement('img');
+          img.className = 'ad-signature';
           img.src = sigSrc;
           img.alt = 'Assistant Director signature and seal';
-          const caption = document.createElement('h2');
-          caption.textContent = 'Assistant Director Signature & Seal';
-          box.append(img, caption);
-          footer.appendChild(box);
+          const cap = document.createElement('span');
+          cap.className = 'stamp-label';
+          cap.textContent = 'Assistant Director Signature & Seal';
+          box.append(img, cap);
+          bottom.appendChild(box);
         }
+
+        inner.append(disclaimer, bottom);
+        footer.appendChild(inner);
         return footer;
       };
 
+      /* ---------- Load record ---------- */
       const loadRecord = () => {
-        const token = new URLSearchParams(window.location.search).get('t') ||
-          new URLSearchParams(window.location.search).get('id') ||
-          '';
+        const token = new URLSearchParams(location.search).get('t') ||
+                      new URLSearchParams(location.search).get('id') || '';
         if (!/^[A-Za-z0-9_-]{32,128}$/.test(token)) {
-          showError('This link is missing a valid record ID.');
-          return;
+          return showError('This link is missing a valid record ID.');
         }
-
         if (!window.firebase?.initializeApp) {
-          showError('Firebase could not load. Check the connection and reload this page.');
-          return;
+          return showError('Firebase could not load. Check the connection and reload this page.');
         }
 
-        status.hidden = false;
-        status.classList.remove('error');
-        status.textContent = 'Connecting securely…';
+        gateWrap.hidden = true;
+        loadingCard.hidden = false;
 
         try {
-          const app = firebase.apps.find(item =>
-            item.options?.projectId === FIREBASE_CONFIG.projectId
-          ) || firebase.initializeApp(FIREBASE_CONFIG);
-          const pdfRecordRef = app.database().ref(`pdfRecords/${token}`);
+          const app = firebase.apps.find(i => i.options?.projectId === FIREBASE_CONFIG.projectId)
+            || firebase.initializeApp(FIREBASE_CONFIG);
+          const ref = app.database().ref(`pdfRecords/${token}`);
 
-          pdfRecordRef.once('value').then(snapshot => {
-            const response = snapshot.val() || {};
+          ref.once('value').then(snap => {
+            const response = snap.val() || {};
             const data = response.data;
-            if (!data || typeof data !== 'object' || Array.isArray(data)) {
-              showError('This PDF record was not found or has expired.');
-              return;
-            }
+            if (!data || typeof data !== 'object' || Array.isArray(data))
+              return showError('This PDF record was not found or has expired.');
             if (!Number.isFinite(Number(response.expiresAt)) ||
-                Number(response.expiresAt) <= Date.now()) {
-              showError('This PDF record was not found or has expired.');
-              return;
-            }
+                Number(response.expiresAt) <= Date.now())
+              return showError('This PDF record was not found or has expired.');
 
             const pass = firstRecord(data.Data || data.data) || data;
             const applicantValue = data.Applicant || data.applicant ||
@@ -920,17 +926,17 @@
             const applicant = Array.isArray(applicantValue)
               ? firstRecord(applicantValue) || {}
               : (applicantValue || {});
-            if (!Object.keys(data).length) {
-              showError('This PDF record has no displayable data.');
-              return;
-            }
+            if (!Object.keys(data).length)
+              return showError('This PDF record has no displayable data.');
 
             recordElement.innerHTML = '';
             const unit = firstPresent(pass.mineral_unit, pass.quantity_unit, pass.unit);
             const expiryValue = pass.end_datetime || pass.valid_to;
             const expiryDate = parseDateTime(expiryValue);
+
             recordElement.appendChild(createStatusBanner(pass, expiryDate));
 
+            /* Metrics */
             const mineralName = firstPresent(pass.mineral_name, pass.mineral_name2);
             const variety = parseVariety(pass.mineral_variety);
             const mineralDisplay = mineralName && variety
@@ -938,184 +944,127 @@
               : firstPresent(mineralName, variety);
             const distanceDuration = pass.travel_distance && pass.travel_hours
               ? `${pass.travel_distance} Kms (${pass.travel_hours})`
-              : firstPresent(
-                pass.travel_distance ? `${pass.travel_distance} Kms` : null,
-                pass.travel_hours
-              );
+              : firstPresent(pass.travel_distance ? `${pass.travel_distance} Kms` : null, pass.travel_hours);
+
             const metrics = document.createElement('section');
             metrics.className = 'metrics-grid';
             metrics.append(
               createMetricCard('⛰️', 'Mineral Transported', mineralDisplay),
-              createMetricCard('⚖️', 'Transit Quantity', formatQuantity(
-                firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip),
-                unit
-              )),
-              createMetricCard('🚚', 'Vehicle Number', pass.vehicle_number),
+              createMetricCard('⚖️', 'Transit Quantity',
+                formatQuantity(firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip), unit),
+                'highlight-qty'),
+              createMetricCard('🚚', 'Vehicle Number', pass.vehicle_number, 'vehicle-plate'),
               createMetricCard('📍', 'Distance & Duration', distanceDuration)
             );
             recordElement.appendChild(metrics);
 
+            /* Accordion cards */
+            const accordion = document.createElement('div');
+            accordion.className = 'cards-accordion';
+
             const stockyardName = firstPresent(pass.yard_name, pass.stockyard_name);
             const stockyardCode = firstPresent(pass.code, pass.stockyard_code);
             const stockyardLabel = stockyardName && stockyardCode
-              ? `${stockyardName} (${stockyardCode})`
-              : stockyardName;
-            const viaRoute = firstPresent(
-              pass.travel_via,
-              pass.travel_via_route,
-              pass.travel_route,
-              'Direct Route'
-            );
+              ? `${stockyardName} (${stockyardCode})` : stockyardName;
+            const viaRoute = firstPresent(pass.travel_via, pass.travel_via_route, pass.travel_route, 'Direct Route');
+
             const vehicleCard = createCard('🚚 Vehicle & Transport Details', [
-              ['Vehicle Registration', pass.vehicle_number, 'plate-row', 'badge-plate'],
-              ['Vehicle Type', pass.vehicle || pass.vehicle_type, null, 'plain-value'],
-              ['Driver Name', pass.driver_name, null, 'plain-value'],
-              ['Driver Phone', pass.driver_number || pass.driver_phone, null, 'plain-value'],
-              ['Driver License No', pass.driver_license || pass.license_number, null, 'plain-value'],
-              ['Travel Via Route', viaRoute, null, 'plain-value'],
-              ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row start-time'],
-              ['Transit Expiry Time', formatDateTime(expiryValue), 'highlight-row expiry']
+              ['Vehicle Registration', pass.vehicle_number, null, 'badge-plate'],
+              ['Vehicle Type', pass.vehicle || pass.vehicle_type],
+              ['Driver Name', pass.driver_name],
+              ['Driver Phone', pass.driver_number || pass.driver_phone],
+              ['Driver License No', pass.driver_license || pass.license_number],
+              ['Travel Via Route', viaRoute],
+              ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row'],
+              ['Transit Expiry Time', formatDateTime(expiryValue), 'highlight-row']
             ], true);
-            if (vehicleCard) recordElement.appendChild(vehicleCard);
+            if (vehicleCard) accordion.appendChild(vehicleCard);
 
             const withinState = firstPresent(
-              pass.within_tamil_nadu,
-              pass.within_tamilnadu,
-              pass.is_within_tamil_nadu,
-              pass.is_within_tamil_nadu,
-              pass.mineral_delivery_location
+              pass.within_tamil_nadu, pass.within_tamilnadu,
+              pass.is_within_tamil_nadu, pass.mineral_delivery_location
             );
             const mineralCard = createCard('⛰️ Mineral & Consignee Details', [
               ['Mineral Name', firstPresent(pass.mineral_name, pass.mineral_name2)],
               ['Mineral Variety', parseVariety(pass.mineral_variety)],
-              ['Transit Quantity', formatQuantity(
-                firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip),
-                unit
-              ), 'qty-row', 'badge-qty'],
-              ['Consignee Name', pass.consignee_name, null, 'plain-value'],
-              ['Delivery Location', firstPresent(
-                pass.delivery_location,
-                pass.mineral_delivery_address,
-                pass.consignee_address
-              ), null, 'plain-value'],
-              ['Within Tamil Nadu', withinState, 'state-row', 'badge-state']
+              ['Transit Quantity',
+                formatQuantity(firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip), unit),
+                null, 'badge-qty'],
+              ['Consignee Name', pass.consignee_name],
+              ['Delivery Location', firstPresent(pass.delivery_location, pass.mineral_delivery_address, pass.consignee_address), null, 'address-box'],
+              ['Within Tamil Nadu', withinState]
             ], false);
-            if (mineralCard) recordElement.appendChild(mineralCard);
+            if (mineralCard) accordion.appendChild(mineralCard);
 
             const stockyardCard = createCard('📜 Pass & Stockyard Credentials', [
-              ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number), null, 'val-pass-code'],
-              ['Stockyard Name', stockyardLabel, null, 'bold-value'],
-              ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address), null, 'plain-value'],
-              ['Total Approved Qty', formatQuantity(
-                firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty),
-                unit
-              ), null, 'plain-value'],
-              ['Used Qty', formatQuantity(
-                firstPresent(pass.used_quantity, pass.used_qty),
-                unit
-              ), null, 'val-used-qty'],
-              ['Remaining Balance Qty', formatQuantity(
-                firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty),
-                unit
-              ), null, 'val-balance-qty']
+              ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number)],
+              ['Stockyard Name', stockyardLabel],
+              ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address), null, 'address-box'],
+              ['Total Approved Qty',
+                formatQuantity(firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty), unit)],
+              ['Used Qty', formatQuantity(firstPresent(pass.used_quantity, pass.used_qty), unit)],
+              ['Remaining Balance Qty',
+                formatQuantity(firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty), unit)]
             ], false);
-            if (stockyardCard) recordElement.appendChild(stockyardCard);
+            if (stockyardCard) accordion.appendChild(stockyardCard);
 
             const applicantCard = createCard('🏢 Lessee & Applicant Details', [
-              ['Applicant Name', firstPresent(
-                applicant.name,
-                applicant.Name,
-                applicant.applicant_name,
-                pass.applicant_name,
-                data.applicant_name
-              ) || 'Not available in this shared record', null, 'bold-value'],
-              ['Lessee Member ID', firstPresent(
-                applicant.membercode,
-                applicant.member_code,
-                applicant.memberCode,
-                applicant.member_id,
-                applicant.lessee_member_id,
-                pass.membercode,
-                pass.member_id
-              ) || 'Not available in this shared record', null, 'plain-value'],
-              ['District Name', firstPresent(
-                applicant.districtname,
-                applicant.district_name,
-                applicant.comm_districtname,
-                applicant.comm_district,
-                pass.district_name,
-                pass.district
-              ) || 'Not available in this shared record', null, 'plain-value'],
-              ['Applicant Address', firstPresent(
-                applicant.address,
-                applicant.comm_address,
-                applicant.applicant_address,
-                pass.applicant_address,
-                pass.address
-              ) || 'Not available in this shared record', null, 'plain-value'],
-              ['PAN Number', firstPresent(
-                applicant.pannumber,
-                applicant.pan_number,
-                applicant.PAN,
-                pass.pannumber,
-                pass.pan_number
-              ) || 'Not available in this shared record', null, 'plain-value']
+              ['Applicant Name', firstPresent(applicant.name, applicant.Name, applicant.applicant_name,
+                pass.applicant_name, data.applicant_name) || 'Not available in this shared record'],
+              ['Lessee Member ID', firstPresent(applicant.membercode, applicant.member_code,
+                applicant.memberCode, applicant.member_id, applicant.lessee_member_id,
+                pass.membercode, pass.member_id) || 'Not available in this shared record'],
+              ['District Name', firstPresent(applicant.districtname, applicant.district_name,
+                applicant.comm_districtname, applicant.comm_district,
+                pass.district_name, pass.district) || 'Not available in this shared record'],
+              ['Applicant Address', firstPresent(applicant.address, applicant.comm_address,
+                applicant.applicant_address, pass.applicant_address, pass.address),
+                null, 'address-box'],
+              ['PAN Number', firstPresent(applicant.pannumber, applicant.pan_number, applicant.PAN,
+                pass.pannumber, pass.pan_number) || 'Not available in this shared record']
             ], false);
-            if (applicantCard) recordElement.appendChild(applicantCard);
+            if (applicantCard) accordion.appendChild(applicantCard);
 
+            if (accordion.childElementCount) recordElement.appendChild(accordion);
+
+            /* Route map */
             const routeMapValue = firstPresent(
-              data.route_map,
-              data.route_map_base64,
-              data.routeMap,
-              data.map,
-              data.map_image,
-              response.route_map,
-              pass.route_map,
-              pass.route_map_base64,
-              pass.routeMap,
-              pass.map
+              data.route_map, data.route_map_base64, data.routeMap, data.map, data.map_image,
+              response.route_map, pass.route_map, pass.route_map_base64, pass.routeMap, pass.map
             );
             if (routeMapValue !== undefined) {
               recordElement.appendChild(createRouteMapCard(routeMapValue));
-            } else {
-              console.warn('[route-map] no route map field found. data keys:', Object.keys(data), 'pass keys:', Object.keys(pass || {}));
             }
 
+            /* Footer */
             const signatureValue = firstPresent(
-              pass.adsign,
-              pass.signature,
-              applicant.adsign,
-              applicant.signature,
-              data.adsign
+              pass.adsign, pass.signature, applicant.adsign, applicant.signature, data.adsign
             );
             recordElement.appendChild(createVerificationFooter(signatureValue));
 
-            gateWrap.hidden = true;
+            loadingCard.hidden = true;
             recordElement.hidden = false;
-            expiryElement.hidden = true;
-            expiryElement.textContent = '';
-          }).catch(error => {
-            console.error('[data page] Could not load PDF record:', error?.code || error);
+          }).catch(err => {
+            console.error('[data page] Could not load PDF record:', err?.code || err);
             showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
           });
-        } catch (error) {
-          console.error('[data page] Firebase initialization failed:', error);
-          showError(error?.message || 'Firebase could not initialize.');
+        } catch (err) {
+          console.error('[data page] Firebase initialization failed:', err);
+          showError(err?.message || 'Firebase could not initialize.');
         }
       };
 
-      allowLocationBtn.addEventListener('click', () => {
-        allowLocationBtn.disabled = true;
-        if (!navigator.geolocation) {
-          loadRecord();
-          return;
-        }
-        status.hidden = false;
-        status.classList.remove('error');
-        status.textContent = 'Requesting location permission…';
+      allowBtn.addEventListener('click', () => {
+        allowBtn.disabled = true;
+        if (!navigator.geolocation) return loadRecord();
+        allowBtn.textContent = 'Requesting location permission…';
         navigator.geolocation.getCurrentPosition(
           () => loadRecord(),
-          () => showError('Location permission is required to view transit pass details.'),
+          () => {
+            allowBtn.disabled = false;
+            allowBtn.innerHTML = '<span class="btn-icon">📍</span> Allow Location Access';
+            showError('Location permission is required to view transit pass details.');
+          },
           { enableHighAccuracy: true, timeout: 10000 }
         );
       });
