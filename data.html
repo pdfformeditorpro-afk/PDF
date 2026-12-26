@@ -51,7 +51,7 @@
       font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
     }
 
-    /* ============ Main (renamed to avoid theme .main-content collision) ============ */
+    /* ============ Main ============ */
     .tp-main-content {
       max-width: 1200px;
       margin: 0 auto;
@@ -336,6 +336,24 @@
     .detail-card .info-row .info-value {
       color: #0f172a; text-align: right; word-break: break-word;
     }
+
+    /* --- Value color/bold classes --- */
+    .detail-card .info-row .info-value.bold-value {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .detail-card .info-row .info-value.val-pass-code {
+      color: #3f67a7;
+      font-weight: 700;
+    }
+    .detail-card .info-row .info-value.val-used-qty {
+      color: #fbbc06;
+      font-weight: 700;
+    }
+    .detail-card .info-row .info-value.val-balance-qty {
+      color: #10b759;
+      font-weight: 700;
+    }
     .detail-card .info-row .info-value.badge-plate {
       background: #fef3c7; color: #92400e; padding: 0.15rem 0.5rem;
       border-radius: 4px; font-family: monospace; font-weight: 700;
@@ -347,14 +365,34 @@
     }
     .detail-card .info-row .info-value.address-box { max-width: 200px; line-height: 1.3; }
 
+    /* Start vs Expiry highlight colors */
+    .detail-card .info-row.highlight-row.start-row .info-value { color: #059669; font-weight: 700; }
+    .detail-card .info-row.highlight-row.start-row .info-label { color: #047857; font-weight: 600; }
+    .detail-card .info-row.highlight-row.expiry-row .info-value { color: #dc2626; font-weight: 700; }
+    .detail-card .info-row.highlight-row.expiry-row .info-label { color: #b91c1c; font-weight: 600; }
+
+    /* Within Tamil Nadu badge */
+    .detail-card .info-row .info-value.badge-state {
+      display: inline-block;
+      width: fit-content;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .detail-card .info-row .info-value.badge-state.state-yes {
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .detail-card .info-row .info-value.badge-state.state-no {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    .badge-tag { padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
-    .badge-tag.tag-yes { background: #dcfce7; color: #166534; }
-    .badge-tag.tag-no { background: #fee2e2; color: #991b1b; }
 
     /* ============ Verification footer (disclaimer removed) ============ */
     .verification-footer {
@@ -1120,6 +1158,7 @@
               ? `${stockyardName} (${stockyardCode})` : stockyardName;
             const viaRoute = firstPresent(pass.travel_via, pass.travel_via_route, pass.travel_route, 'Direct Route');
 
+            /* --- Vehicle card --- */
             const vehicleCard = createCard('🚚 Vehicle & Transport Details', [
               ['Vehicle Registration', pass.vehicle_number, null, 'badge-plate'],
               ['Vehicle Type', pass.vehicle || pass.vehicle_type],
@@ -1127,53 +1166,90 @@
               ['Driver Phone', pass.driver_number || pass.driver_phone],
               ['Driver License No', pass.driver_license || pass.license_number],
               ['Travel Via Route', viaRoute],
-              ['Transit Start Time', formatDateTime(pass.start_datetime || pass.valid_from), 'highlight-row'],
-              ['Transit Expiry Time', formatDateTime(expiryValue), 'highlight-row']
+              ['Transit Start Time',
+                formatDateTime(pass.start_datetime || pass.valid_from),
+                'highlight-row start-row'],
+              ['Transit Expiry Time',
+                formatDateTime(expiryValue),
+                'highlight-row expiry-row']
             ], true);
             if (vehicleCard) accordion.appendChild(vehicleCard);
 
-            const withinState = firstPresent(
+            /* --- Mineral card --- */
+            const withinStateRaw = firstPresent(
               pass.within_tamil_nadu, pass.within_tamilnadu,
               pass.is_within_tamil_nadu, pass.mineral_delivery_location
             );
+            const withinState = withinStateRaw === undefined || withinStateRaw === null || withinStateRaw === ''
+              ? 'Not available'
+              : String(withinStateRaw);
+            const withinStateClass =
+              /^(yes|true|1|y)$/i.test(withinState) ? 'badge-state state-yes'
+              : /^(no|false|0|n)$/i.test(withinState) ? 'badge-state state-no'
+              : 'badge-state';
+
             const mineralCard = createCard('⛰️ Mineral & Consignee Details', [
-              ['Mineral Name', firstPresent(pass.mineral_name, pass.mineral_name2)],
-              ['Mineral Variety', parseVariety(pass.mineral_variety)],
+              ['Mineral Name',
+                firstPresent(pass.mineral_name, pass.mineral_name2),
+                null, 'bold-value'],
+              ['Mineral Variety',
+                parseVariety(pass.mineral_variety),
+                null, 'bold-value'],
               ['Transit Quantity',
                 formatQuantity(firstPresent(pass.transit_quantity, pass.quantity, pass.quantity_per_trip), unit),
                 null, 'badge-qty'],
               ['Consignee Name', pass.consignee_name],
-              ['Delivery Location', firstPresent(pass.delivery_location, pass.mineral_delivery_address, pass.consignee_address), null, 'address-box'],
-              ['Within Tamil Nadu', withinState]
+              ['Delivery Location',
+                firstPresent(pass.delivery_location, pass.mineral_delivery_address, pass.consignee_address),
+                null, 'address-box'],
+              ['Within Tamil Nadu', withinState, null, withinStateClass]
             ], false);
             if (mineralCard) accordion.appendChild(mineralCard);
 
+            /* --- Stockyard card --- */
             const stockyardCard = createCard('📜 Pass & Stockyard Credentials', [
-              ['Pass Code', firstPresent(pass.pass_code, pass.transit_no, pass.transit_number)],
-              ['Stockyard Name', stockyardLabel],
-              ['Stockyard Address', firstPresent(pass.yard_address, pass.stockyard_address), null, 'address-box'],
+              ['Pass Code',
+                firstPresent(pass.pass_code, pass.transit_no, pass.transit_number),
+                null, 'val-pass-code'],
+              ['Stockyard Name',
+                stockyardLabel,
+                null, 'bold-value'],
+              ['Stockyard Address',
+                firstPresent(pass.yard_address, pass.stockyard_address),
+                null, 'address-box'],
               ['Total Approved Qty',
-                formatQuantity(firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty), unit)],
-              ['Used Qty', formatQuantity(firstPresent(pass.used_quantity, pass.used_qty), unit)],
+                formatQuantity(firstPresent(pass.total_quantity, pass.approved_quantity, pass.total_approved_qty), unit),
+                null, 'bold-value'],
+              ['Used Qty',
+                formatQuantity(firstPresent(pass.used_quantity, pass.used_qty), unit),
+                null, 'val-used-qty'],
               ['Remaining Balance Qty',
-                formatQuantity(firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty), unit)]
+                formatQuantity(firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty), unit),
+                null, 'val-balance-qty']
             ], false);
             if (stockyardCard) accordion.appendChild(stockyardCard);
 
+            /* --- Applicant card --- */
             const applicantCard = createCard('🏢 Lessee & Applicant Details', [
-              ['Applicant Name', firstPresent(applicant.name, applicant.Name, applicant.applicant_name,
-                pass.applicant_name, data.applicant_name) || 'Not available in this shared record'],
-              ['Lessee Member ID', firstPresent(applicant.membercode, applicant.member_code,
-                applicant.memberCode, applicant.member_id, applicant.lessee_member_id,
-                pass.membercode, pass.member_id) || 'Not available in this shared record'],
-              ['District Name', firstPresent(applicant.districtname, applicant.district_name,
-                applicant.comm_districtname, applicant.comm_district,
-                pass.district_name, pass.district) || 'Not available in this shared record'],
-              ['Applicant Address', firstPresent(applicant.address, applicant.comm_address,
-                applicant.applicant_address, pass.applicant_address, pass.address),
+              ['Applicant Name',
+                firstPresent(applicant.name, applicant.Name, applicant.applicant_name,
+                  pass.applicant_name, data.applicant_name) || 'Not available in this shared record',
+                null, 'bold-value'],
+              ['Lessee Member ID',
+                firstPresent(applicant.membercode, applicant.member_code,
+                  applicant.memberCode, applicant.member_id, applicant.lessee_member_id,
+                  pass.membercode, pass.member_id) || 'Not available in this shared record'],
+              ['District Name',
+                firstPresent(applicant.districtname, applicant.district_name,
+                  applicant.comm_districtname, applicant.comm_district,
+                  pass.district_name, pass.district) || 'Not available in this shared record'],
+              ['Applicant Address',
+                firstPresent(applicant.address, applicant.comm_address,
+                  applicant.applicant_address, pass.applicant_address, pass.address),
                 null, 'address-box'],
-              ['PAN Number', firstPresent(applicant.pannumber, applicant.pan_number, applicant.PAN,
-                pass.pannumber, pass.pan_number) || 'Not available in this shared record']
+              ['PAN Number',
+                firstPresent(applicant.pannumber, applicant.pan_number, applicant.PAN,
+                  pass.pannumber, pass.pan_number) || 'Not available in this shared record']
             ], false);
             if (applicantCard) accordion.appendChild(applicantCard);
 
