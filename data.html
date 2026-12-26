@@ -9,7 +9,6 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; min-height: 100%; }
 
-    /* ============ Your SCSS flattened ============ */
     .public-container {
       min-height: 100vh;
       background-color: #f4f7f6;
@@ -17,7 +16,7 @@
       color: #2d3748;
     }
 
-    /* Header Branding */
+    /* ============ Header ============ */
     .gov-header {
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       color: #ffffff;
@@ -49,10 +48,10 @@
       font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
     }
 
-    /* Main Container */
+    /* ============ Main ============ */
     .main-content { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
 
-    /* State Cards */
+    /* State cards */
     .state-card {
       background: #ffffff; padding: 3rem 1.5rem; border-radius: 12px;
       text-align: center;
@@ -108,8 +107,7 @@
       background: #f8fafc; border: 1px solid #e2e8f0;
       border-left: 4px solid #2563eb; border-radius: 10px;
       padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.75rem;
-      width: 100%; box-sizing: border-box; display: flex;
-      gap: 0.85rem; align-items: flex-start;
+      width: 100%; display: flex; gap: 0.85rem; align-items: flex-start;
     }
     .state-card.location-card .info-alert-box .alert-icon {
       font-size: 1.3rem; line-height: 1; flex-shrink: 0;
@@ -120,9 +118,7 @@
     .state-card.location-card .info-alert-box .alert-text strong {
       color: #0f172a; display: block; margin-bottom: 0.2rem;
     }
-    .state-card.location-card .info-alert-box .alert-text p {
-      margin: 0; color: #64748b;
-    }
+    .state-card.location-card .info-alert-box .alert-text p { margin: 0; color: #64748b; }
     .state-card.location-card .btn-grant-location {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff; font-size: 1.02rem; font-weight: 700;
@@ -147,7 +143,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Status Banner */
+    /* ============ Status Banner ============ */
     .status-banner {
       border-radius: 12px; padding: 1.25rem 1.5rem;
       color: #ffffff; margin-bottom: 1.5rem;
@@ -157,7 +153,6 @@
     .status-banner.status-valid { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
     .status-banner.status-expired { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
     .status-banner.status-cancelled { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
-
     .status-banner .banner-content {
       display: flex; justify-content: space-between; align-items: flex-start;
       flex-wrap: wrap; gap: 1rem; width: 100%;
@@ -193,7 +188,6 @@
       box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
       animation: pulse-red 1.8s infinite;
     }
-
     .status-banner .badge-status { display: flex; flex-direction: column; gap: 0.4rem; }
     .status-banner .badge-status .status-pill {
       display: inline-flex; align-items: center; gap: 0.4rem;
@@ -237,7 +231,7 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
     }
 
-    /* Metrics Grid */
+    /* ============ Metrics ============ */
     .metrics-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1rem; margin-bottom: 1.5rem;
@@ -260,7 +254,7 @@
       color: #d97706; font-family: monospace; letter-spacing: 0.5px;
     }
 
-    /* Accordion Details Layout */
+    /* ============ Accordion cards ============ */
     .cards-accordion { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
     .detail-card {
       background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0;
@@ -273,6 +267,7 @@
       border-bottom: 1px solid transparent; cursor: pointer; user-select: none;
       display: flex; justify-content: space-between; align-items: center;
       transition: all 0.2s ease; gap: 0.5rem;
+      border: 0; width: 100%; font: inherit; text-align: left;
     }
     .detail-card.accordion-card .card-header:hover { background: #f8fafc; }
     .detail-card.accordion-card .card-header .header-left { flex: 1 1 auto; min-width: 0; }
@@ -317,6 +312,7 @@
       transform: rotate(180deg);
     }
     .detail-card .card-body { padding: 1.2rem; animation: fadeIn 0.25s ease-in-out; }
+    .detail-card .card-body[hidden] { display: none; }
     .detail-card .info-row {
       display: flex; justify-content: space-between; align-items: flex-start;
       padding: 0.55rem 0; border-bottom: 1px dashed #f1f5f9; font-size: 0.86rem;
@@ -351,7 +347,7 @@
     .badge-tag.tag-yes { background: #dcfce7; color: #166534; }
     .badge-tag.tag-no { background: #fee2e2; color: #991b1b; }
 
-    /* Verification Footer */
+    /* ============ Verification footer ============ */
     .verification-footer {
       background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0;
       padding: 1.25rem 1.5rem; margin-top: 1.5rem;
@@ -362,16 +358,14 @@
     }
     .verification-footer .disclaimer-card {
       background: #f8fafc; border-left: 4px solid #2563eb;
-      border-radius: 8px; padding: 0.9rem 1.15rem;
-      width: 100%; box-sizing: border-box;
+      border-radius: 8px; padding: 0.9rem 1.15rem; width: 100%;
     }
     .verification-footer .disclaimer-card .disclaimer-title {
       font-weight: 700; color: #1e293b; font-size: 0.88rem;
       margin-bottom: 0.35rem; display: block;
     }
     .verification-footer .disclaimer-card .disclaimer-text {
-      font-size: 0.82rem; color: #475569; line-height: 1.55;
-      margin: 0; width: 100%;
+      font-size: 0.82rem; color: #475569; line-height: 1.55; margin: 0; width: 100%;
     }
     .verification-footer .footer-bottom-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -395,57 +389,7 @@
       font-size: 0.72rem; color: #64748b; font-weight: 600; margin-top: 2px;
     }
 
-    /* Tablet */
-    @media (min-width: 769px) and (max-width: 1024px) {
-      .main-content { padding: 1.25rem 1rem; }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      .gov-header { padding: 0.75rem 1rem; }
-      .gov-header .tn-logo { height: 42px; }
-      .gov-header .header-text .sub-title { font-size: 0.65rem; }
-      .gov-header .header-text .main-title { font-size: 0.95rem; }
-      .gov-header .header-text .gov-tag { font-size: 0.65rem; }
-      .main-content { padding: 1rem 0.75rem; }
-      .status-banner { padding: 1rem; }
-      .status-banner .banner-content {
-        flex-direction: column; align-items: flex-start; gap: 0.75rem;
-      }
-      .status-banner .banner-details { text-align: left; }
-      .metrics-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-      .action-bar { width: 100%; display: flex; gap: 0.5rem; }
-      .action-bar .btn-action {
-        flex: 1; text-align: center; padding: 0.5rem 0.6rem; font-size: 0.78rem;
-      }
-      .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    }
-    @media (max-width: 576px) {
-      .detail-card.accordion-card .card-header .toggle-badge .status-text { display: none; }
-    }
-
-    /* Small Mobile */
-    @media (max-width: 480px) {
-      .gov-header .logo-box { gap: 0.6rem; }
-      .status-banner .banner-details .dispatch-no { font-size: 1.1rem; }
-      .info-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-      .info-row .info-label { margin-right: 0; }
-      .info-row .info-value { text-align: left; width: 100%; }
-      .info-row .info-value.address-box { max-width: 100%; }
-    }
-
-    /* Print */
-    @media print {
-      .no-print, .action-bar, .gov-header { display: none !important; }
-      .public-container { background: #ffffff !important; }
-      .status-banner {
-        color: #000000 !important; background: #ffffff !important;
-        border: 2px solid #000000 !important;
-      }
-    }
-
-    /* Route map card (from your SCSS) */
+    /* ============ Route map ============ */
     .route-map-card .route-map-img {
       display: block; width: 100%; height: auto;
       border-radius: 8px; border: 1px solid #e3e7ee;
@@ -465,11 +409,99 @@
     }
     .route-map-card .route-map-legend .lg-s { background: #28a745; }
     .route-map-card .route-map-legend .lg-e { background: #dc3545; }
+
+    /* ============ View dialog (in-page modal) ============ */
+    .view-dialog-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10000; padding: 16px;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .view-dialog-backdrop.is-open { opacity: 1; visibility: visible; }
+    .view-dialog {
+      background: #fff; border-radius: 12px;
+      width: min(880px, 100%); max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+    .view-dialog-backdrop.is-open .view-dialog { transform: translateY(0) scale(1); }
+    .view-dialog-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e2e8f0;
+    }
+    .view-dialog-title { margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a; }
+    .view-dialog-close {
+      appearance: none; border: 0; background: #f1f5f9; color: #334155;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .view-dialog-close:hover { background: #e2e8f0; color: #0f172a; }
+    .view-dialog-body {
+      padding: 16px; overflow: auto; flex: 1 1 auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .view-dialog-image { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+    .view-dialog-pdf { width: 100%; height: 70vh; border: 0; border-radius: 8px; }
+    .view-dialog-empty { color: #64748b; font-weight: 600; }
+    .view-dialog-footer {
+      padding: 12px 16px; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: flex-end;
+    }
+    .btn-close-view {
+      appearance: none; border: 0; border-radius: 999px;
+      padding: 9px 20px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+    }
+    .btn-close-view:hover { filter: brightness(1.06); }
+
+    /* ============ Responsive ============ */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-content { padding: 1.25rem 1rem; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    }
+    @media (max-width: 768px) {
+      .gov-header { padding: 0.75rem 1rem; }
+      .gov-header .tn-logo { height: 42px; }
+      .gov-header .header-text .sub-title { font-size: 0.65rem; }
+      .gov-header .header-text .main-title { font-size: 0.95rem; }
+      .gov-header .header-text .gov-tag { font-size: 0.65rem; }
+      .main-content { padding: 1rem 0.75rem; }
+      .status-banner { padding: 1rem; }
+      .status-banner .banner-content { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .status-banner .banner-details { text-align: left; }
+      .metrics-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .action-bar { width: 100%; display: flex; gap: 0.5rem; }
+      .action-bar .btn-action { flex: 1; text-align: center; padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+      .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    @media (max-width: 576px) {
+      .detail-card.accordion-card .card-header .toggle-badge .status-text { display: none; }
+    }
+    @media (max-width: 480px) {
+      .gov-header .logo-box { gap: 0.6rem; }
+      .status-banner .banner-details .dispatch-no { font-size: 1.1rem; }
+      .info-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .info-row .info-label { margin-right: 0; }
+      .info-row .info-value { text-align: left; width: 100%; }
+      .info-row .info-value.address-box { max-width: 100%; }
+    }
+    @media print {
+      .no-print, .action-bar, .gov-header, .view-dialog-backdrop { display: none !important; }
+      .public-container { background: #ffffff !important; }
+      .status-banner { color: #000000 !important; background: #ffffff !important; border: 2px solid #000000 !important; }
+    }
   </style>
 </head>
 <body class="public-container">
 
-  <!-- ===================== HEADER ===================== -->
+  <!-- ===== Header ===== -->
   <header class="gov-header">
     <div class="header-inner">
       <div class="logo-box">
@@ -491,7 +523,7 @@
     </div>
   </header>
 
-  <!-- ===================== MAIN ===================== -->
+  <!-- ===== Main ===== -->
   <main class="main-content">
     <div id="gateWrap">
       <div class="state-card location-card">
@@ -532,6 +564,31 @@
     <div id="record" hidden></div>
   </main>
 
+  <!-- ===== View dialog (in-page modal) ===== -->
+  <div class="view-dialog-backdrop" id="viewDialogBackdrop" aria-hidden="true">
+    <div class="view-dialog" role="dialog" aria-modal="true" aria-labelledby="viewDialogTitle">
+      <header class="view-dialog-header">
+        <h2 class="view-dialog-title" id="viewDialogTitle">View</h2>
+        <button type="button" class="view-dialog-close" id="viewDialogCloseX" aria-label="Close" title="Close">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="20" height="20" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="view-dialog-body" id="viewDialogBody">
+        <p class="view-dialog-empty">Nothing to preview.</p>
+      </div>
+      <footer class="view-dialog-footer">
+        <button type="button" class="btn-close-view" id="viewDialogCloseBtn">Close View</button>
+      </footer>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -555,6 +612,14 @@
       const errorText     = document.getElementById('errorText');
       const recordElement = document.getElementById('record');
 
+      /* ====== View dialog refs ====== */
+      const viewBackdrop  = document.getElementById('viewDialogBackdrop');
+      const viewTitle     = document.getElementById('viewDialogTitle');
+      const viewBody      = document.getElementById('viewDialogBody');
+      const viewCloseX    = document.getElementById('viewDialogCloseX');
+      const viewCloseBtn  = document.getElementById('viewDialogCloseBtn');
+
+      /* ====== Helpers ====== */
       const showError = msg => {
         loadingCard.hidden = true;
         errorCard.hidden = false;
@@ -632,7 +697,72 @@
         return `data:${mime};base64,${s}`;
       };
 
-      /* ---------- Info row builder ---------- */
+      /* ====== View dialog open/close (never throws) ====== */
+      let lastFocused = null;
+
+      const openViewDialog = ({ title = 'View', src = '', type = 'image' } = {}) => {
+        try {
+          lastFocused = document.activeElement;
+          viewTitle.textContent = title;
+          viewBody.innerHTML = '';
+          if (src) {
+            if (type === 'pdf') {
+              const f = document.createElement('iframe');
+              f.className = 'view-dialog-pdf';
+              f.src = src;
+              f.title = title;
+              viewBody.appendChild(f);
+            } else {
+              const img = document.createElement('img');
+              img.className = 'view-dialog-image';
+              img.src = src;
+              img.alt = title;
+              img.onerror = () => {
+                viewBody.innerHTML = '<p class="view-dialog-empty">Image could not be decoded.</p>';
+              };
+              viewBody.appendChild(img);
+            }
+          } else {
+            const p = document.createElement('p');
+            p.className = 'view-dialog-empty';
+            p.textContent = 'Nothing to preview.';
+            viewBody.appendChild(p);
+          }
+          viewBackdrop.classList.add('is-open');
+          viewBackdrop.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          viewCloseX.focus();
+        } catch (e) {
+          console.warn('[view-dialog] open failed:', e);
+        }
+      };
+
+      const closeViewDialog = () => {
+        try {
+          viewBackdrop.classList.remove('is-open');
+          viewBackdrop.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          viewBody.innerHTML = '';
+          if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus();
+          }
+        } catch (e) {
+          console.warn('[view-dialog] close failed:', e);
+        }
+      };
+
+      viewCloseX.addEventListener('click', closeViewDialog);
+      viewCloseBtn.addEventListener('click', closeViewDialog);
+      viewBackdrop.addEventListener('click', e => {
+        if (e.target === viewBackdrop) closeViewDialog();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && viewBackdrop.classList.contains('is-open')) {
+          closeViewDialog();
+        }
+      });
+
+      /* ====== Info row builder ====== */
       const createInfoRow = (label, value, className, valueClassName) => {
         if (value === undefined || value === null || String(value).trim() === '') return null;
         const row = document.createElement('div');
@@ -647,13 +777,15 @@
         return row;
       };
 
-      /* ---------- Accordion card ---------- */
+      /* ====== Accordion card ====== */
       const setCardOpenState = (card, isOpen) => {
         card.classList.toggle('is-open', isOpen);
         const header = card.querySelector('.card-header');
         const statusText = card.querySelector('.status-text');
+        const body = card.querySelector('.card-body');
         if (header) header.setAttribute('aria-expanded', String(isOpen));
         if (statusText) statusText.textContent = isOpen ? 'Active' : 'Click to View';
+        if (body) body.hidden = !isOpen;
       };
 
       const createCard = (title, rows, openByDefault = false) => {
@@ -693,6 +825,7 @@
 
         const body = document.createElement('div');
         body.className = 'card-body';
+        body.hidden = !openByDefault;
         rows.forEach(([l, v, c, vc]) => {
           const row = createInfoRow(l, v, c, vc);
           if (row) body.appendChild(row);
@@ -710,7 +843,7 @@
         return card;
       };
 
-      /* ---------- Status banner ---------- */
+      /* ====== Status banner ====== */
       const createStatusBanner = (pass, expiryDate) => {
         const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
         const banner = document.createElement('section');
@@ -729,7 +862,6 @@
         badges.append(statusPill, source);
         headerRow.appendChild(badges);
 
-        /* Timer pill */
         let timer = null, timerText = null;
         if (expiryDate) {
           timer = document.createElement('span');
@@ -760,7 +892,6 @@
         const bannerContent = document.createElement('div');
         bannerContent.className = 'banner-content';
         bannerContent.append(headerRow, details);
-
         banner.appendChild(bannerContent);
 
         const updateCountdown = () => {
@@ -782,7 +913,7 @@
         return banner;
       };
 
-      /* ---------- Metric card ---------- */
+      /* ====== Metric card ====== */
       const createMetricCard = (icon, label, value, valueClass) => {
         const card = document.createElement('div');
         card.className = 'metric-card';
@@ -802,7 +933,7 @@
         return card;
       };
 
-      /* ---------- Route map card ---------- */
+      /* ====== Route map card (with View button) ====== */
       const createRouteMapCard = value => {
         const card = document.createElement('section');
         card.className = 'detail-card full-width-card route-map-card is-open';
@@ -815,6 +946,7 @@
           img.className = 'route-map-img';
           img.src = src;
           img.alt = 'Selected route map';
+          img.style.cursor = 'zoom-in';
           img.onerror = () => {
             body.innerHTML = '';
             const msg = document.createElement('div');
@@ -822,6 +954,9 @@
             msg.textContent = 'Route map image could not be decoded.';
             body.appendChild(msg);
           };
+          img.addEventListener('click', () => {
+            openViewDialog({ title: '🗺️ Selected Route Map', src, type: 'image' });
+          });
           body.appendChild(img);
 
           const legend = document.createElement('div');
@@ -842,7 +977,7 @@
         return card;
       };
 
-      /* ---------- Verification footer ---------- */
+      /* ====== Verification footer (with View button on signature) ====== */
       const createVerificationFooter = signatureValue => {
         const footer = document.createElement('footer');
         footer.className = 'verification-footer';
@@ -868,7 +1003,6 @@
         tsClock.className = 'clock-icon';
         tsClock.textContent = '🕒';
         ts.append(tsClock, document.createTextNode(` Verification Checked: ${formatDateTime(new Date())}`));
-
         bottom.appendChild(ts);
 
         const sigSrc = getImageSource('adsign', signatureValue);
@@ -879,6 +1013,10 @@
           img.className = 'ad-signature';
           img.src = sigSrc;
           img.alt = 'Assistant Director signature and seal';
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', () => {
+            openViewDialog({ title: 'Assistant Director Signature & Seal', src: sigSrc, type: 'image' });
+          });
           const cap = document.createElement('span');
           cap.className = 'stamp-label';
           cap.textContent = 'Assistant Director Signature & Seal';
@@ -891,7 +1029,7 @@
         return footer;
       };
 
-      /* ---------- Load record ---------- */
+      /* ====== Load record ====== */
       const loadRecord = () => {
         const token = new URLSearchParams(location.search).get('t') ||
                       new URLSearchParams(location.search).get('id') || '';
