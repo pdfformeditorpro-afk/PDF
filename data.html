@@ -273,7 +273,8 @@
     .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
 
     /* ============================================================
-       ROUTE MAP CARD — FIXED: visible, full width, 2× zoom
+       ROUTE MAP CARD — FIXED: frame has definite height via
+       absolute-positioned image + aspect-ratio on the frame.
        ============================================================ */
     .route-map-card {
       padding: 1.2rem;
@@ -284,27 +285,37 @@
       font-weight: 700;
       color: var(--heading);
     }
+    /* Always show the route map body regardless of accordion state */
+    .route-map-card > .card-body {
+      display: block !important;
+      padding: 0;
+      width: 100%;
+      max-width: none;
+    }
 
-    /* The frame clips the 2× scaled image and holds the aspect ratio */
+    /* The frame establishes the box size via aspect-ratio + width:100% */
     .route-map-frame {
       position: relative;
       width: 100%;
-      max-width: none;
       aspect-ratio: 688.63 / 482.63;
       overflow: hidden;
       border-radius: 8px;
       border: 1px solid #e3e7ee;
       background: #fff;
+      /* min-height guard for browsers that fail to resolve aspect-ratio */
+      min-height: 180px;
     }
 
-    /* The image fills the frame; zoom is applied to the image via transform */
+    /* Image fills the frame absolutely — breaks the height:auto cycle */
     .route-map-image,
     .route-map-img {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
       max-width: none;
-      margin: 0 auto;
+      margin: 0;
       border-radius: 0;
       border: 0;
       object-fit: cover;
@@ -362,7 +373,7 @@
 
     @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 740px) {
-      .route-map-frame { aspect-ratio: 688.63 / 482.63; }
+      .route-map-frame { min-height: 160px; }
       .route-map-image,
       .route-map-img { transform: scale(2); }
     }
@@ -655,31 +666,36 @@
         return '';
       };
       const normalizeBase64Map = value => {
-        if (typeof value !== 'string') return '';
-        const s = value.trim();
-        if (!s || s.length > 1500000) return '';
-        if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) {
+        if (value == null) return '';
+        if (typeof value === 'object') {
+          value = value.base64 || value.data || value.value || value.src || value.url || '';
+        }
+        let s = String(value).trim();
+        if (!s || s.length > 8000000) return '';
+        if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(s)) {
           return s.replace(/\s+/g, '');
         }
-        if (/^[A-Za-z0-9+/=\s]{120,}$/.test(s)) {
-          const clean = s.replace(/\s+/g, '');
-          const mime = clean.startsWith('/9j/') ? 'image/jpeg' : 'image/png';
-          return `data:${mime};base64,${clean}`;
-        }
-        return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+        while (s.length % 4) s += '=';
+        let mime = 'image/png';
+        if (s.startsWith('/9j/')) mime = 'image/jpeg';
+        else if (s.startsWith('iVBOR')) mime = 'image/png';
+        else if (s.startsWith('UklGR')) mime = 'image/webp';
+        else if (s.startsWith('R0lGOD')) mime = 'image/gif';
+        if (!/^[A-Za-z0-9+/=]+$/.test(s)) return '';
+        return `data:${mime};base64,${s}`;
       };
 
-      /* ============================================================
-         FIXED createRouteMapCard — wraps img in .route-map-frame
-         ============================================================ */
       const createRouteMapCard = value => {
         const card = document.createElement('section');
-        card.className = 'detail-card full-width-card route-map-card';
+        card.className = 'detail-card full-width-card route-map-card is-open';
         const title = document.createElement('h2');
         title.textContent = '🗺️ Selected Route';
         card.appendChild(title);
         const body = document.createElement('div');
         body.className = 'card-body';
+        body.style.display = 'block';
         const src = normalizeBase64Map(value);
         if (src) {
           const frame = document.createElement('div');
@@ -688,6 +704,10 @@
           image.className = 'route-map-image route-map-img';
           image.src = src;
           image.alt = 'Selected route map';
+          image.onerror = () => {
+            console.error('[route-map] image failed to decode. src head:', image.src.slice(0, 100));
+            frame.innerHTML = '<p style="padding:16px;color:#b91c1c;font-size:13px;">Route map image could not be decoded.</p>';
+          };
           frame.appendChild(image);
           body.appendChild(frame);
           const legend = document.createElement('div');
@@ -925,11 +945,19 @@
             const routeMapValue = firstPresent(
               data.route_map,
               data.route_map_base64,
+              data.routeMap,
+              data.map,
+              data.map_image,
               response.route_map,
-              pass.route_map
+              pass.route_map,
+              pass.route_map_base64,
+              pass.routeMap,
+              pass.map
             );
             if (routeMapValue !== undefined) {
               recordElement.appendChild(createRouteMapCard(routeMapValue));
+            } else {
+              console.warn('[route-map] no route map field found. data keys:', Object.keys(data), 'pass keys:', Object.keys(pass || {}));
             }
 
             const signatureValue = firstPresent(
