@@ -198,6 +198,12 @@
     .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
     .detail-card.is-open { border-color: var(--blue-border); }
 
+    .detail-card.full-width-card {
+      grid-column: 1 / -1; /* ensures the card spans all grid tracks */
+      width: 100%; /* ensures full-width card sizing inside grid/flex ancestors */
+      max-width: none; /* removes any ancestor max-width cap on the card */
+    }
+
     .card-header { width: 100%; appearance: none; border: 0; background: var(--surface); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font: inherit; text-align: left; }
     .detail-card.is-open .card-header { background: var(--blue-tint); border-bottom: 1px solid #dbeafe; }
     .card-header h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--heading); }
@@ -223,6 +229,10 @@
 
     .card-body { display: none; padding: 1.2rem; }
     .detail-card.is-open .card-body { display: block; -webkit-animation: fadeIn 0.25s ease-in-out; animation: fadeIn 0.25s ease-in-out; }
+    .detail-card.full-width-card > .card-body {
+      width: 100%; /* ensures card body fills the full-width card */
+      max-width: none; /* removes any max-width constraint on the body */
+    }
 
     .info-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
     .info-row:last-child { border-bottom: 0; }
@@ -273,9 +283,14 @@
       height: auto;
       aspect-ratio: 688.63 / 482.63;
       margin: 0 auto;
+      margin-top: 0px;
+      margin-right: auto;
+      margin-bottom: 0px;
+      margin-left: auto;
       border-radius: 8px;
       border: 1px solid #e3e7ee;
-      object-fit: contain;
+      object-fit: cover; /* changed from contain to fill the box without white letterboxing */
+      object-position: center; /* added to keep the cropped route centered */
       background: #fff;
     }
     .route-map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 11px; color: #475569; font-size: 12px; font-weight: 600; }
@@ -623,17 +638,19 @@
       };
       const createRouteMapCard = value => {
         const card = document.createElement('section');
-        card.className = 'detail-card is-open route-map-card';
+        card.className = 'detail-card is-open full-width-card route-map-card';
         const title = document.createElement('h2');
         title.textContent = '🗺️ Selected Route';
         card.appendChild(title);
+        const body = document.createElement('div');
+        body.className = 'card-body';
         const src = normalizeBase64Map(value);
         if (src) {
           const image = document.createElement('img');
           image.className = 'route-map-image route-map-img';
           image.src = src;
           image.alt = 'Selected route map';
-          card.appendChild(image);
+          body.appendChild(image);
           const legend = document.createElement('div');
           legend.className = 'route-map-legend';
           const start = document.createElement('span');
@@ -647,12 +664,13 @@
           endMarker.textContent = 'E';
           end.append(endMarker, document.createTextNode('End (destination)'));
           legend.append(start, end);
-          card.appendChild(legend);
+          body.appendChild(legend);
         } else {
           const message = document.createElement('p');
           message.textContent = 'Route map is unavailable or invalid.';
-          card.appendChild(message);
+          body.appendChild(message);
         }
+        card.appendChild(body);
         return card;
       };
       const createVerificationFooter = signatureValue => {
