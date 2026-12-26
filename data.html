@@ -112,6 +112,7 @@
     }
     .state-card.error-card .btn-retry:hover { filter: brightness(1.06); }
 
+    /* Location card */
     .state-card.location-card {
       background: #ffffff; border-radius: 16px; padding: 3rem 2rem;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
@@ -182,6 +183,16 @@
     .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
     .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
+    /* Loading card: matches location card size/position so it replaces it in-place */
+    .state-card.loading-card {
+      max-width: 580px;
+      margin: 2rem auto 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      padding: 3.5rem 1.5rem;
+    }
+
     /* Centered blue loading state */
     .loading-state {
       display: flex;
@@ -189,7 +200,6 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 3.5rem 1.5rem;
       gap: 0.9rem;
     }
     .loading-state .spinner {
@@ -211,6 +221,10 @@
       color: #64748b;
       margin: 0;
     }
+
+    /* Optional dim while the native alert is open */
+    .state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
+    .state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
 
     @keyframes pulse-ring {
       0% { transform: scale(0.95); opacity: 0.8; }
@@ -847,21 +861,20 @@
         errorText.textContent = msg || 'Unable to verify transit pass. Server connection error.';
       };
 
-      /* ====== Location denied → native alert (no UI) ====== */
+      /* ====== Location denied → native alert over the loading screen ====== */
       const LOC_DENIED_MESSAGE =
         'Location access is denied in your browser settings. Please enable location access for this website in your browser settings and try again.';
 
       const showLocationDeniedAlert = () => {
         try {
-          // Hide the loading screen first so the alert is not shown over a spinner
-          hideAllStates();
-          gateWrap.hidden = true;
-          // Native blocking alert
+          // Keep loading card visible behind the native alert (system modal draws on top)
+          loadingCard.classList.add('is-blocked');
           alert(LOC_DENIED_MESSAGE);
         } catch (e) {
           console.warn('[loc-alert] alert failed:', e);
         } finally {
-          // Restore the location gate so the user can retry
+          loadingCard.classList.remove('is-blocked');
+          // After OK → restore location gate so user can retry
           showLocationCard();
         }
       };
@@ -1514,7 +1527,7 @@
         allowBtn.disabled = true;
         allowBtn.textContent = 'Requesting location permission…';
 
-        // Show the centered blue loading screen (hides location card)
+        // Show loading card in the SAME slot as location card (hides location card)
         showLoading();
 
         // Offline check
@@ -1533,7 +1546,7 @@
         navigator.geolocation.getCurrentPosition(
           () => loadRecord(),
           () => {
-            // Denied → native alert, then restore the location card
+            // Denied → native alert over the still-visible loading card
             showLocationDeniedAlert();
           },
           { enableHighAccuracy: true, timeout: 10000 }
