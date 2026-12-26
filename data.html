@@ -29,6 +29,7 @@
       --green-ink: #15803d;
       --red-bg: #fee2e2;
       --red-ink: #b91c1c;
+      --dot-color: #F87171;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -47,11 +48,11 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* Pulse animation for the timer dot */
+    /* Pulse animation for the timer dot — red-tinted */
     @keyframes pulseDot {
-      0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); }
-      70%  { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+      0%   { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.75); }
+      70%  { box-shadow: 0 0 0 7px rgba(248, 113, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
     }
 
     .public-container {
@@ -177,44 +178,45 @@
     .verification-tag { font-size: 12.5px; color: rgba(255, 255, 255, 0.94); font-weight: 500; }
 
     /* ============================================================
-       TIMER PILL — dot + clock icon + text
+       TIMER PILL — dot (#F87171) + clock icon + text
        ============================================================ */
-    .time-left-pill {
+    .status-banner .time-left-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      width: fit-content;
-      height: fit-content;
-      padding: 6px 13px;
-      line-height: 1.2;
-      border-radius: 999px;
+      gap: 0.45rem;
       background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 12.5px;
-      font-weight: 600;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.4rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: all 0.3s ease;
       color: #fff;
       white-space: nowrap;
     }
-    .time-left-pill.time-expired {
-      background: var(--expired-pill);
-      border-color: rgba(255, 255, 255, 0.22);
+    .status-banner .time-left-pill.time-expired {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.5);
     }
 
-    /* Pulse dot */
+    /* Pulse dot — #F87171 */
     .time-left-pill .pulse-dot {
       display: inline-block;
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;              /* green when active */
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      background: #F87171;
+      box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
       animation: pulseDot 1.6s ease-out infinite;
       flex-shrink: 0;
     }
     .time-left-pill.time-expired .pulse-dot {
-      background: #ffffff;
+      background: #F87171;
       animation: none;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25);
     }
 
     /* Clock icon */
