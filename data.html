@@ -273,8 +273,7 @@
     .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
 
     /* ============================================================
-       ROUTE MAP CARD — FIXED: frame has definite height via
-       absolute-positioned image + aspect-ratio on the frame.
+       ROUTE MAP CARD — FIXED: visible, full width, NO zoom
        ============================================================ */
     .route-map-card {
       padding: 1.2rem;
@@ -302,11 +301,10 @@
       border-radius: 8px;
       border: 1px solid #e3e7ee;
       background: #fff;
-      /* min-height guard for browsers that fail to resolve aspect-ratio */
       min-height: 180px;
     }
 
-    /* Image fills the frame absolutely — breaks the height:auto cycle */
+    /* Image fills the frame absolutely — no zoom, no transform */
     .route-map-image,
     .route-map-img {
       position: absolute;
@@ -321,9 +319,6 @@
       object-fit: cover;
       object-position: center;
       background: #fff;
-      transform: scale(2);          /* 2× visual zoom */
-      transform-origin: center center;
-      will-change: transform;
     }
 
     .route-map-legend {
@@ -374,8 +369,6 @@
     @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 740px) {
       .route-map-frame { min-height: 160px; }
-      .route-map-image,
-      .route-map-img { transform: scale(2); }
     }
     @media (max-width: 600px) {
       .portal-badge { display: none; }
