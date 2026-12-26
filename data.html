@@ -162,133 +162,155 @@
       font-size: 16px;
     }
 
-    /* State cards */
-    .state-card {
-      background: #ffffff; padding: 3rem 1.5rem; border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      margin-top: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-    .state-card.loading-card .spinner {
-      width: 48px; height: 48px; border: 4px solid #e2e8f0;
-      border-top-color: #2563eb; border-radius: 50%;
-      animation: spin 1s linear infinite; margin: 0 auto 1.5rem;
-    }
-    .state-card.error-card .error-icon { font-size: 3rem; margin-bottom: 1rem; }
-    .state-card.error-card h3 { color: #dc2626; font-weight: 700; }
-    .state-card.error-card .error-text { color: #64748b; margin-bottom: 1.5rem; }
-    .state-card.error-card .btn-retry {
-      appearance: none; border: 0; border-radius: 999px;
-      padding: 10px 22px;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
-      transition: filter 0.2s ease;
-    }
-    .state-card.error-card .btn-retry:hover { filter: brightness(1.06); }
+   /* ============ State cards ============ */
+.state-card {
+  background: #ffffff; padding: 3rem 1.5rem; border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
 
-    /* Location card */
-    .state-card.location-card {
-      background: #ffffff; border-radius: 16px; padding: 3rem 2rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      border: 1px solid #e2e8f0; max-width: 580px; margin: 2rem auto 0;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .state-card.location-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #2563eb);
-    }
-    .state-card.location-card .location-hero-icon {
-      position: relative; width: 84px; height: 84px; border-radius: 50%;
-      background: linear-gradient(135deg, #fef3c7 0%, #fee2e2 100%);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.5rem;
-    }
-    .state-card.location-card .location-hero-icon .icon-symbol { font-size: 2.5rem; z-index: 2; }
-    .state-card.location-card .location-hero-icon .icon-pulse-ring {
-      position: absolute; width: 100%; height: 100%; border-radius: 50%;
-      border: 2px solid #f59e0b;
-      animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
-    }
-    .state-card.location-card .location-badge {
-      background: #fef3c7; color: #b45309; font-size: 0.78rem;
-      font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 20px;
-      letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem;
-      border: 1px solid #fde68a;
-    }
-    .state-card.location-card .location-title {
-      font-size: 1.45rem; font-weight: 800; color: #0f172a;
-      margin: 0 0 0.75rem 0; letter-spacing: -0.3px;
-    }
-    .state-card.location-card .location-desc {
-      color: #475569; font-size: 0.96rem; line-height: 1.6;
-      margin: 0 0 1.5rem 0; max-width: 460px;
-    }
-    .state-card.location-card .info-alert-box {
-      background: #f8fafc; border: 1px solid #e2e8f0;
-      border-left: 4px solid #2563eb; border-radius: 10px;
-      padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.75rem;
-      width: 100%; display: flex; gap: 0.85rem; align-items: flex-start;
-    }
-    .state-card.location-card .info-alert-box .alert-icon {
-      font-size: 1.3rem; line-height: 1; flex-shrink: 0;
-    }
-    .state-card.location-card .info-alert-box .alert-text {
-      font-size: 0.86rem; color: #334155; line-height: 1.5;
-    }
-    .state-card.location-card .info-alert-box .alert-text strong {
-      color: #0f172a; display: block; margin-bottom: 0.2rem;
-    }
-    .state-card.location-card .info-alert-box .alert-text p { margin: 0; color: #64748b; }
-    .state-card.location-card .btn-grant-location {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff; font-size: 1.02rem; font-weight: 700;
-      padding: 0.85rem 2rem; border-radius: 30px; border: none;
-      cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      transition: all 0.25s ease; display: inline-flex;
-      align-items: center; gap: 0.6rem; width: 100%; max-width: 320px;
-      justify-content: center;
-    }
-    .state-card.location-card .btn-grant-location:hover {
-      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
-    }
-    .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
-    .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
+/* Location card */
+.state-card.location-card {
+  background: #ffffff; border-radius: 16px; padding: 3rem 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0; max-width: 580px; margin: 2rem auto 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  position: relative; overflow: hidden;
+}
+.state-card.location-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #2563eb);
+}
+.state-card.location-card .location-hero-icon {
+  position: relative; width: 84px; height: 84px; border-radius: 50%;
+  background: linear-gradient(135deg, #fef3c7 0%, #fee2e2 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.state-card.location-card .location-hero-icon .icon-symbol { font-size: 2.5rem; z-index: 2; }
+.state-card.location-card .location-hero-icon .icon-pulse-ring {
+  position: absolute; width: 100%; height: 100%; border-radius: 50%;
+  border: 2px solid #f59e0b;
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+.state-card.location-card .location-badge {
+  background: #fef3c7; color: #b45309; font-size: 0.78rem;
+  font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 20px;
+  letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem;
+  border: 1px solid #fde68a;
+}
+.state-card.location-card .location-title {
+  font-size: 1.45rem; font-weight: 800; color: #0f172a;
+  margin: 0 0 0.75rem 0; letter-spacing: -0.3px;
+}
+.state-card.location-card .location-desc {
+  color: #475569; font-size: 0.96rem; line-height: 1.6;
+  margin: 0 0 1.5rem 0; max-width: 460px;
+}
+.state-card.location-card .info-alert-box {
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb; border-radius: 10px;
+  padding: 1rem 1.25rem; text-align: left; margin-bottom: 1.75rem;
+  width: 100%; display: flex; gap: 0.85rem; align-items: flex-start;
+}
+.state-card.location-card .info-alert-box .alert-icon {
+  font-size: 1.3rem; line-height: 1; flex-shrink: 0;
+}
+.state-card.location-card .info-alert-box .alert-text {
+  font-size: 0.86rem; color: #334155; line-height: 1.5;
+}
+.state-card.location-card .info-alert-box .alert-text strong {
+  color: #0f172a; display: block; margin-bottom: 0.2rem;
+}
+.state-card.location-card .info-alert-box .alert-text p { margin: 0; color: #64748b; }
+.state-card.location-card .btn-grant-location {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff; font-size: 1.02rem; font-weight: 700;
+  padding: 0.85rem 2rem; border-radius: 30px; border: none;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transition: all 0.25s ease; display: inline-flex;
+  align-items: center; gap: 0.6rem; width: 100%; max-width: 320px;
+  justify-content: center;
+}
+.state-card.location-card .btn-grant-location:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+}
+.state-card.location-card .btn-grant-location:active { transform: translateY(0); }
+.state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* Loading card: matches location card box; JS locks its height to prevent scroll jump */
-    .state-card.loading-card {
-      max-width: 580px;
-      margin: 2rem auto 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      padding: 3rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 520px;
-    }
+/* Loading card (display:flex overrides hidden — !important rule below fixes it) */
+.state-card.loading-card {
+  max-width: 580px;
+  margin: 2rem auto 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  padding: 3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+}
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+.loading-state .spinner {
+  width: 56px; height: 56px;
+  border: 5px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.loading-state .loading-title {
+  font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.25rem 0 0;
+}
+.loading-state .loading-sub {
+  font-size: 0.86rem; font-weight: 500; color: #64748b; margin: 0;
+}
+.state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
+.state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
 
-    /* Error card: matches other state-card boxes */
-    .state-card.error-card {
-      max-width: 580px;
-      margin: 2rem auto 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      padding: 3rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 360px;
-    }
+/* Error card (display:flex too) */
+.state-card.error-card {
+  max-width: 580px;
+  margin: 2rem auto 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+.state-card.error-card .error-icon { font-size: 3rem; margin-bottom: 1rem; }
+.state-card.error-card h3 { color: #dc2626; font-weight: 700; }
+.state-card.error-card .error-text { color: #64748b; margin-bottom: 1.5rem; }
+.state-card.error-card .btn-retry {
+  appearance: none; border: 0; border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+  transition: filter 0.2s ease;
+}
+.state-card.error-card .btn-retry:hover { filter: brightness(1.06); }
 
+/* ====== CRITICAL: hidden attribute MUST beat display:flex ====== */
+[hidden] {
+  display: none !important;
+}
     /* Centered blue loading state */
     .loading-state {
       display: flex;
