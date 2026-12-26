@@ -611,61 +611,82 @@
         }
         return null;
       };
-      const createStatusBanner = (pass, expiryDate) => {
-        const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
-        const banner = document.createElement('section');
-        banner.className = 'status-banner';
-        const header = document.createElement('div');
-        header.className = 'status-header-row';
-        const badges = document.createElement('div');
-        badges.className = 'badge-status';
-        const statusPill = document.createElement('span');
-        statusPill.className = 'status-pill';
-        const source = document.createElement('span');
-        source.className = 'verification-tag';
-        source.textContent = '✓ Digitally Verified Record';
-        badges.append(statusPill, source);
-        header.appendChild(badges);
-        let timer = null;
-        if (expiryDate) {
-          timer = document.createElement('span');
-          timer.className = 'time-left-pill';
-          header.appendChild(timer);
-        }
-        const dispatch = document.createElement('div');
-        dispatch.className = 'dispatch-no-block';
-        const label = document.createElement('span');
-        label.className = 'label';
-        label.textContent = 'TRANSIT PASS NO:';
-        const number = document.createElement('h2');
-        number.className = 'dispatch-no';
-        number.textContent = String(firstPresent(
-          pass.transit_number,
-          pass.transit_no,
-          pass.pass_code,
-          pass.sp_no
-        ) || 'Not available');
-        dispatch.append(label, number);
-        banner.append(header, dispatch);
-        const updateCountdown = () => {
-          const expired = (expiryDate && expiryDate.getTime() <= Date.now()) ||
-            (!expiryDate && /expired/i.test(apiStatus));
-          banner.classList.toggle('expired', !!expired);
-          statusPill.textContent = expired ? 'Expired Transit Pass' : 'Active Transit Pass';
-          if (!timer || !expiryDate) return;
-          const seconds = Math.floor(Math.abs(expiryDate.getTime() - Date.now()) / 1000);
-          const hours = Math.floor(seconds / 3600);
-          const minutes = Math.floor((seconds % 3600) / 60);
-          const remainingSeconds = seconds % 60;
-          timer.classList.toggle('expired', !!expired);
-          timer.textContent = expired
-            ? `⏱️ Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
-            : `⏱️ Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
-        };
-        updateCountdown();
-        if (expiryDate) window.setInterval(updateCountdown, 1000);
-        return banner;
-      };
+    const createStatusBanner = (pass, expiryDate) => {
+  const apiStatus = String(firstPresent(pass.scan_status_label, pass.status_label) || '');
+  const banner = document.createElement('section');
+  banner.className = 'status-banner';
+  const header = document.createElement('div');
+  header.className = 'status-header-row';
+  const badges = document.createElement('div');
+  badges.className = 'badge-status';
+  const statusPill = document.createElement('span');
+  statusPill.className = 'status-pill';
+  const source = document.createElement('span');
+  source.className = 'verification-tag';
+  source.textContent = '✓ Digitally Verified Record';
+  badges.append(statusPill, source);
+  header.appendChild(badges);
+
+  /* ---- Timer pill: dot + clock icon + text ---- */
+  let timer = null;
+  let timerText = null;
+  if (expiryDate) {
+    timer = document.createElement('span');
+    timer.className = 'time-left-pill';
+
+    const dot = document.createElement('span');
+    dot.className = 'pulse-dot';
+
+    const clock = document.createElement('span');
+    clock.className = 'clock-icon';
+    clock.textContent = '⏱️';
+
+    timerText = document.createElement('span');
+    timerText.className = 'time-text';
+
+    timer.append(dot, clock, timerText);
+    header.appendChild(timer);
+  }
+
+  const dispatch = document.createElement('div');
+  dispatch.className = 'dispatch-no-block';
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.textContent = 'TRANSIT PASS NO:';
+  const number = document.createElement('h2');
+  number.className = 'dispatch-no';
+  number.textContent = String(firstPresent(
+    pass.transit_number,
+    pass.transit_no,
+    pass.pass_code,
+    pass.sp_no
+  ) || 'Not available');
+  dispatch.append(label, number);
+  banner.append(header, dispatch);
+
+  const updateCountdown = () => {
+    const expired = (expiryDate && expiryDate.getTime() <= Date.now()) ||
+      (!expiryDate && /expired/i.test(apiStatus));
+    banner.classList.toggle('expired', !!expired);
+    statusPill.textContent = expired ? 'Expired Transit Pass' : 'Active Transit Pass';
+
+    if (!timer || !expiryDate) return;
+
+    const seconds = Math.floor(Math.abs(expiryDate.getTime() - Date.now()) / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = seconds % 60;
+
+    timer.classList.toggle('time-expired', !!expired);
+    timerText.textContent = expired
+      ? `Expired ${hours}h ${minutes}m ${remainingSeconds}s ago`
+      : `Expires in ${hours}h ${minutes}m ${remainingSeconds}s`;
+  };
+
+  updateCountdown();
+  if (expiryDate) window.setInterval(updateCountdown, 1000);
+  return banner;
+};
       const createMetricCard = (icon, label, value) => {
         const card = document.createElement('div');
         card.className = 'metric-card';
