@@ -280,8 +280,8 @@
     }
     .route-map-card h2 {
       margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 1.50rem;
+      font-weight: 640;
       color: var(--heading);
     }
     /* Always show the route map body regardless of accordion state */
@@ -346,22 +346,29 @@
 
     /* Footer & Signature */
     .verification-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .checked-badge {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 6px 12px;
-      line-height: 1.2;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
+   .checked-badge {
+    display: inline-block;
+    width: fit-content;
+    height: fit-content;
+    padding: 10px 12px;
+    line-height: 1.2;
+    border-radius: 80px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    gap: 0.45rem;
+}
     .signature-box { text-align: right; }
     .signature-box h2 { margin: 4px 0 0; font-size: 11.5px; font-weight: 500; color: var(--muted); }
-    .signature-box img { display: block; margin-left: auto; max-width: 220px; max-height: 76px; object-fit: contain; }
+  .signature-box img {
+    display: block;
+    margin-left: auto;
+    width: auto;
+    height: 50px;
+    object-fit: contain;
+}
 
     #expiry { display: none !important; }
     [hidden] { display: none !important; }
