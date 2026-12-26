@@ -245,8 +245,8 @@
 
     /* Loading card — same box as location card */
     .state-card.loading-card {
-      width: 100%;
-      max-width: 580px;
+      /* width: 100%; */
+      max-width: 1200px;
       margin: 2rem auto 0;
       padding: 3rem 1.5rem;
       background: #ffffff;
@@ -276,10 +276,17 @@
       animation: spin 1s linear infinite;
     }
     .state-card.loading-card .loading-state .loading-title {
-      font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.25rem 0 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0.25rem 0 0;
     }
     .state-card.loading-card .loading-state .loading-sub {
-      font-size: 0.86rem; font-weight: 500; color: #64748b; margin: 0;
+      font-size: 0.99rem;
+      font-weight: 499;
+      color: #64748b;
+      margin: 0;
+      color: black;
     }
     .state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
     .state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
