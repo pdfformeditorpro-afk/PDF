@@ -94,7 +94,11 @@
     .brand-gov { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
 
     .portal-badge {
-      padding: 7px 16px;
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 6px 14px;
+      line-height: 1.2;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.08);
@@ -118,7 +122,21 @@
     .gate-rainbow { height: 5px; background: linear-gradient(90deg, #f59e0b 0%, #ea580c 36%, #be185d 70%, #2563eb 100%); }
     .gate-body { padding: 34px 30px 30px; }
     .gate-pin { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #ffedd5; border: 2px solid #f59e0b; display: grid; place-items: center; font-size: 28px; }
-    .gate-tag { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #fef3c7; color: #b45309; font-size: 10.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
+    .gate-tag {
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 4px 12px;
+      line-height: 1.2;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
     .gate-card h1 { margin: 0 0 10px; font-size: 21px; font-weight: 800; color: var(--heading); }
     .gate-desc { margin: 0 auto; max-width: 390px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
     .gate-note { margin: 22px auto 0; max-width: 400px; padding: 13px 15px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 8px; font-size: 12px; color: #475569; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; }
@@ -137,9 +155,33 @@
     .status-banner { background: linear-gradient(135deg, var(--amber-a) 0%, var(--amber-b) 100%); color: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 8px 20px rgba(158, 67, 0, 0.22); }
     .status-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .badge-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .status-pill { padding: 5px 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); font-size: 13px; font-weight: 700; }
+    .status-pill {
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 4px 12px;
+      line-height: 1.2;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
     .verification-tag { font-size: 12.5px; color: rgba(255, 255, 255, 0.94); font-weight: 500; }
-    .time-left-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--expired-pill); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12.5px; font-weight: 600; color: #fff; }
+    .time-left-pill {
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 6px 13px;
+      line-height: 1.2;
+      border-radius: 999px;
+      background: var(--expired-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
     .dispatch-no-block { margin-top: 14px; }
     .dispatch-no-block .label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.8); }
     .dispatch-no { margin: 2px 0 0; font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; letter-spacing: 0.03em; word-break: break-all; }
@@ -161,7 +203,19 @@
     .card-header h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--heading); }
     .card-header-right { display: flex; align-items: center; gap: 10px; }
 
-    .card-pill { padding: 4px 11px; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; }
+    .card-pill {
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 3px 10px;
+      line-height: 1.2;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .detail-card.is-open .card-pill { background: #dbeafe; color: #1e40af; font-weight: 700; }
 
     .card-chev { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; color: #334155; display: grid; place-items: center; font-size: 10px; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
@@ -173,76 +227,85 @@
     .info-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
     .info-row:last-child { border-bottom: 0; }
     .info-label { color: var(--muted); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
-    .info-value { color: var(--heading); font-size: 13.5px; font-weight: 700; text-align: right; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .info-value {
+      color: var(--heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: right;
+      justify-self: end;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
 
     /* Requested field styling */
     .info-value.plain-value { font-weight: 400; color: var(--ink); }
     .info-value.bold-value { font-weight: 700; color: var(--heading); }
-    .badge-plate {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 120px;
-      padding: 4px 14px;
-      border-radius: 6px;
-      background: var(--yellow-bg);
-      color: var(--yellow-ink);
-      font-weight: 400;
-      white-space: nowrap;
-    }
-    .badge-qty {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 96px;
-      padding: 4px 14px;
-      border-radius: 6px;
-      background: #DBEAFE;
-      color: #1E40AF;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .badge-plate,
+    .badge-qty,
     .badge-state {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 72px;
-      padding: 4px 14px;
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      max-width: 100%;
+      padding: 3px 10px;
+      line-height: 1.2;
       border-radius: 6px;
-      background: #DCFCE7;
-      color: #166534;
-      font-weight: 700;
+      text-align: center;
       white-space: nowrap;
     }
+    .badge-plate { background: var(--yellow-bg); color: var(--yellow-ink); font-weight: 400; }
+    .badge-qty { background: #DBEAFE; color: #1E40AF; font-weight: 700; }
+    .badge-state { background: #DCFCE7; color: #166534; font-weight: 700; }
     .val-pass-code { color: #3F67A7; font-weight: 700; }
     .val-used-qty { color: #FBBC06; font-weight: 700; }
     .val-balance-qty { color: #10B759; font-weight: 700; }
     .highlight-row.start-time .info-value { color: #10B759; font-weight: 700; }
     .highlight-row.expiry .info-value { color: #FF3366; font-weight: 700; }
 
-    /* Route Map Card: 5x width of original 688.63px (~3443px) with horizontal scroll on desktop */
+    /* Route Map Card */
     .route-map-card { padding: 1.2rem; }
     .route-map-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--heading); }
-    .route-map-scroll { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #e3e7ee; background: #fff; }
+    .route-map-scroll { width: 100%; overflow: hidden; border-radius: 8px; border: 1px solid #e3e7ee; background: #fff; }
     .route-map-image,
     .route-map-img {
       display: block;
-      width: 3443.15px;
+      width: 100%;
+      max-width: 688.63px;
       height: auto;
-      max-width: none;
+      aspect-ratio: 688.63 / 482.63;
       margin: 0 auto;
       object-fit: contain;
       background: #fff;
     }
     .route-map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 11px; color: #475569; font-size: 12px; font-weight: 600; }
     .route-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .route-map-legend b { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: #fff; font-size: 11px; }
+    .route-map-legend b {
+      display: inline-grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11px;
+    }
     .lg-s { background: #16a34a; }
     .lg-e { background: #dc2626; }
 
     /* Footer & Signature */
     .verification-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .checked-badge { padding: 8px 14px; border-radius: 8px; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 500; }
+    .checked-badge {
+      display: inline-block;
+      width: fit-content;
+      height: fit-content;
+      padding: 6px 12px;
+      line-height: 1.2;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
     .signature-box { text-align: right; }
     .signature-box h2 { margin: 4px 0 0; font-size: 11.5px; font-weight: 500; color: var(--muted); }
     .signature-box img { display: block; margin-left: auto; max-width: 220px; max-height: 76px; object-fit: contain; }
@@ -253,13 +316,13 @@
     @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 740px) {
       .route-map-image,
-      .route-map-img { width: 500%; max-width: none; height: auto; }
+      .route-map-img { width: 100%; max-width: 100%; height: auto; }
     }
     @media (max-width: 600px) {
       .portal-badge { display: none; }
       .metrics-grid { grid-template-columns: 1fr; }
       .info-row { grid-template-columns: 1fr; gap: 4px; }
-      .info-value { text-align: left; }
+      .info-value { text-align: left; justify-self: start; }
       .signature-box { text-align: left; }
       .signature-box img { margin-left: 0; }
     }
@@ -400,6 +463,13 @@
         row.append(labelElement, valueElement);
         return row;
       };
+      const setCardOpenState = (card, isOpen) => {
+        card.classList.toggle('is-open', isOpen);
+        const header = card.querySelector('.card-header');
+        const pill = card.querySelector('.card-pill');
+        if (header) header.setAttribute('aria-expanded', String(isOpen));
+        if (pill) pill.textContent = isOpen ? 'Active' : 'Click to View';
+      };
       const createCard = (title, rows, openByDefault = false) => {
         const card = document.createElement('section');
         card.className = `detail-card${openByDefault ? ' is-open' : ''}`;
@@ -413,7 +483,7 @@
         right.className = 'card-header-right';
         const pill = document.createElement('span');
         pill.className = 'card-pill';
-        pill.textContent = 'Active';
+        pill.textContent = openByDefault ? 'Active' : 'Click to View';
         const chev = document.createElement('span');
         chev.className = 'card-chev';
         chev.textContent = '▲';
@@ -429,8 +499,12 @@
         if (!body.childElementCount) return null;
 
         header.addEventListener('click', () => {
-          const isOpen = card.classList.toggle('is-open');
-          header.setAttribute('aria-expanded', String(isOpen));
+          const nextOpen = !card.classList.contains('is-open');
+          recordElement.querySelectorAll('.detail-card').forEach(other => {
+            if (!other.classList.contains('route-map-card')) {
+              setCardOpenState(other, other === card && nextOpen);
+            }
+          });
         });
 
         card.append(header, body);
@@ -729,7 +803,7 @@
                 pass.consignee_address
               ), null, 'plain-value'],
               ['Within Tamil Nadu', withinState, 'state-row', 'badge-state']
-            ], true);
+            ], false);
             if (mineralCard) recordElement.appendChild(mineralCard);
 
             const stockyardCard = createCard('📜 Pass & Stockyard Credentials', [
@@ -748,7 +822,7 @@
                 firstPresent(pass.bal_quantity, pass.remaining_balance, pass.remaining_qty),
                 unit
               ), null, 'val-balance-qty']
-            ], true);
+            ], false);
             if (stockyardCard) recordElement.appendChild(stockyardCard);
 
             const applicantCard = createCard('🏢 Lessee & Applicant Details', [
@@ -790,7 +864,7 @@
                 pass.pannumber,
                 pass.pan_number
               ) || 'Not available in this shared record', null, 'plain-value']
-            ], true);
+            ], false);
             if (applicantCard) recordElement.appendChild(applicantCard);
 
             const routeMapValue = firstPresent(
