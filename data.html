@@ -204,24 +204,47 @@
       max-width: none;
     }
 
-    .card-header { width: 100%; appearance: none; border: 0; background: var(--surface); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font: inherit; text-align: left; }
-    .detail-card.is-open .card-header { background: var(--blue-tint); border-bottom: 1px solid #dbeafe; }
+   .card-header {
+    width: 100%;
+    appearance: none;
+    background: var(--surface);
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: all 0.2s ease;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    border: 0;
+}
+
+.detail-card.is-open
+ .card-header
+ {
+    background: linear-gradient(90deg, #eff6ff 0%, #ffffff 100%);
+    border-bottom: 1px solid #dbeafe;
+}
+
     .card-header h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--heading); }
     .card-header-right { display: flex; align-items: center; gap: 10px; }
 
     .card-pill {
-      display: inline-block;
-      width: fit-content;
-      height: fit-content;
-      padding: 3px 10px;
-      line-height: 1.2;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    display: inline-block;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.2rem 0.55rem;
+    line-height: 1.2;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
     .detail-card.is-open .card-pill { background: #dbeafe; color: #1e40af; font-weight: 700; }
 
     .card-chev { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; color: #334155; display: grid; place-items: center; font-size: 10px; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
@@ -529,46 +552,57 @@
         if (header) header.setAttribute('aria-expanded', String(isOpen));
         if (pill) pill.textContent = isOpen ? 'Active' : 'Click to View';
       };
-      const createCard = (title, rows, openByDefault = false) => {
-        const card = document.createElement('section');
-        card.className = `detail-card${openByDefault ? ' is-open' : ''}`;
-        const header = document.createElement('button');
-        header.type = 'button';
-        header.className = 'card-header';
-        header.setAttribute('aria-expanded', String(openByDefault));
-        const heading = document.createElement('h2');
-        heading.textContent = title;
-        const right = document.createElement('span');
-        right.className = 'card-header-right';
-        const pill = document.createElement('span');
-        pill.className = 'card-pill';
-        pill.textContent = openByDefault ? 'Active' : 'Click to View';
-        const chev = document.createElement('span');
-        chev.className = 'card-chev';
-        chev.textContent = '▲';
-        right.append(pill, chev);
-        header.append(heading, right);
+     const createCard = (title, rows, openByDefault = false) => {
+  const card = document.createElement('section');
+  card.className = `detail-card${openByDefault ? ' is-open' : ''}`;
+  const header = document.createElement('button');
+  header.type = 'button';
+  header.className = 'card-header';
+  header.setAttribute('aria-expanded', String(openByDefault));
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  const right = document.createElement('span');
+  right.className = 'card-header-right';
+  const pill = document.createElement('span');
+  pill.className = 'card-pill';
+  pill.textContent = openByDefault ? 'Active' : 'Click to View';
 
-        const body = document.createElement('div');
-        body.className = 'card-body';
-        rows.forEach(([label, value, className, valueClassName]) => {
-          const row = createInfoRow(label, value, className, valueClassName);
-          if (row) body.appendChild(row);
-        });
-        if (!body.childElementCount) return null;
+  /* ---- Chevron: SVG icon instead of ▲ text ---- */
+  const chev = document.createElement('span');
+  chev.className = 'card-chev';
+  chev.setAttribute('aria-hidden', 'true');
+  chev.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+         focusable="false">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>`;
 
-        header.addEventListener('click', () => {
-          const nextOpen = !card.classList.contains('is-open');
-          recordElement.querySelectorAll('.detail-card').forEach(other => {
-            if (!other.classList.contains('route-map-card')) {
-              setCardOpenState(other, other === card && nextOpen);
-            }
-          });
-        });
+  right.append(pill, chev);
+  header.append(heading, right);
 
-        card.append(header, body);
-        return card;
-      };
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  rows.forEach(([label, value, className, valueClassName]) => {
+    const row = createInfoRow(label, value, className, valueClassName);
+    if (row) body.appendChild(row);
+  });
+  if (!body.childElementCount) return null;
+
+  header.addEventListener('click', () => {
+    const nextOpen = !card.classList.contains('is-open');
+    recordElement.querySelectorAll('.detail-card').forEach(other => {
+      if (!other.classList.contains('route-map-card')) {
+        setCardOpenState(other, other === card && nextOpen);
+      }
+    });
+  });
+
+  card.append(header, body);
+  return card;
+};
       const firstRecord = value => {
         if (Array.isArray(value)) return value[0] || null;
         if (value && typeof value === 'object') {
