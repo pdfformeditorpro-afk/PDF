@@ -18,6 +18,9 @@
 
     /* ============ Header ============ */
     .gov-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       color: #ffffff;
       padding: 1rem 1.5rem;
@@ -48,8 +51,14 @@
       font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
     }
 
-    /* ============ Main ============ */
-    .main-content { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+    /* ============ Main (renamed to avoid theme .main-content collision) ============ */
+    .tp-main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+      color: #2d3748;
+      font-size: 16px;
+    }
 
     /* State cards */
     .state-card {
@@ -347,7 +356,7 @@
     .badge-tag.tag-yes { background: #dcfce7; color: #166534; }
     .badge-tag.tag-no { background: #fee2e2; color: #991b1b; }
 
-    /* ============ Verification footer ============ */
+    /* ============ Verification footer (disclaimer removed) ============ */
     .verification-footer {
       background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0;
       padding: 1.25rem 1.5rem; margin-top: 1.5rem;
@@ -356,21 +365,9 @@
     .verification-footer .footer-inner {
       display: flex; flex-direction: column; gap: 1.25rem; width: 100%;
     }
-    .verification-footer .disclaimer-card {
-      background: #f8fafc; border-left: 4px solid #2563eb;
-      border-radius: 8px; padding: 0.9rem 1.15rem; width: 100%;
-    }
-    .verification-footer .disclaimer-card .disclaimer-title {
-      font-weight: 700; color: #1e293b; font-size: 0.88rem;
-      margin-bottom: 0.35rem; display: block;
-    }
-    .verification-footer .disclaimer-card .disclaimer-text {
-      font-size: 0.82rem; color: #475569; line-height: 1.55; margin: 0; width: 100%;
-    }
     .verification-footer .footer-bottom-row {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 1rem; width: 100%;
-      padding-top: 0.75rem; border-top: 1px dashed #e2e8f0;
     }
     .verification-footer .footer-bottom-row .timestamp-badge {
       display: inline-flex; align-items: center; gap: 0.45rem;
@@ -389,28 +386,54 @@
       font-size: 0.72rem; color: #64748b; font-weight: 600; margin-top: 2px;
     }
 
-    /* ============ Route map ============ */
+    /* ============ Route map (legend inside card-body) ============ */
+    .route-map-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .route-map-card .card-body {
+      padding: 1rem 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
     .route-map-card .route-map-img {
-      display: block; width: 100%; height: auto;
-      border-radius: 8px; border: 1px solid #e3e7ee;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e3e7ee;
+      margin: 0;
+      cursor: zoom-in;
     }
     .route-map-card .route-map-msg {
       padding: 28px 8px; text-align: center; color: #6c757d;
       font-size: 16px; font-weight: 600;
     }
     .route-map-card .route-map-legend {
-      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;
-      font-size: 13px; color: #444;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.4;
     }
     .route-map-card .route-map-legend b {
-      display: inline-block; width: 20px; height: 20px; line-height: 20px;
-      text-align: center; border-radius: 50%; color: #fff;
-      margin-right: 4px; font-size: 11px;
+      display: inline-block;
+      width: 20px; height: 20px; line-height: 20px;
+      text-align: center; border-radius: 50%;
+      color: #fff; margin-right: 4px; font-size: 11px;
     }
     .route-map-card .route-map-legend .lg-s { background: #28a745; }
     .route-map-card .route-map-legend .lg-e { background: #dc3545; }
 
-    /* ============ View dialog (in-page modal) ============ */
+    /* ============ View dialog ============ */
     .view-dialog-backdrop {
       position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.55);
@@ -463,7 +486,7 @@
 
     /* ============ Responsive ============ */
     @media (min-width: 769px) and (max-width: 1024px) {
-      .main-content { padding: 1.25rem 1rem; }
+      .tp-main-content { padding: 1.25rem 1rem; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     }
     @media (max-width: 768px) {
@@ -472,7 +495,7 @@
       .gov-header .header-text .sub-title { font-size: 0.65rem; }
       .gov-header .header-text .main-title { font-size: 0.95rem; }
       .gov-header .header-text .gov-tag { font-size: 0.65rem; }
-      .main-content { padding: 1rem 0.75rem; }
+      .tp-main-content { padding: 1rem 0.75rem; }
       .status-banner { padding: 1rem; }
       .status-banner .banner-content { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .status-banner .banner-details { text-align: left; }
@@ -501,8 +524,7 @@
 </head>
 <body class="public-container">
 
-  <!-- ===== Header ===== -->
-  <header class="gov-header">
+  <header class="gov-header" id="govHeader">
     <div class="header-inner">
       <div class="logo-box">
         <div class="tn-logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;">
@@ -523,8 +545,7 @@
     </div>
   </header>
 
-  <!-- ===== Main ===== -->
-  <main class="main-content">
+  <main class="tp-main-content">
     <div id="gateWrap">
       <div class="state-card location-card">
         <div class="location-hero-icon">
@@ -564,7 +585,7 @@
     <div id="record" hidden></div>
   </main>
 
-  <!-- ===== View dialog (in-page modal) ===== -->
+  <!-- View dialog -->
   <div class="view-dialog-backdrop" id="viewDialogBackdrop" aria-hidden="true">
     <div class="view-dialog" role="dialog" aria-modal="true" aria-labelledby="viewDialogTitle">
       <header class="view-dialog-header">
@@ -611,15 +632,14 @@
       const errorCard     = document.getElementById('errorCard');
       const errorText     = document.getElementById('errorText');
       const recordElement = document.getElementById('record');
+      const govHeader     = document.getElementById('govHeader');
 
-      /* ====== View dialog refs ====== */
       const viewBackdrop  = document.getElementById('viewDialogBackdrop');
       const viewTitle     = document.getElementById('viewDialogTitle');
       const viewBody      = document.getElementById('viewDialogBody');
       const viewCloseX    = document.getElementById('viewDialogCloseX');
       const viewCloseBtn  = document.getElementById('viewDialogCloseBtn');
 
-      /* ====== Helpers ====== */
       const showError = msg => {
         loadingCard.hidden = true;
         errorCard.hidden = false;
@@ -697,7 +717,7 @@
         return `data:${mime};base64,${s}`;
       };
 
-      /* ====== View dialog open/close (never throws) ====== */
+      /* ====== View dialog ====== */
       let lastFocused = null;
 
       const openViewDialog = ({ title = 'View', src = '', type = 'image' } = {}) => {
@@ -743,9 +763,7 @@
           viewBackdrop.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
           viewBody.innerHTML = '';
-          if (lastFocused && typeof lastFocused.focus === 'function') {
-            lastFocused.focus();
-          }
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
         } catch (e) {
           console.warn('[view-dialog] close failed:', e);
         }
@@ -757,12 +775,18 @@
         if (e.target === viewBackdrop) closeViewDialog();
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && viewBackdrop.classList.contains('is-open')) {
-          closeViewDialog();
-        }
+        if (e.key === 'Escape' && viewBackdrop.classList.contains('is-open')) closeViewDialog();
       });
 
-      /* ====== Info row builder ====== */
+      /* ====== Scroll card header to top (respect sticky header) ====== */
+      const scrollCardToTop = (card) => {
+        if (!card) return;
+        const headerH = govHeader?.offsetHeight || 0;
+        const top = card.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      };
+
+      /* ====== Info row ====== */
       const createInfoRow = (label, value, className, valueClassName) => {
         if (value === undefined || value === null || String(value).trim() === '') return null;
         const row = document.createElement('div');
@@ -837,6 +861,10 @@
           recordElement.querySelectorAll('.detail-card.accordion-card').forEach(other => {
             setCardOpenState(other, other === card && nextOpen);
           });
+
+          if (nextOpen) {
+            requestAnimationFrame(() => scrollCardToTop(card));
+          }
         });
 
         card.append(header, body);
@@ -913,7 +941,7 @@
         return banner;
       };
 
-      /* ====== Metric card ====== */
+      /* ====== Metric ====== */
       const createMetricCard = (icon, label, value, valueClass) => {
         const card = document.createElement('div');
         card.className = 'metric-card';
@@ -933,7 +961,7 @@
         return card;
       };
 
-      /* ====== Route map card (with View button) ====== */
+      /* ====== Route map card (legend inside card-body) ====== */
       const createRouteMapCard = value => {
         const card = document.createElement('section');
         card.className = 'detail-card full-width-card route-map-card is-open';
@@ -946,7 +974,6 @@
           img.className = 'route-map-img';
           img.src = src;
           img.alt = 'Selected route map';
-          img.style.cursor = 'zoom-in';
           img.onerror = () => {
             body.innerHTML = '';
             const msg = document.createElement('div');
@@ -966,33 +993,24 @@
           const e = document.createElement('span');
           e.innerHTML = '<b class="lg-e">E</b> End (destination)';
           legend.append(s, e);
-          card.append(body, legend);
+
+          body.appendChild(legend);
         } else {
           const msg = document.createElement('div');
           msg.className = 'route-map-msg';
           msg.textContent = 'Route map is unavailable or invalid.';
           body.appendChild(msg);
-          card.appendChild(body);
         }
+        card.appendChild(body);
         return card;
       };
 
-      /* ====== Verification footer (with View button on signature) ====== */
+      /* ====== Verification footer (disclaimer removed) ====== */
       const createVerificationFooter = signatureValue => {
         const footer = document.createElement('footer');
         footer.className = 'verification-footer';
         const inner = document.createElement('div');
         inner.className = 'footer-inner';
-
-        const disclaimer = document.createElement('div');
-        disclaimer.className = 'disclaimer-card';
-        const dt = document.createElement('span');
-        dt.className = 'disclaimer-title';
-        dt.textContent = '⚠️ Disclaimer';
-        const dtext = document.createElement('p');
-        dtext.className = 'disclaimer-text';
-        dtext.textContent = 'This is a digitally verified transit pass record issued by the Department of Geology & Mining, Government of Tamil Nadu. Please verify the authenticity through official channels before relying on this information.';
-        disclaimer.append(dt, dtext);
 
         const bottom = document.createElement('div');
         bottom.className = 'footer-bottom-row';
@@ -1024,7 +1042,7 @@
           bottom.appendChild(box);
         }
 
-        inner.append(disclaimer, bottom);
+        inner.appendChild(bottom);
         footer.appendChild(inner);
         return footer;
       };
@@ -1033,12 +1051,10 @@
       const loadRecord = () => {
         const token = new URLSearchParams(location.search).get('t') ||
                       new URLSearchParams(location.search).get('id') || '';
-        if (!/^[A-Za-z0-9_-]{32,128}$/.test(token)) {
+        if (!/^[A-Za-z0-9_-]{32,128}$/.test(token))
           return showError('This link is missing a valid record ID.');
-        }
-        if (!window.firebase?.initializeApp) {
+        if (!window.firebase?.initializeApp)
           return showError('Firebase could not load. Check the connection and reload this page.');
-        }
 
         gateWrap.hidden = true;
         loadingCard.hidden = false;
@@ -1074,7 +1090,6 @@
 
             recordElement.appendChild(createStatusBanner(pass, expiryDate));
 
-            /* Metrics */
             const mineralName = firstPresent(pass.mineral_name, pass.mineral_name2);
             const variety = parseVariety(pass.mineral_variety);
             const mineralDisplay = mineralName && variety
@@ -1096,7 +1111,6 @@
             );
             recordElement.appendChild(metrics);
 
-            /* Accordion cards */
             const accordion = document.createElement('div');
             accordion.className = 'cards-accordion';
 
@@ -1165,16 +1179,12 @@
 
             if (accordion.childElementCount) recordElement.appendChild(accordion);
 
-            /* Route map */
             const routeMapValue = firstPresent(
               data.route_map, data.route_map_base64, data.routeMap, data.map, data.map_image,
               response.route_map, pass.route_map, pass.route_map_base64, pass.routeMap, pass.map
             );
-            if (routeMapValue !== undefined) {
-              recordElement.appendChild(createRouteMapCard(routeMapValue));
-            }
+            if (routeMapValue !== undefined) recordElement.appendChild(createRouteMapCard(routeMapValue));
 
-            /* Footer */
             const signatureValue = firstPresent(
               pass.adsign, pass.signature, applicant.adsign, applicant.signature, data.adsign
             );
@@ -1182,6 +1192,12 @@
 
             loadingCard.hidden = true;
             recordElement.hidden = false;
+
+            requestAnimationFrame(() => {
+              const firstOpen = recordElement.querySelector('.detail-card.accordion-card.is-open');
+              if (firstOpen) scrollCardToTop(firstOpen);
+            });
+
           }).catch(err => {
             console.error('[data page] Could not load PDF record:', err?.code || err);
             showError('This PDF record is unavailable. It may have expired or the database rules rejected access.');
