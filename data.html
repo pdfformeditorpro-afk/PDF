@@ -183,14 +183,33 @@
     .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
     .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* Loading card: matches location card size/position so it replaces it in-place */
+    /* Loading card: matches location card box; JS locks its height to prevent scroll jump */
     .state-card.loading-card {
       max-width: 580px;
       margin: 2rem auto 0;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      padding: 3.5rem 1.5rem;
+      padding: 3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+
+    /* Error card: matches other state-card boxes */
+    .state-card.error-card {
+      max-width: 580px;
+      margin: 2rem auto 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
     }
 
     /* Centered blue loading state */
@@ -665,6 +684,7 @@
       .action-bar { width: 100%; display: flex; gap: 0.5rem; }
       .action-bar .btn-action { flex: 1; text-align: center; padding: 0.5rem 0.6rem; font-size: 0.78rem; }
       .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .state-card.loading-card { min-height: 420px; }
     }
     @media (max-width: 576px) {
       .detail-card.accordion-card .card-header .toggle-badge .status-text { display: none; }
@@ -676,6 +696,7 @@
       .info-row .info-label { margin-right: 0; }
       .info-row .info-value { text-align: left; width: 100%; }
       .info-row .info-value.address-box { max-width: 100%; }
+      .state-card.loading-card { min-height: 360px; }
     }
     @media print {
       .no-print, .action-bar, .gov-header, .view-dialog-backdrop, .toast-container { display: none !important; }
@@ -832,7 +853,7 @@
         setTimeout(() => el.remove(), 6000);
       };
 
-      /* ====== State helpers ====== */
+      /* ====== State helpers (height-locked swap so page never scrolls) ====== */
       const hideAllStates = () => {
         locationCard.hidden = true;
         loadingCard.hidden = true;
@@ -840,6 +861,8 @@
       };
 
       const showLocationCard = () => {
+        loadingCard.style.minHeight = '';
+        errorCard.style.minHeight = '';
         hideAllStates();
         gateWrap.hidden = false;
         locationCard.hidden = false;
@@ -848,12 +871,23 @@
       };
 
       const showLoading = () => {
+        // Lock the loading card height to the CURRENT location card height
+        // BEFORE hiding the location card → zero layout shift → no scroll jump
+        const lockedHeight = locationCard.offsetHeight;
+        if (lockedHeight > 0) {
+          loadingCard.style.minHeight = lockedHeight + 'px';
+        }
         hideAllStates();
         gateWrap.hidden = false;
         loadingCard.hidden = false;
       };
 
       const showError = (msg, title) => {
+        // Lock error card height to the last known location height too
+        const lockedHeight = locationCard.offsetHeight;
+        if (lockedHeight > 0) {
+          errorCard.style.minHeight = lockedHeight + 'px';
+        }
         hideAllStates();
         gateWrap.hidden = false;
         errorCard.hidden = false;
@@ -867,14 +901,12 @@
 
       const showLocationDeniedAlert = () => {
         try {
-          // Keep loading card visible behind the native alert (system modal draws on top)
           loadingCard.classList.add('is-blocked');
           alert(LOC_DENIED_MESSAGE);
         } catch (e) {
           console.warn('[loc-alert] alert failed:', e);
         } finally {
           loadingCard.classList.remove('is-blocked');
-          // After OK → restore location gate so user can retry
           showLocationCard();
         }
       };
@@ -1527,10 +1559,9 @@
         allowBtn.disabled = true;
         allowBtn.textContent = 'Requesting location permission…';
 
-        // Show loading card in the SAME slot as location card (hides location card)
+        // Lock loading card height to location card BEFORE hiding → no scroll jump
         showLoading();
 
-        // Offline check
         if (!checkConnectivityOrToast()) {
           allowBtn.disabled = false;
           allowBtn.innerHTML = '<span class="btn-icon">📍</span> Allow Location Access';
@@ -1546,7 +1577,6 @@
         navigator.geolocation.getCurrentPosition(
           () => loadRecord(),
           () => {
-            // Denied → native alert over the still-visible loading card
             showLocationDeniedAlert();
           },
           { enableHighAccuracy: true, timeout: 10000 }
