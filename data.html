@@ -243,7 +243,7 @@
     .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
     .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* Loading card — same box as location card, fixed min-height */
+    /* Loading card — height controlled by the inline style on the element (style="min-height:56px") */
     .state-card.loading-card {
       width: 100%;
       max-width: 580px;
@@ -258,7 +258,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 56px;              /* ← fixed: was 56px */
+      /* NO min-height here — the HTML inline style="min-height:56px" controls this */
     }
     .state-card.loading-card .loading-state {
       display: flex;
@@ -283,14 +283,14 @@
     }
     .state-card.loading-card .loading-state .loading-sub {
       font-size: 0.99rem;
-      font-weight: 500;               /* ← was 499 (invalid) */
-      color: #64748b;                 /* ← single color, removed duplicate color: black */
+      font-weight: 500;
+      color: #64748b;
       margin: 0;
     }
     .state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
     .state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
 
-    /* Error card — same box */
+    /* Error card */
     .state-card.error-card {
       width: 100%;
       max-width: 580px;
@@ -762,7 +762,6 @@
       .action-bar { width: 100%; display: flex; gap: 0.5rem; }
       .action-bar .btn-action { flex: 1; text-align: center; padding: 0.5rem 0.6rem; font-size: 0.78rem; }
       .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .state-card.loading-card { min-height: 420px; }
     }
     @media (max-width: 576px) {
       .detail-card.accordion-card .card-header .toggle-badge .status-text { display: none; }
@@ -774,7 +773,6 @@
       .info-row .info-label { margin-right: 0; }
       .info-row .info-value { text-align: left; width: 100%; }
       .info-row .info-value.address-box { max-width: 100%; }
-      .state-card.loading-card { min-height: 360px; }
     }
     @media print {
       .no-print, .action-bar, .gov-header, .view-dialog-backdrop, .toast-container { display: none !important; }
@@ -828,7 +826,7 @@
         </button>
       </div>
 
-      <div class="state-card loading-card" id="loadingCard" hidden>
+      <div class="state-card loading-card" id="loadingCard" hidden style="min-height: 56px;">
         <div class="loading-state">
           <div class="spinner"></div>
           <p class="loading-title">Fetching Transit Pass Details...</p>
@@ -931,34 +929,14 @@
         setTimeout(() => el.remove(), 6000);
       };
 
-      /* ====== State helpers — measure location card while visible, only set sane min-height ====== */
+      /* ====== State helpers — NO inline min-height written by JS ====== */
       const hideAllStates = () => {
         locationCard.hidden = true;
         loadingCard.hidden = true;
         errorCard.hidden = true;
       };
 
-      const clearInlineHeights = () => {
-        loadingCard.style.minHeight = '';
-        errorCard.style.minHeight = '';
-        locationCard.style.minHeight = '';
-      };
-
-      const measureLocationCard = () => {
-        // Return the location card's real height even if it's currently hidden
-        let h = 0;
-        if (locationCard.hidden) {
-          locationCard.hidden = false;
-          h = locationCard.offsetHeight;
-          locationCard.hidden = true;
-        } else {
-          h = locationCard.offsetHeight;
-        }
-        return h;
-      };
-
       const showLocationCard = () => {
-        clearInlineHeights();
         hideAllStates();
         gateWrap.hidden = false;
         locationCard.hidden = false;
@@ -967,24 +945,12 @@
       };
 
       const showLoading = () => {
-        const lockedHeight = measureLocationCard();
-        clearInlineHeights();
-        // Only set inline min-height if it's a sane card height (>= 300px).
-        // Otherwise the CSS `min-height: 56px` on .state-card.loading-card wins.
-        if (lockedHeight >= 300) {
-          loadingCard.style.minHeight = lockedHeight + 'px';
-        }
         hideAllStates();
         gateWrap.hidden = false;
         loadingCard.hidden = false;
       };
 
       const showError = (msg, title) => {
-        const lockedHeight = measureLocationCard();
-        clearInlineHeights();
-        if (lockedHeight >= 300) {
-          errorCard.style.minHeight = lockedHeight + 'px';
-        }
         hideAllStates();
         gateWrap.hidden = false;
         errorCard.hidden = false;
@@ -1656,7 +1622,6 @@
         allowBtn.disabled = true;
         allowBtn.textContent = 'Requesting location permission…';
 
-        // Lock loading card height to location card BEFORE hiding → no scroll jump
         showLoading();
 
         if (!checkConnectivityOrToast()) {
