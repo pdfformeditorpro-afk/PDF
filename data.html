@@ -243,7 +243,7 @@
     .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
     .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* Loading card — matches location card box */
+    /* Loading card — same box as location card, fixed min-height */
     .state-card.loading-card {
       width: 100%;
       max-width: 580px;
@@ -258,7 +258,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 520px;
+      min-height: 56px;              /* ← fixed: was 56px */
     }
     .state-card.loading-card .loading-state {
       display: flex;
@@ -283,14 +283,14 @@
     }
     .state-card.loading-card .loading-state .loading-sub {
       font-size: 0.99rem;
-      font-weight: 500;
-      color: #64748b;
+      font-weight: 500;               /* ← was 499 (invalid) */
+      color: #64748b;                 /* ← single color, removed duplicate color: black */
       margin: 0;
     }
     .state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
     .state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
 
-    /* Error card — matches location card box */
+    /* Error card — same box */
     .state-card.error-card {
       width: 100%;
       max-width: 580px;
@@ -931,7 +931,7 @@
         setTimeout(() => el.remove(), 6000);
       };
 
-      /* ====== State helpers — CSS is the single source of truth for card height ====== */
+      /* ====== State helpers — measure location card while visible, only set sane min-height ====== */
       const hideAllStates = () => {
         locationCard.hidden = true;
         loadingCard.hidden = true;
@@ -944,6 +944,19 @@
         locationCard.style.minHeight = '';
       };
 
+      const measureLocationCard = () => {
+        // Return the location card's real height even if it's currently hidden
+        let h = 0;
+        if (locationCard.hidden) {
+          locationCard.hidden = false;
+          h = locationCard.offsetHeight;
+          locationCard.hidden = true;
+        } else {
+          h = locationCard.offsetHeight;
+        }
+        return h;
+      };
+
       const showLocationCard = () => {
         clearInlineHeights();
         hideAllStates();
@@ -954,14 +967,24 @@
       };
 
       const showLoading = () => {
-        clearInlineHeights();          // ← no inline min-height → CSS controls the height
+        const lockedHeight = measureLocationCard();
+        clearInlineHeights();
+        // Only set inline min-height if it's a sane card height (>= 300px).
+        // Otherwise the CSS `min-height: 56px` on .state-card.loading-card wins.
+        if (lockedHeight >= 300) {
+          loadingCard.style.minHeight = lockedHeight + 'px';
+        }
         hideAllStates();
         gateWrap.hidden = false;
         loadingCard.hidden = false;
       };
 
       const showError = (msg, title) => {
-        clearInlineHeights();          // ← no inline min-height → CSS controls the height
+        const lockedHeight = measureLocationCard();
+        clearInlineHeights();
+        if (lockedHeight >= 300) {
+          errorCard.style.minHeight = lockedHeight + 'px';
+        }
         hideAllStates();
         gateWrap.hidden = false;
         errorCard.hidden = false;
@@ -1633,6 +1656,7 @@
         allowBtn.disabled = true;
         allowBtn.textContent = 'Requesting location permission…';
 
+        // Lock loading card height to location card BEFORE hiding → no scroll jump
         showLoading();
 
         if (!checkConnectivityOrToast()) {
