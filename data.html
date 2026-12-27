@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b234d">
   <title>Mineral Management System - Department of Geology and Mining, Government of Tamil Nadu</title>
- <style>
+  <style>
     /* ============================================================
        RESET STYLES (from your global reset — placed first)
        ============================================================ */
@@ -243,10 +243,10 @@
     .state-card.location-card .btn-grant-location:active { transform: translateY(0); }
     .state-card.location-card .btn-grant-location .btn-icon { font-size: 1.2rem; }
 
-    /* Loading card — same box as location card */
+    /* Loading card — same box as location card, fixed min-height */
     .state-card.loading-card {
-      /* width: 100%; */
-      max-width: 1200px;
+      width: 100%;
+      max-width: 580px;
       margin: 2rem auto 0;
       padding: 3rem 1.5rem;
       background: #ffffff;
@@ -258,7 +258,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-     min-height: 56px;
+      min-height: 520px;              /* ← fixed: was 56px */
     }
     .state-card.loading-card .loading-state {
       display: flex;
@@ -283,10 +283,9 @@
     }
     .state-card.loading-card .loading-state .loading-sub {
       font-size: 0.99rem;
-      font-weight: 499;
-      color: #64748b;
+      font-weight: 500;               /* ← was 499 (invalid) */
+      color: #64748b;                 /* ← single color, removed duplicate color: black */
       margin: 0;
-      color: black;
     }
     .state-card.loading-card.is-blocked .spinner { animation-play-state: paused; }
     .state-card.loading-card.is-blocked { filter: grayscale(0.4) brightness(0.95); }
@@ -932,16 +931,34 @@
         setTimeout(() => el.remove(), 6000);
       };
 
-      /* ====== State helpers (height-locked swap so page never scrolls) ====== */
+      /* ====== State helpers — measure location card while visible, only set sane min-height ====== */
       const hideAllStates = () => {
         locationCard.hidden = true;
         loadingCard.hidden = true;
         errorCard.hidden = true;
       };
 
-      const showLocationCard = () => {
+      const clearInlineHeights = () => {
         loadingCard.style.minHeight = '';
         errorCard.style.minHeight = '';
+        locationCard.style.minHeight = '';
+      };
+
+      const measureLocationCard = () => {
+        // Return the location card's real height even if it's currently hidden
+        let h = 0;
+        if (locationCard.hidden) {
+          locationCard.hidden = false;
+          h = locationCard.offsetHeight;
+          locationCard.hidden = true;
+        } else {
+          h = locationCard.offsetHeight;
+        }
+        return h;
+      };
+
+      const showLocationCard = () => {
+        clearInlineHeights();
         hideAllStates();
         gateWrap.hidden = false;
         locationCard.hidden = false;
@@ -950,10 +967,11 @@
       };
 
       const showLoading = () => {
-        // Lock the loading card height to the CURRENT location card height
-        // BEFORE hiding the location card → zero layout shift → no scroll jump
-        const lockedHeight = locationCard.offsetHeight;
-        if (lockedHeight > 0) {
+        const lockedHeight = measureLocationCard();
+        clearInlineHeights();
+        // Only set inline min-height if it's a sane card height (>= 300px).
+        // Otherwise the CSS `min-height: 520px` on .state-card.loading-card wins.
+        if (lockedHeight >= 300) {
           loadingCard.style.minHeight = lockedHeight + 'px';
         }
         hideAllStates();
@@ -962,9 +980,9 @@
       };
 
       const showError = (msg, title) => {
-        // Lock error card height to the last known location height too
-        const lockedHeight = locationCard.offsetHeight;
-        if (lockedHeight > 0) {
+        const lockedHeight = measureLocationCard();
+        clearInlineHeights();
+        if (lockedHeight >= 300) {
           errorCard.style.minHeight = lockedHeight + 'px';
         }
         hideAllStates();
