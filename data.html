@@ -121,16 +121,17 @@
       flex-shrink: 0;
     }
     .gov-header .tn-logo img {
-      height: 100%;
-      width: auto;
-      max-width: 100%;
-      display: block;
-      object-fit: contain;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1e3a8a 100%);
-      padding: 1px;
-      transform: scale(1.009);
-      transform-origin: center center;
-    }
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  transform: scale(1.009);
+  transform-origin: center center;
+  mix-blend-mode: multiply;   /* white → transparent on dark background */
+}
 
     .gov-header .header-text { display: flex; flex-direction: column; }
     .gov-header .header-text .sub-title {
