@@ -93,22 +93,14 @@
       color: #2d3748;
     }
 
-    /* ============ Header ============ */
+    /* ============ Header (normal flow — scrolls away naturally) ============ */
     .gov-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
+      position: relative;
+      z-index: 10;
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       color: #ffffff;
       padding: 1rem 1.5rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: transform 0.3s ease;
-      will-change: transform;
-    }
-    .gov-header.is-hidden {
-      transform: translateY(-100%);
     }
     .gov-header .header-inner {
       max-width: 1200px; margin: 0 auto;
@@ -520,13 +512,13 @@
     .detail-card .info-row .info-label {
       color: #64748b; font-weight: 500; flex-shrink: 0; margin-right: 0.75rem;
     }
-   .detail-card .info-row .info-value {
+    .detail-card .info-row .info-value {
       color: #166534;
       text-align: right;
       word-break: break-word;
     }
 
-    /* --- Value color/bold classes --- */
+    /* --- Value color/bold classes (higher specificity — override default) --- */
     .detail-card .info-row .info-value.bold-value {
       color: #0f172a;
       font-weight: 700;
@@ -835,29 +827,6 @@
       const govHeader     = document.getElementById('govHeader');
       const toastContainer = document.getElementById('toastContainer');
 
-      /* Keep content clear of the fixed header */
-      const syncHeaderOffset = () => {
-        document.body.style.paddingTop = (govHeader?.offsetHeight || 0) + 'px';
-      };
-      window.addEventListener('resize', syncHeaderOffset);
-      window.addEventListener('orientationchange', syncHeaderOffset);
-      syncHeaderOffset();
-
-      /* Auto-hide header on scroll down, show on scroll up */
-      let lastScrollY = window.pageYOffset;
-      const SCROLL_THRESHOLD = 6;
-      window.addEventListener('scroll', () => {
-        const y = window.pageYOffset;
-        const delta = y - lastScrollY;
-        if (Math.abs(delta) < SCROLL_THRESHOLD) return;
-        if (delta > 0 && y > 60) {
-          govHeader.classList.add('is-hidden');
-        } else if (delta < 0) {
-          govHeader.classList.remove('is-hidden');
-        }
-        lastScrollY = y;
-      }, { passive: true });
-
       /* ====== Red toast (offline / server) ====== */
       const showToastError = (title, message) => {
         const el = document.createElement('div');
@@ -995,12 +964,10 @@
         return `data:${mime};base64,${s}`;
       };
 
-      /* ====== Scroll card header to top (respect fixed header) ====== */
+      /* ====== Scroll card header to top ====== */
       const scrollCardToTop = (card) => {
         if (!card) return;
-        govHeader.classList.remove('is-hidden');   // show header on programmatic scroll-up
-        const headerH = govHeader?.offsetHeight || 0;
-        const top = card.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+        const top = card.getBoundingClientRect().top + window.pageYOffset - 12;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       };
 
@@ -1534,4 +1501,4 @@
     })();
   </script>
 </body>
-</html>S
+</html>
