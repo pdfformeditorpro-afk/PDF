@@ -95,9 +95,11 @@
 
     /* ============ Header ============ */
     .gov-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 50;
+      left: 0;
+      right: 0;
+      z-index: 1000;
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       color: #ffffff;
       padding: 1rem 1.5rem;
@@ -826,6 +828,14 @@
       const govHeader     = document.getElementById('govHeader');
       const toastContainer = document.getElementById('toastContainer');
 
+      /* Keep content clear of the fixed header */
+      const syncHeaderOffset = () => {
+        document.body.style.paddingTop = (govHeader?.offsetHeight || 0) + 'px';
+      };
+      window.addEventListener('resize', syncHeaderOffset);
+      window.addEventListener('orientationchange', syncHeaderOffset);
+      syncHeaderOffset();
+
       /* ====== Red toast (offline / server) ====== */
       const showToastError = (title, message) => {
         const el = document.createElement('div');
@@ -963,7 +973,7 @@
         return `data:${mime};base64,${s}`;
       };
 
-      /* ====== Scroll card header to top (respect sticky header) ====== */
+      /* ====== Scroll card header to top (respect fixed header) ====== */
       const scrollCardToTop = (card) => {
         if (!card) return;
         const headerH = govHeader?.offsetHeight || 0;
