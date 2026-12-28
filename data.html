@@ -512,11 +512,14 @@
     .detail-card .info-row .info-label {
       color: #64748b; font-weight: 500; flex-shrink: 0; margin-right: 0.75rem;
     }
-    .detail-card .info-row .info-value {
-      color: #0f172a;
-      text-align: right;
-      word-break: break-word;
-    }
+   .detail-card .info-row .info-value.badge-tag.tag-yes {
+  background: #dcfce7;
+  color: #166534;
+}
+.detail-card .info-row .info-value.badge-tag.tag-no {
+  background: #fee2e2;
+  color: #991b1b;
+}
 
     /* --- Value color/bold classes (higher specificity — override default) --- */
     .detail-card .info-row .info-value.bold-value {
@@ -561,7 +564,7 @@
       display: inline-block;
       line-height: 1.3;
     }
-    .badge-tag.tag-yes { background: #dcfce7; color: #166534; }
+  
     .badge-tag.tag-no  { background: #fee2e2; color: #991b1b; }
 
     @keyframes fadeIn {
