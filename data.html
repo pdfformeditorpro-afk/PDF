@@ -104,6 +104,11 @@
       color: #ffffff;
       padding: 1rem 1.5rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      will-change: transform;
+    }
+    .gov-header.is-hidden {
+      transform: translateY(-100%);
     }
     .gov-header .header-inner {
       max-width: 1200px; margin: 0 auto;
@@ -836,6 +841,21 @@
       window.addEventListener('orientationchange', syncHeaderOffset);
       syncHeaderOffset();
 
+      /* Auto-hide header on scroll down, show on scroll up */
+      let lastScrollY = window.pageYOffset;
+      const SCROLL_THRESHOLD = 6;
+      window.addEventListener('scroll', () => {
+        const y = window.pageYOffset;
+        const delta = y - lastScrollY;
+        if (Math.abs(delta) < SCROLL_THRESHOLD) return;
+        if (delta > 0 && y > 60) {
+          govHeader.classList.add('is-hidden');
+        } else if (delta < 0) {
+          govHeader.classList.remove('is-hidden');
+        }
+        lastScrollY = y;
+      }, { passive: true });
+
       /* ====== Red toast (offline / server) ====== */
       const showToastError = (title, message) => {
         const el = document.createElement('div');
@@ -976,6 +996,7 @@
       /* ====== Scroll card header to top (respect fixed header) ====== */
       const scrollCardToTop = (card) => {
         if (!card) return;
+        govHeader.classList.remove('is-hidden');   // show header on programmatic scroll-up
         const headerH = govHeader?.offsetHeight || 0;
         const top = card.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
@@ -1511,4 +1532,4 @@
     })();
   </script>
 </body>
-</html>
+</html>S
